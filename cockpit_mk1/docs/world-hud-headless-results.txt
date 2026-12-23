@@ -1,0 +1,115 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS F05 stable tripod (-0.000019, 1.649994, -0.000031) feet=3
+PASS F05 gear lock
+PASS F01 cold and dark
+PASS F02 invalid order
+PASS F01 starter delay
+PASS F02 no main bus
+PASS F02 pump off
+PASS F01 ready
+PASS F03 lift 7.00m
+PASS F05 retract command
+PASS F03 forward (0.000055, 10.31967, -13.67804), gear up
+PASS F03 yaw -50.26 deg
+PASS F09 ALT HOLD available
+PASS F09 hover 8.49m
+PASS F03 touchdown (-0.567665, 1.649995, -27.04664) feet=3
+PASS F09 manual and disarm
+PASS F03 take off again 4.40m
+PASS F02 airborne interlock
+PASS F04 rated lift and charged watts
+PASS F09 coordinate roundtrip
+PASS F09 attitude hold
+PASS F09 pitch overrides hold
+PASS F08 invalid AGL
+PASS F08 gear jam
+PASS F04/F08 supply derate 8849.8 N, vy=-1.46
+PASS F08 ACK does not repair
+PASS F05 low gear warning before impact
+PASS F05 belly contact is damage
+PASS F01 shutdown
+PASS F07 balance 0.000000 W / 0.000000 J
+PASS F06/F08 pump delta at 40s 15.98 K
+PASS F06 hot / derate / trip / hysteresis
+PASS F06 cooled, remains disarmed
+PASS F07 depleted battery
+PASS F04 finite spool, nozzle fault
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS MK3 cockpit and audio
+PASS MK3 chase camera and GLB
+PASS HUD shell cull and three displays
+PASS HUD MFD targets are 2D only
+PASS INPUT reticle active on cold entry
+PASS INPUT aim click does not operate console
+PASS INPUT right hold exposes ordinary pointer
+PASS MK3 panel click / snapshot
+PASS MK3 key and generator sound state
+PASS HUD cross-screen release does not operate either switch
+PASS HUD POWER and STATUS clicks
+PASS HUD cold start through separate battery switch and MFDs
+PASS HUD MAIN page is independent
+PASS HUD existing hold interlock rejects at ground
+PASS INPUT releasing hold restores aim without toggling
+PASS INPUT right click toggles view on
+PASS INPUT hold restores captured view, ignoring console motion
+PASS INPUT second right click toggles view off
+PASS HUD rear view separates camera and nose
+PASS HUD camera input leaves flight controls untouched
+PASS MK3 pause suspends physics
+PASS MK3 resume
+PASS F09 reject holds on ground
+PASS MK3 joypad binding
+PASS MK3 input release and hover
+PASS F05 powered moving collider
+PASS MK3 approach B (-0.000116, 10.24944, -163.8285)
+PASS MK3 B pad confirmed using contact
+PASS MK3 panel confirms landing gear
+PASS MK3 keyboard shutdown
+PASS HUD screens off after shutdown
+PASS HUD physical battery restores screens
+PASS MK3 last switch cue finished
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS HUD isolated preview data
+PASS HUD registered pad projected in front
+PASS HUD world ticks visibly translate at fixed map coordinates
+PASS HUD parallel movement preserves angular attitude reference
+PASS HUD enlarged reticle has three paired arms at 120 degrees
+PASS HUD pad outside field of view
+PASS AR rear hemisphere has fixed horizon geometry
+PASS HUD rear view hides pad and stops updating MFD targets
+PASS HUD horizon moves with gaze independently of measured pitch
+PASS HUD console occlusion
+PASS HUD hides a pad behind range collision geometry
+PASS HUD restores pad after obstruction is removed
+PASS HUD projects only registered pads
+PASS HUD expired observation hidden
+PASS HUD night preset is presentation only
+PASS ART both facility designs use the same collision positions and sizes
+PASS ART facility uses normal and baked AO maps and one shadow-casting light
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS TRAIN disabled on entry
+PASS TRAIN centre console page
+PASS TRAIN interval and speed console controls
+PASS TRAIN initial locked phase and cue
+PASS TRAIN shows launch bearing even outside the forward view
+PASS TRAIN two targets launch after lock
+PASS TRAIN lock indicator points to the actual spawn and clears at launch
+PASS TRAIN interval schedules next wave
+PASS TRAIN lock and launch tones differ
+PASS TRAIN targets begin with gradual exhaust acceleration
+PASS TRAIN momentum and thrust produce a curved approach
+PASS TRAIN radar keeps quarter-second samples
+PASS TRAIN square begins from the one-scan-old position
+PASS TRAIN square interpolates past samples without extrapolating
+PASS TRAIN square stays visible between scans
+PASS TRAIN aiming cursor follows sight ray offset=0.000 px
+PASS TRAIN launch alert intensifies
+PASS TRAIN discrete round travels before impact
+PASS TRAIN cursor shot intercepts one target
+PASS TRAIN held trigger fires several visible rounds
+PASS TRAIN both targets intercepted
+PASS TRAIN no propulsion arming or power mutation
+PASS TRAIN stop clears simulated targets and warnings
+TESTS PASSED: 108/108

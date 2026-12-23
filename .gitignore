@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Experimental data
+data/
+logs/
+results/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+config/local.toml
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# App
+/Godot_v4.8-stable_win64
+*.exe

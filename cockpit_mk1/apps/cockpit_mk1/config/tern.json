@@ -1,0 +1,20 @@
+{
+  "id": "TERN-MK1",
+  "revision": 1,
+  "mass_kg": 1200,
+  "inertia_kg_m2": [1050, 2050, 1680],
+  "gravity": 9.81,
+  "drag": 6.0,
+  "wind_mps": [0, 0, 0],
+  "lift_n": 4500,
+  "lateral_n": 4200,
+  "axial_n": 9500,
+  "thrust_tau_s": 0.12,
+  "battery_j": 900000,
+  "max_discharge_w": 18000,
+  "max_charge_w": 3500,
+  "generator_w": 255000,
+  "ambient_k": 295.15,
+  "gear_travel_s": 1.6,
+  "sfs_reserved_body_m": [0, 0.45, 1.55]
+}

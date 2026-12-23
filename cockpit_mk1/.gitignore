@@ -1,0 +1,9 @@
+/tools.local.json
+/runs/
+/build/
+.godot/
+__pycache__/
+*.pyc
+*.log
+export_credentials.cfg
+*.blend[0-9]*

@@ -1,11 +1,13 @@
 extends Node3D
 
 signal phase_changed(phase: String)
-const TRACK_STEP := 0.25
-const DISPLAY_STEP := 0.5
+const TRACK_STEP := 0.1
+const DISPLAY_STEP := TRACK_STEP
 const LOCK_SECONDS := 2.0
 const SHOT_STEP := 0.054
 const TARGET_SIZE := 2.1
+const TARGET_MASS := 45.0
+const BLAST_IMPULSE_MULTIPLIER := 10.0
 
 class TrainingRound:
 	var mesh: MeshInstance3D
@@ -14,7 +16,7 @@ class TrainingRound:
 
 var enabled := false
 var interval := 10.0
-var follow_speed := 12.0
+var follow_speed := 24.0
 var phase := "OFF"
 var time := 0.0
 var next_launch := 0.0
@@ -139,8 +141,8 @@ func command(index: int) -> void:
 				set_phase("OFF")
 		21: interval = maxf(4,interval-1)
 		22: interval = minf(30,interval+1)
-		23: follow_speed = maxf(4,follow_speed-2)
-		24: follow_speed = minf(30,follow_speed+2)
+		23: follow_speed = maxf(8,follow_speed-4)
+		24: follow_speed = minf(60,follow_speed+4)
 	revision += 1
 
 func set_phase(value: String) -> void:
@@ -175,7 +177,7 @@ func tick(dt: float, ship: RigidBody3D, eye: Vector3, powered: bool) -> void:
 		if time>=next_launch:
 			launch(ship_position)
 			next_launch = time+interval
-	update_targets(ship_position,dt)
+	update_targets(ship,dt)
 	update_rounds(dt,ship.get_rid())
 	if phase=="LAUNCH" and active_targets()==0:
 		set_phase("WAIT")
@@ -189,25 +191,39 @@ func tick(dt: float, ship: RigidBody3D, eye: Vector3, powered: bool) -> void:
 		last_display = time
 		presented_positions.assign(observed_positions)
 
-func update_targets(ship_position: Vector3, dt: float) -> void:
+func update_targets(ship: RigidBody3D, dt: float) -> void:
+	var ship_position := ship.global_position
 	for idx in targets.size():
 		var target := targets[idx]
 		if not target.visible:
 			continue
 		var offset := ship_position-target.global_position
-		if offset.length()<4.0:
-			target.hide()
-			misses += 1
-			revision += 1
-			continue
 		# Arcade motion uses finite acceleration. The velocity carries
 		# between frames so a change of direction produces a visible arc.
 		var requested := offset.normalized()*follow_speed
 		var acceleration := ((requested-velocities[idx])*2.4).limit_length(11.0)
 		accelerations[idx] = acceleration
 		velocities[idx] += acceleration*dt
-		target.global_position += velocities[idx]*dt
 		var up := velocities[idx].normalized()
+		var next := target.global_position+velocities[idx]*dt
+		# Sweep the missile nose and body against actual scene collision shapes.
+		var query := PhysicsRayQueryParameters3D.create(target.global_position-up*1.05,next+up*1.95,1)
+		query.hit_from_inside = true
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty():
+			if hit.collider is RigidBody3D:
+				var body: RigidBody3D = hit.collider
+				var contact_offset: Vector3 = hit.position-body.global_position
+				var relative := velocities[idx]-body.linear_velocity-body.angular_velocity.cross(contact_offset)
+				var normal: Vector3 = hit.normal if not hit.normal.is_zero_approx() else -up
+				var closing := maxf(0.0,-relative.dot(normal))
+				var impulse := -normal*closing*(TARGET_MASS*body.mass/(TARGET_MASS+body.mass))*BLAST_IMPULSE_MULTIPLIER
+				body.apply_impulse(impulse,contact_offset)
+			target.hide()
+			misses += 1
+			revision += 1
+			continue
+		target.global_position = next
 		orient_target(target,up)
 		var sideways := acceleration-up*acceleration.dot(up)
 		animate_exhaust(idx,target.global_basis.inverse()*sideways,acceleration.dot(up))

@@ -1,0 +1,194 @@
+{
+  "airframe": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 1.65, 0.0)]",
+  "engine": "4.8-stable (official)",
+  "eye": "[X: (1.0, 0.0, 0.0), Y: (0.0, 0.848048, -0.529919), Z: (0.0, 0.529919, 0.848048), O: (0.0, 2.07, -0.62)]",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "ir": false,
+  "preset": "off",
+  "renderer": "gl_compatibility",
+  "revision": "888473e115913ca330f66e7d17fc6f6962d91174 + worktree hd720",
+  "settings": {
+    "coordinates": false,
+    "deadzone": 0.16,
+    "fov": 60.0,
+    "fullscreen": false,
+    "gain": 1.0,
+    "guides": true,
+    "hd": false,
+    "hud_brightness": 1.0,
+    "master": 1.0,
+    "mfd_brightness": 1.0,
+    "seams": false,
+    "style": 0,
+    "ui": 0.68,
+    "volume": 0.68,
+    "warning": 0.68,
+    "world": 0
+  },
+  "size": "(1280, 720)",
+  "snapshot": {
+    "alarms": [],
+    "frame": "godot_y_up_body_minus_z_forward",
+    "indications": {
+      "alert": 0,
+      "audible": 0,
+      "contact": false,
+      "gear": "--",
+      "gen": "--",
+      "ground": false,
+      "limit": "--",
+      "live": false,
+      "mode": "--",
+      "support": 0
+    },
+    "observation_id": "preview-dark",
+    "sensors": {
+      "altitude_agl": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": false,
+        "value": null
+      },
+      "altitude_ref": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": false,
+        "value": null
+      },
+      "battery_soc": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": false,
+        "value": null
+      },
+      "charge": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": false,
+        "value": null
+      },
+      "climb": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": false,
+        "value": null
+      },
+      "drive": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": false,
+        "value": null
+      },
+      "drive_temperature": {
+        "sample_time_s": 0.0,
+        "unit": "K",
+        "valid": false,
+        "value": null
+      },
+      "east": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": false,
+        "value": null
+      },
+      "forward": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": false,
+        "value": null
+      },
+      "gear_extension": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": false,
+        "value": null
+      },
+      "generator": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": false,
+        "value": null
+      },
+      "generator_rating": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": false,
+        "value": null
+      },
+      "heading": {
+        "sample_time_s": 0.0,
+        "unit": "deg",
+        "valid": false,
+        "value": null
+      },
+      "lateral": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": false,
+        "value": null
+      },
+      "lift": {
+        "sample_time_s": 0.0,
+        "unit": "N",
+        "valid": false,
+        "value": null
+      },
+      "load": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": false,
+        "value": null
+      },
+      "north": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": false,
+        "value": null
+      },
+      "pitch": {
+        "sample_time_s": 0.0,
+        "unit": "deg",
+        "valid": false,
+        "value": null
+      },
+      "pump": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": false,
+        "value": null
+      },
+      "requested_lift": {
+        "sample_time_s": 0.0,
+        "unit": "N",
+        "valid": false,
+        "value": null
+      },
+      "roll": {
+        "sample_time_s": 0.0,
+        "unit": "deg",
+        "valid": false,
+        "value": null
+      },
+      "speed": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": false,
+        "value": null
+      },
+      "startup": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": false,
+        "value": null
+      }
+    },
+    "sim_time_s": 0.0,
+    "switches": {
+      "arm": false,
+      "battery": false,
+      "bus": false,
+      "cooling": "OFF",
+      "gear_down": true
+    }
+  }
+}

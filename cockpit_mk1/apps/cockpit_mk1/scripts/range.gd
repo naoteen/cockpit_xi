@@ -23,6 +23,14 @@ const EXTERIOR_LAYER := 2
 var art := Art.new()
 var keys := Keys.new()
 var audio := Sound.new()
+var notices = preload("res://scripts/ui/annunciator.gd").new()
+var preview_sound := false
+var preview_off := false
+var preview_acks := []
+var preview_dark := {}
+var last_snapshot := ""
+var last_phase := ""
+var previous_acks := []
 var panel := Display.new()
 var book := Recorder.new()
 var menu := Prefs.new()
@@ -110,7 +118,12 @@ func _ready() -> void:
 	configure_infrared()
 	add_child(audio)
 	add_child(training)
-	training.phase_changed.connect(audio.set_drill_phase)
+	notices.issued.connect(route)
+	audio.rated_power = ship.cfg.generator_w
+	for mfd in cockpit.displays:
+		mfd.page.rated_lift = ship.drive.rated_lift
+		mfd.page.ambient = ship.cfg.ambient_k
+		mfd.page.selection.connect(func(label): notices.commit("ui_click",label))
 	var canvas := CanvasLayer.new()
 	add_child(canvas)
 	canvas.add_child(panel)
@@ -124,8 +137,27 @@ func _ready() -> void:
 	set_view("--chase" in args)
 	pointer_pixel = get_viewport().get_visible_rect().size/2
 	if preview_scene:
-		if preview == "down":
+		preview_sound = "--sound" in args
+		preview_dark = ship.panel.current.duplicate(true)
+		preview_dark.observation_id = "preview-dark"
+		preview_off = preview=="off"
+		if preview=="ack":
+			preview_acks = ["GEAR JAM"]
+		if preview in ["dusk","night"]:
+			menu.values.world = 1 if preview=="dusk" else 2
+			menu.values.style = menu.values.world
+		ir_selected = preview=="ir" or "--ir" in args
+		if "--dusk" in args:
+			menu.values.world = 1
+			menu.values.style = 1
+		if preview in ["down","systems","jam","ack","display","train","land","off"]:
+			cockpit.displays[1].page.tab = {"systems":1,"jam":1,"ack":1,"display":4,"train":3,"land":2}.get(preview,0)
+			if preview in ["systems","jam","land","ack"]:
+				cockpit.displays[2].page.tab = 2 if preview=="ack" else 1
+				cockpit.displays[0].page.tab = 1
 			preset_view(true)
+		if preview=="tower":
+			aim.x = -0.89
 		if preview == "left":
 			aim.x = PI/2.0
 		if preview == "rear":
@@ -134,8 +166,9 @@ func _ready() -> void:
 			aim.y = deg_to_rad(70.0)
 		if preview in ["landing","facility"]:
 			panel.mode = 1
-		pose_camera()
+		apply_preferences()
 	var obs := display_observation()
+	sync_notices(obs)
 	panel.show_obs(obs)
 	cockpit.set_obs(obs,0.0,destination)
 	print("TERN ready / 60 Hz / ", ProjectSettings.get_setting("physics/3d/physics_engine")," / ", DisplayServer.get_name())
@@ -143,12 +176,17 @@ func _ready() -> void:
 func prepare_preview(args: PackedStringArray) -> void:
 	preview = "day"
 	for arg in args:
-		if arg.begins_with("--preset=") and arg.get_slice("=",1) in ["day","night","down","left","landing","fault","facility","rear","up"]:
+		if arg.begins_with("--preset=") and arg.get_slice("=",1) in ["day","night","down","left","landing","fault","facility","rear","up","bank","dusk","ground","ir","jam","ack","off","systems","train","display","land","tower"]:
 			preview = arg.get_slice("=",1)
 	preview_night = preview=="night"
-	preview_obs = Preview.sample(ship.panel.current,preview)
+	preview_obs = Preview.sample(ship.panel.current,"landing" if preview=="land" else preview)
 	ship.freeze = true
-	ship.position = Vector3(0,15,-80) if preview=="landing" else Vector3(0,22,-34)
+	ship.set_physics_process(false)
+	ship.position = Vector3(0,15,-80) if preview in ["landing","land"] else Vector3(0,22,-34)
+	if preview in ["ground","off"]:
+		ship.position = Vector3.UP*ship.STANCE
+	if preview=="bank":
+		ship.rotation_degrees = Vector3(5,0,23)
 	if preview=="facility":
 		ship.position = Vector3(13,9.9,-133)
 		ship.rotation_degrees = Vector3(-8,24,0)
@@ -176,16 +214,56 @@ func update_infrared(live: bool) -> void:
 	panel.infrared_active = active_ir
 
 func display_observation() -> Dictionary:
-	return preview_obs if preview_scene else ship.panel.current
+	if preview_scene:
+		return preview_dark if preview_off else preview_obs
+	return ship.panel.current
+
+func route(event: Dictionary) -> void:
+	panel.present(event)
+	if not preview_scene or preview_sound:
+		audio.present(event)
+
+func sync_notices(obs: Dictionary) -> void:
+	var acks: Array = preview_acks if preview_scene else ship.plant.acknowledged
+	if last_snapshot==obs.observation_id and last_phase==training.phase and acks==previous_acks:
+		return
+	last_snapshot = obs.observation_id
+	last_phase = training.phase
+	previous_acks = acks.duplicate()
+	notices.observe(obs,acks,training.phase)
+	audio.drill_phase = notices.phase
+	panel.alert_text = notices.title
+	panel.alert_level = notices.level
+	var status = cockpit.displays[2].page
+	if status.confirmed!=notices.rows:
+		status.confirmed = notices.rows
+		status.repaint()
+	if not obs.indications.live:
+		panel.popup_time = 0
+		panel.feedback_t = 0
+		for display in cockpit.displays:
+			display.page.result = ""
 
 func apply_preferences() -> void:
 	keys.install(menu.values.deadzone)
 	camera.fov = menu.values.fov
 	panel.brightness = menu.values.hud_brightness
-	panel.night = menu.values.hud_night or preview_night
+	panel.light = menu.values.world
+	panel.style = menu.values.style
+	panel.night = panel.style==2
+	preview_night = menu.values.world==2
+	if art.industrial or menu.values.world==1:
+		art.set_light(menu.values.world)
+	else:
+		art.set_night(preview_night)
+	panel.guides = menu.values.guides
+	panel.coordinates = menu.values.coordinates
+	cockpit.displays[1].page.coordinates = panel.coordinates
+	cockpit.displays[1].page.set_display_options(panel.world_grid,ir_selected)
+	for display in cockpit.displays:
+		display.material.albedo_color = Color(Color.WHITE*menu.values.mfd_brightness,1)
 	cockpit.apply_visibility(not chasing,menu.values.seams)
-	audio.machine = menu.values.volume
-	audio.alerts = menu.values.warning
+	audio.mix(menu.values.master,menu.values.volume,menu.values.ui,menu.values.warning)
 	if not test:
 		Engine.max_fps = 60 if menu.values.hd else 30
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if menu.values.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
@@ -193,7 +271,7 @@ func apply_preferences() -> void:
 			DisplayServer.window_set_size(Vector2i(1920,1080) if menu.values.hd else Vector2i(1280,720))
 		if visual_measure.active():
 			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-			Engine.max_fps = 0
+			Engine.max_fps = 60 if "--cap60" in OS.get_cmdline_user_args() else 0
 	pose_camera()
 
 func set_view(value: bool) -> void:
@@ -275,22 +353,34 @@ func right_button(pressed: bool, now: int) -> void:
 			look(not looking)
 
 func operate(index: int) -> void:
-	if index in [25,26]:
+	if index in [25,26,27]:
 		var live: bool = display_observation().indications.live
 		if live:
 			if index==25:
 				panel.world_grid = not panel.world_grid
+			elif index==27:
+				panel.coordinates = not panel.coordinates
+				menu.values.coordinates = panel.coordinates
+				cockpit.displays[1].page.coordinates = panel.coordinates
+				menu.save_settings()
 			else:
 				ir_selected = not ir_selected
 			cockpit.displays[1].page.set_display_options(panel.world_grid,ir_selected)
 			update_infrared(live)
-			if not preview_scene:
-				audio.play("switch")
+			notices.commit("mode_change",["GRID","IR","COORD"][index-25])
 		return
 	if index>=20 and index<=24:
 		if not preview_scene and ship.plant.instruments:
+			var before := training.revision
 			training.command(index)
-			audio.play("switch")
+			if before!=training.revision:
+				notices.commit("ui_accept","TRAIN")
+			sync_notices(display_observation())
+		return
+	if preview_scene and index==8:
+		preview_acks = preview_obs.alarms.duplicate()
+		preview_obs.indications.audible = 0
+		sync_notices(display_observation())
 		return
 	var key: String = keys.PANEL[index] if index >= 0 else "MANUAL ASSIST"
 	var why: String = "プレビュー専用" if preview_scene else ship.command(key)
@@ -301,7 +391,9 @@ func operate(index: int) -> void:
 		if index in [3,5,8]: station = 2
 		cockpit.displays[station].page.notice(key,why)
 	if not preview_scene:
-		audio.play("switch" if why.is_empty() else "denied")
+		notices.commit("ui_accept" if why.is_empty() else "ui_reject",key)
+		if index==8:
+			sync_notices(display_observation())
 		book.write("switch",{"key":key,"accepted":why=="","reason":why,
 			"observation_id":ship.panel.current.observation_id},ship.sim_time)
 
@@ -350,12 +442,36 @@ func _input(event: InputEvent) -> void:
 		match event.physical_keycode:
 			KEY_F1: preset_view(false)
 			KEY_F2: preset_view(true)
-			KEY_F4: panel.mode = (panel.mode+1)%panel.MODES.size()
+			KEY_F4:
+				panel.mode = (panel.mode+1)%panel.MODES.size()
+				notices.commit("mode_change",panel.MODES[panel.mode])
 			KEY_V:
 				if preview_scene:
-					preview_night = not preview_night
-					art.set_night(preview_night)
-					panel.night = preview_night
+					menu.values.world = (menu.values.world+2)%3
+					apply_preferences()
+			KEY_B:
+				if preview_scene:
+					menu.values.style = (menu.values.style+1)%3
+					apply_preferences()
+			KEY_P:
+				if preview_scene:
+					preview_off = not preview_off
+					panel.show_obs(display_observation())
+					sync_notices(display_observation())
+			KEY_J:
+				if preview_scene and not preview_off:
+					preview_acks = []
+					preview_obs = preview_obs.duplicate(true)
+					if preview_obs.alarms.is_empty():
+						preview_obs.alarms = ["GEAR JAM"]
+						preview_obs.indications.merge({"gear":"JAM","alert":2,"audible":2},true)
+						preview_obs.observation_id = "preview-injected-jam"
+					else:
+						preview_obs = Preview.sample(ship.panel.current,"landing" if preview=="land" else preview)
+						if not preview_obs.alarms.is_empty():
+							preview_obs = Preview.sample(ship.panel.current,"day")
+					panel.show_obs(preview_obs)
+					sync_notices(preview_obs)
 	if event.is_action_pressed("mk_view"):
 		set_view(not chasing)
 	if event.is_action_pressed("mk_capture") and not test and DisplayServer.get_name() != "headless":
@@ -376,7 +492,17 @@ func capture() -> void:
 	await RenderingServer.frame_post_draw
 	var basename := "preview-"+preview if preview_scene else "flight"
 	var path := data_dir.path_join("%s-%d.png" % [basename,Time.get_ticks_msec()])
-	var status := get_viewport().get_texture().get_image().save_png(path)
+	var frame := get_viewport().get_texture().get_image()
+	var status := frame.save_png(path)
+	if preview_scene and status==OK:
+		var info := FileAccess.open(path.get_basename()+".json",FileAccess.WRITE)
+		if info:
+			info.store_string(JSON.stringify({"preset":preview,"eye":str(camera.global_transform),
+				"pose":str(ship.global_transform),"snapshot":display_observation(),"size":str(frame.get_size()),
+				"world":panel.V.STYLE[panel.light],"style":panel.V.STYLE[panel.style],"ir":ir_selected,
+				"renderer":RenderingServer.get_current_rendering_method(),"engine":Engine.get_version_info().string,
+				"revision":OS.get_environment("TERN_REVISION")},"  "))
+			info.close()
 	panel.notice("PNG SAVED","" if status==OK else "保存失敗")
 
 func _notification(what: int) -> void:
@@ -409,7 +535,7 @@ func _physics_process(_dt: float) -> void:
 			if get_viewport().get_visible_rect().has_point(pixel) and not cockpit.screen_covered(camera,pixel,5):
 				var muzzle: Vector3 = ship.to_global(Vector3(0,-0.66,-2.00))
 				if training.fire(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel),muzzle):
-					audio.play_drill("SHOT")
+					notices.commit("shot","TRAIN",0)
 		fire_requested = false
 	# Physics occlusion is cached per navigation fix. HUD projection still follows every frame.
 	var obs := display_observation()
@@ -443,10 +569,12 @@ func _process(delta: float) -> void:
 			if obs.indications.ground and distance < 11 and obs.sensors.speed.value < 0.6 and not arrived:
 				arrived = true
 				legs_flown += 1
+				notices.commit("info_popup","PAD ARRIVAL",2)
 				book.write("pad_landed",{"north":destination,"count":legs_flown},obs.sim_time_s)
 			if arrived and not obs.indications.contact and obs.sensors.altitude_agl.valid and obs.sensors.altitude_agl.value > 1:
 				arrived = false
 				destination = 0.0 if destination > 0 else 160.0
+				notices.commit("info_popup",Data.PADS[destination].label,2)
 		panel.arrived = arrived
 		panel.goal = destination
 		panel.legs = legs_flown
@@ -460,12 +588,19 @@ func _process(delta: float) -> void:
 		cockpit.displays[1].page.set_drill(exercise)
 		cockpit.displays[2].page.set_drill(exercise)
 	if not preview_scene:
-		audio.update_drill(delta)
+		sync_notices(obs)
 		audio.update(obs,delta)
 		book.frame(obs,delta)
+	elif preview_sound:
+		audio.update(obs,delta)
 	if visual_measure.active():
 		var measured := visual_measure.update(get_viewport(),"industrial" if art.industrial else "legacy",preview)
 		if measured != 0:
+			visual_measure.target = ""
+			preview_sound = false
+			print("Audio high water: ",audio.high_water," / peak dB ",audio.mix_peak)
+			audio.stop_all()
+			await get_tree().create_timer(0.22).timeout
 			get_tree().quit(0 if measured > 0 else 1)
 
 func _exit_tree() -> void:

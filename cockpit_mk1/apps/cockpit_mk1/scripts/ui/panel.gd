@@ -2,13 +2,22 @@ extends Control
 
 const Data = preload("res://scripts/ui/display_data.gd")
 const Sphere = preload("res://scripts/ui/spherical_hud.gd")
-const WHITE := Color("e1e7ee")
-const BLUE := Color("a7b6d0")
-const CYAN := Color("8debf5")
-const AMBER := Color("ffd08a")
-const RED := Color("ff816d")
-const LOCK_ORANGE := Color("ff963e")
-const SHADOW := Color("071322bd")
+const V = preload("res://scripts/ui/visual_profile.gd")
+const WHITE := V.PRIMARY
+const BLUE := V.SECONDARY
+const CYAN := V.NAV
+const AMBER := V.CAUTION
+const RED := V.WARNING
+var light := 0
+var style := 0
+var coordinates := false
+var guides := true
+var last_event := {}
+var alert_text := ""
+var alert_level := 0
+var pulse := 0.0
+var popup := ""
+var popup_time := 0.0
 const MODES := ["FLIGHT","LANDING","MINIMAL"]
 const OUTSIDE := Vector2(-10000,-10000)
 var camera: Camera3D
@@ -50,7 +59,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	font.font_names = PackedStringArray(["Bahnschrift","Yu Gothic UI","Meiryo","Noto Sans CJK JP"])
-	font.font_weight = 600
+	font.font_weight = 500
 
 func show_obs(snapshot: Dictionary) -> void:
 	obs = snapshot
@@ -71,6 +80,8 @@ func notice(key: String, why: String) -> void:
 	feedback_t = 2.8
 
 func _process(delta: float) -> void:
+	pulse = maxf(0,pulse-delta)
+	popup_time = maxf(0,popup_time-delta)
 	feedback_t = maxf(0,feedback_t-delta)
 	if feedback_t == 0:
 		cursor_label = ""
@@ -82,27 +93,47 @@ func valid(key: String) -> bool:
 func v(key: String) -> float:
 	return obs.sensors[key].value if valid(key) else 0.0
 
+func present(event: Dictionary) -> void:
+	last_event = event
+	if event.kind in ["info_popup","contact_acquired","mode_change"]:
+		popup = event.label
+		popup_time = 1.6
+	if event.kind in ["system_warning","urgent_notice","caution"]:
+		pulse = V.TRANSITION
+
 func scaled(ink: Color) -> Color:
-	return Color(ink,clampf(brightness * (0.69 if night else 1.0),0.2,1.0))
+	var level := maxf(0.82 if ink in [RED,AMBER] else 0.0,brightness*V.LIGHT[style])
+	return Color(ink*minf(level,1.14),ink.a)
+
+func edge() -> Color:
+	return Color(V.CONTRAST,maxf(0.75 if infrared_active or light==0 else 0.0,V.EDGE[style]))
 
 func txt(p: Vector2,label: String,px: int,ink := WHITE,align := 1) -> void:
 	p.x -= font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x*align/2.0
-	draw_string_outline(font,p,label,HORIZONTAL_ALIGNMENT_LEFT,-1,px,3,SHADOW)
+	if px>=13 or infrared_active:
+		draw_string_outline(font,p,label,HORIZONTAL_ALIGNMENT_LEFT,-1,px,1,edge())
 	draw_string(font,p,label,HORIZONTAL_ALIGNMENT_LEFT,-1,px,scaled(ink))
 
-func stroke(a: Vector2,b: Vector2,ink := WHITE,thick := 1.5) -> void:
-	draw_line(a,b,SHADOW,thick+2.0,true)
+func stroke(a: Vector2,b: Vector2,ink := WHITE,thick := 1.25) -> void:
+	if ink != BLUE or infrared_active:
+		if style>0:
+			draw_line(a,b,Color(scaled(ink),V.HALO[style]),thick+4.0,true)
+		draw_line(a,b,edge(),thick+1.25,true)
 	draw_line(a,b,scaled(ink),thick,true)
 
 func arc(center: Vector2,r: float,a: float,b: float,ink: Color) -> void:
-	draw_arc(center,r,a,b,27,SHADOW,3.5,true)
-	draw_arc(center,r,a,b,27,scaled(ink),1.5,true)
+	draw_arc(center,r,a,b,32,edge(),2.5,true)
+	draw_arc(center,r,a,b,32,scaled(ink),V.ARC_WIDTH,true)
 
 func strokes(points: PackedVector2Array, ink: Color, width: float, alpha: float) -> void:
 	if points.is_empty():
 		return
-	draw_multiline(points,Color(SHADOW,alpha*0.72),width+1.65,true)
-	draw_multiline(points,Color(scaled(ink),scaled(ink).a*alpha),width,true)
+	var core := scaled(ink)
+	if alpha>=0.8:
+		if style>0:
+			draw_multiline(points,Color(core,V.HALO[style]),width+4,true)
+		draw_multiline(points,edge(),width+1.15,true)
+	draw_multiline(points,Color(core,core.a*alpha),maxf(1,width),true)
 
 func project(point: Vector3) -> Vector2:
 	if camera.is_position_behind(point):
@@ -155,19 +186,19 @@ func projected_symbols() -> void:
 		var label := marker+Vector2(0,-w*0.68)
 		if vector.distance_to(label)<40:
 			label.y -= 24
-		if visible_point(label,45.0):
+		if visible_point(label,45.0) and label.distance_to(nose)>44 and (absf(label.y-size.y*0.43)>40 or absf(absf(label.x-size.x/2)-size.x*0.33)>90):
 			txt(label,"%s  %.0f m" % [fix.label,fix.distance],17,CYAN)
 
-func tape(x: float, y: float, key: String,label: String, sign: float) -> void:
+func tape(x: float, y: float, key: String,label: String, sign: float, signed := false) -> void:
 	var ok := valid(key)
-	txt(Vector2(x,y-105),label,16,BLUE)
-	txt(Vector2(x,y+10),"%.1f" % v(key) if ok else "---",33,WHITE)
+	txt(Vector2(x,y-105),label,V.LABEL,WHITE)
+	txt(Vector2(x,y+10),"%.1f" % v(key) if ok else "---",V.READOUT,WHITE)
 	if not ok:
 		return
 	for step in range(-5,6):
 		var base := floorf(v(key)/5.0)*5+step*5
 		var top := y+(v(key)-base)*5.5
-		if base >= 0 and absf(top-y)<87.0 and absf(top-y)>20.0:
+		if (signed or base >= 0) and absf(top-y)<87.0 and absf(top-y)>20.0:
 			stroke(Vector2(x+sign*42,top),Vector2(x+sign*(56 if step%2==0 else 50),top),BLUE)
 
 func projected_tracks() -> void:
@@ -182,31 +213,75 @@ func projected_tracks() -> void:
 			var d := pos+Vector2(-12,12)
 			strokes(PackedVector2Array([a,b,b,c,c,d,d,a]),BLUE,1.45,0.86)
 
-func lock_indicator(source: Vector3) -> Dictionary:
-	var side := -1 if camera.to_local(source).x < 0 else 1
-	var inset := maxf(70.0,size.x*0.087)
-	var x := inset if side<0 else size.x-inset
-	return {"at":Vector2(x,size.y*0.47),"heading":Vector2(side,0),"side":side}
+func horizontal_position_tape(center: Vector2, key: String, label: String, sign: float) -> void:
+	var ok := valid(key)
+	txt(center+Vector2(0,-34),label,V.LABEL,WHITE)
+	txt(center+Vector2(0,4),"%.1f" % v(key) if ok else "---",22,WHITE)
+	if not ok:
+		return
+	for step in range(-5,6):
+		var base := floorf(v(key)/5.0)*5.0+step*5.0
+		var x := center.x+(base-v(key))*5.5*sign
+		if absf(x-center.x)<110.0 and absf(x-center.x)>53.0:
+			stroke(Vector2(x,center.y+12),Vector2(x,center.y+(26 if step%2==0 else 21)),BLUE)
 
-func warning_lines(center: Vector2, side: int) -> PackedVector2Array:
-	var dir := Vector2(side,0)
-	var wing := Vector2(0,29)
+func lock_anchors() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for azimuth in [-90.0,90.0]:
+		var ray: Vector3 = observed_basis*sphere.direction(azimuth,0.0)
+		result.append({"at":sphere.project(self,ray),"ray":ray})
+	return result
+
+func lock_indicator(anchor: Dictionary, source: Vector3) -> Dictionary:
+	var ray: Vector3 = anchor.ray
+	var target := (source-camera.global_position).normalized()
+	# Follow the great circle toward the source, even when it is behind the eye.
+	var tangent := target-ray*target.dot(ray)
+	if tangent.length_squared()<0.000001:
+		var reference := observed_basis.y if absf(ray.dot(observed_basis.y))<0.9 else observed_basis.x
+		tangent = reference-ray*reference.dot(ray)
+	var ahead := sphere.project(self,(ray+tangent.normalized()*0.04).normalized())
+	return {"at":anchor.at,"heading":(ahead-Vector2(anchor.at)).normalized(),"tangent":tangent.normalized()}
+
+func warning_lines(center: Vector2, dir: Vector2) -> PackedVector2Array:
+	var wing := dir.orthogonal()*size.y*0.075
 	var lines := PackedVector2Array()
-	for offset: float in [-12.5,12.5]:
-		var tip := center+dir*offset
-		var rear := tip-dir*25.0
+	for offset: float in [-0.025,0.025]:
+		var tip := center+dir*(offset+0.035)*size.y
+		var rear := tip-dir*size.y*0.07
 		lines.append_array(PackedVector2Array([rear+wing,tip,tip,rear-wing]))
 	return lines
 
 func projected_lock() -> void:
 	if training == null or not training.enabled:
 		return
-	var sides := {}
-	for point in training.warning_sources():
-		var indicator := lock_indicator(point)
-		sides[indicator.side] = indicator.at
-	for side in sides:
-		strokes(warning_lines(sides[side],side),LOCK_ORANGE,5.5,1.0)
+	var sources: Array[Vector3] = training.warning_sources()
+	if sources.is_empty():
+		return
+	var anchors := lock_anchors()
+	if sources.size()==2 and anchors.size()==2:
+		var first := (sources[0]-camera.global_position).normalized()
+		var second := (sources[1]-camera.global_position).normalized()
+		# Assign one source to each side, minimizing their angular separations.
+		if first.dot(anchors[0].ray)+second.dot(anchors[1].ray)<second.dot(anchors[0].ray)+first.dot(anchors[1].ray):
+			sources.reverse()
+	for index in anchors.size():
+		var indicator := lock_indicator(anchors[index],sources[mini(index,sources.size()-1)])
+		var ray: Vector3 = anchors[index].ray
+		var tangent: Vector3 = indicator.tangent
+		var perpendicular := ray.cross(tangent).normalized()
+		var points := PackedVector2Array()
+		var forward: Vector3 = -camera.global_basis.z
+		var bounds := Rect2(Vector2.ZERO,size).grow(8)
+		# A hollow spear with swept shoulders, drawn directly on the HUD sphere.
+		var tip := (ray+tangent*0.16).normalized()
+		var tail := (ray-tangent*0.09).normalized()
+		for side: float in [-1.0,1.0]:
+			var shoulder := (ray-tangent*0.04+perpendicular*0.12*side).normalized()
+			points.append_array(sphere.line(self,tip,shoulder,forward,bounds))
+			points.append_array(sphere.line(self,shoulder,tail,forward,bounds))
+		points.append_array(sphere.line(self,tail, (ray-tangent*0.18).normalized(),forward,bounds))
+		strokes(points,RED,V.WARNING_WIDTH,1.0)
 
 func sensor_mark() -> void:
 	var age := clock-nav_scan_time
@@ -262,9 +337,13 @@ func _draw() -> void:
 	if i.live and not stale and not chase:
 		if mode != 2 and valid("pitch") and valid("roll"):
 			sphere.draw(self)
-			sphere.draw_travel_rulers(self)
 			if world_grid:
 				sphere.draw_world_ticks(self)
+			for sector in [0.0,90.0,180.0,270.0]:
+				var east: bool = sector==0.0 or sector==180.0
+				var position_tape := sphere.anchor(self,sector,14.0)
+				if visible_point(position_tape,112):
+					horizontal_position_tape(position_tape,"east" if east else "north","X  m / E" if east else "Y  m / N",1.0 if sector==0.0 or sector==270.0 else -1.0)
 		if mode != 2 and not console:
 			for side in [-1,1]:
 				var tape_pos := sphere.anchor(self,side*34,4)
@@ -280,25 +359,37 @@ func _draw() -> void:
 		projected_tracks()
 		projected_lock()
 		sensor_mark()
+		if not console and (absf(camera.rotation.y)>0.53 or absf(camera.rotation.x)>0.38):
+			txt(Vector2(28,81),"SPD   %.1f m/s" % v("speed") if valid("speed") else "SPD   ---",15,WHITE,0)
+			txt(Vector2(size.x-28,81),"AGL   %.1f m" % v("altitude_agl") if valid("altitude_agl") else "AGL   ---",15,WHITE,2)
+		if alert_text!="":
+			var tint := RED if alert_level>=2 else AMBER
+			txt(Vector2(mid,58),alert_text,18,tint)
+			if pulse>0:
+				stroke(Vector2(mid-125,65),Vector2(mid+125,65),tint,1+pulse*7)
+		elif popup_time>0:
+			var appear := clampf((1.6-popup_time)/V.TRANSITION,0,1)
+			txt(Vector2(mid,55),popup,15,Color(CYAN,0.5+appear*0.5))
+			stroke(Vector2(mid-64*appear,62),Vector2(mid+64*appear,62),CYAN)
 		txt(Vector2(mid,27),"HUD  "+MODES[mode]+("  /  IR" if infrared_active else ""),14,BLUE)
 		var heading := "%03d°" % posmod(roundi(v("heading")),360) if valid("heading") else "---"
 		for tag in [Vector2(0,21),Vector2(90,21),Vector2(180,21),Vector2(270,21),Vector2(0,60),Vector2(0,-58)]:
 			var label := sphere.anchor(self,tag.x,tag.y)
-			if visible_point(label,85):
-				txt(label,"HDG "+heading+"  /  "+i.mode,19)
+			if visible_point(label,85) and label.y>82:
+				txt(label,"HDG "+heading+"  /  "+i.mode,16)
 				var attitude := "R %+.1f°   P %+.1f°   Y %+.1f°" % [v("roll"),v("pitch"),wrapf(v("heading"),-180,180)]
 				txt(label+Vector2(0,20),attitude if valid("roll") and valid("pitch") and valid("heading") else "R ---   P ---   Y ---",14,BLUE)
 	elif not chase:
-		txt(Vector2(mid,45),"STALE" if stale else "計器電源 OFF  /  1 または BATT",21,BLUE)
+		txt(Vector2(mid,45),"STALE" if stale else ("計器電源 OFF  /  P で復帰" if preview!="" else "計器電源 OFF  /  1 または BATT"),21,BLUE)
 	projected_cursor()
 	if preview != "":
-		txt(Vector2(25,40),"PREVIEW  /  "+preview.to_upper(),19,CYAN,0)
-		txt(Vector2(size.x-25,40),"F1 正面   F2 MFD   V 昼夜",17,WHITE,2)
+		txt(Vector2(25,40),"PREVIEW  /  "+preview.to_upper()+"    LIGHT "+V.STYLE[light]+"    HUD "+V.STYLE[style],15,CYAN,0)
+		txt(Vector2(size.x-25,40),"F2 MFD    V 照明    B HUD    P 電源    J 故障    M ACK    F12 撮影",14,WHITE,2)
 	else:
 		if fixture != "none":
 			txt(Vector2(25,40),"TEST  /  "+fixture.to_upper(),17,AMBER,0)
 		var hint := startup_hint()
-		if hint != "" and not stale:
+		if guides and hint != "" and not stale:
 			txt(Vector2(size.x-25,40),hint,17,AMBER,2)
 	if feedback_t > 0:
 		txt(Vector2(mid,size.y-66),feedback,19,RED if rejected else CYAN)
@@ -306,7 +397,7 @@ func _draw() -> void:
 		txt(Vector2(mid,size.y-44),cursor_label,19,CYAN)
 	elif arrived:
 		txt(Vector2(mid,size.y-44),"PAD ARRIVAL   ·   %02d" % legs,18,CYAN)
-	if preview=="":
+	if preview=="" and guides:
 		if console_pointer:
 			txt(Vector2(mid,size.y-19),"MFD 操作中    右ボタンを離すと照準に戻る",15,WHITE)
 		elif not i.live or looking:

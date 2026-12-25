@@ -158,8 +158,8 @@ func mast(parent: Node3D, at: Vector3, height: int, orange: bool) -> void:
 		"alloy","5b6468",0.048,1)
 
 func hangar(parent: Node3D, pos: Vector3, height: float, width: float, number: int) -> void:
-	add(parent,"HangarShell",pos+Vector3.UP*height/2,Vector3(width,height,18),"concrete","b9c1c2",0.38,5.5)
-	add(parent,"RoofCap",pos+Vector3.UP*height,Vector3(width+0.7,0.59,18.7),"alloy","adb5b3",0.20,5)
+	add(parent,"HangarShell",pos+Vector3.UP*height/2,Vector3(width,height,18),"concrete","9ea5a3",0.38,5.5)
+	add(parent,"RoofCap",pos+Vector3.UP*height,Vector3(width+0.7,0.59,18.7),"alloy","879196",0.20,5)
 	add(parent,"DoorCavity",pos+Vector3(0,height*0.41,9.045),Vector3(width*0.79,height*0.82,0.15),
 		"alloy","354148",0.065,5)
 	for j in 6:
@@ -170,7 +170,7 @@ func hangar(parent: Node3D, pos: Vector3, height: float, width: float, number: i
 			Vector3(width*0.767,0.11,0.07),"alloy","acb3ae",0.025,4)
 	for sign_side in [-1,1]:
 		add(parent,"ConcreteJamb",pos+Vector3(sign_side*width*0.43,height*0.44,9.07),
-			Vector3(1.33,height*0.88,0.56),"concrete","c9cbc4",0.13,3.5)
+			Vector3(1.33,height*0.88,0.56),"concrete","acafac",0.13,3.5)
 		add(parent,"VentCasing",pos+Vector3(sign_side*(width/2-0.41),height*0.24,9.16),
 			Vector3(0.57,height*0.37,0.31),"alloy","576268",0.048,1.5)
 		add(parent,"SidePanel",pos+Vector3(sign_side*(width/2+0.02),height*0.38,0),

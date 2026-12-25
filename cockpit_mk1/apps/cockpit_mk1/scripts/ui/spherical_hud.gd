@@ -13,7 +13,7 @@ func _init() -> void:
 		for azimuth in range(0,360,8):
 			# The small gaps distinguish elevation from the continuous horizon.
 			grid.append({"from": direction(azimuth,latitude),
-				"to": direction(azimuth+(8 if latitude==0 else 5.8),latitude),
+				"to": direction(azimuth+(7.6 if latitude==0 else 5.8),latitude),
 				"horizon": latitude==0})
 	for azimuth in range(0,360,30):
 		for latitude in [-83,-63,-43,-23,-3,17,37,57,77]:
@@ -55,6 +55,7 @@ func line(hud, from: Vector3, to: Vector3, forward: Vector3, rect: Rect2) -> Pac
 
 func draw(hud) -> void:
 	var horizon := PackedVector2Array()
+	var ring := PackedVector2Array()
 	var divisions := PackedVector2Array()
 	var forward: Vector3 = -hud.camera.global_basis.z
 	var rect := Rect2(Vector2.ZERO,hud.size).grow(8)
@@ -65,17 +66,24 @@ func draw(hud) -> void:
 		else:
 			divisions.append_array(segment)
 	for n in range(0,reference_ring.size(),2):
-		divisions.append_array(line(hud,hud.observed_basis*reference_ring[n],
+		ring.append_array(line(hud,hud.observed_basis*reference_ring[n],
 			hud.observed_basis*reference_ring[n+1],forward,rect))
-	hud.strokes(divisions,hud.BLUE,1.0,0.56)
-	hud.strokes(horizon,hud.WHITE,1.7,0.9)
+	for angle in range(20,360,5):
+		if angle%90<20 or angle%90>70:
+			continue
+		var ray := ring_point(angle)
+		var end := Vector3(ray.x,ray.y,ray.z*(0.943 if angle%15==0 else 0.97)).normalized()
+		ring.append_array(line(hud,hud.observed_basis*ray,hud.observed_basis*end,forward,rect))
+	hud.strokes(divisions,hud.BLUE,hud.V.GUIDE_WIDTH,0.42)
+	hud.strokes(ring,hud.WHITE,hud.V.ARC_WIDTH,0.79)
+	hud.strokes(horizon,hud.WHITE,1.3,0.73)
 	for azimuth in range(0,360,30):
 		for elevation in [-70,-40,-15,0,15,40,70]:
 			var ray := direction(azimuth,elevation)
 			if ray.dot(forward)<0.64:
 				continue
 			var p := project(hud,ray)+Vector2(4,-5)
-			if hud.visible_point(p,12):
+			if hud.visible_point(p,12) and absf(p.x-hud.size.x/2)>72:
 				var label := "%+d°" % elevation if elevation!=0 else "%03d" % azimuth
 				hud.txt(p,label,13,hud.BLUE,0)
 
@@ -131,9 +139,9 @@ func draw_world_ticks(hud) -> void:
 		var major := posmod(roundi((coordinate.x+coordinate.z)/WORLD_STEP),2)==0
 		var arm := 4.0 if major else 2.6
 		lines.append_array(PackedVector2Array([p-Vector2(arm,0),p+Vector2(arm,0),p-Vector2(0,arm),p+Vector2(0,arm)]))
-		if major and distance_sq < 82*82:
+		if hud.coordinates and major and distance_sq < 82*82:
 			labels.append({"position":p,"coordinate":coordinate,"distance":distance_sq})
-	hud.strokes(lines,hud.CYAN,1.0,0.43)
+	hud.strokes(lines,hud.CYAN,1.0,0.35)
 	labels.sort_custom(func(a,b): return a.distance<b.distance)
 	var used: Array[Rect2] = []
 	for item in labels:
@@ -143,7 +151,7 @@ func draw_world_ticks(hud) -> void:
 		if used.any(func(other: Rect2): return box.intersects(other)):
 			continue
 		if hud.visible_point(p+Vector2(55,0),32):
-			hud.txt(p,"E%+d  N%+d  Y%d" % [position.x,-position.z,position.y],12,Color("a2d7e3"),0)
+			hud.txt(p,"E%+d  N%+d  Y%d" % [position.x,-position.z,position.y],12,hud.CYAN,0)
 			used.append(box)
 			if used.size()==6:
 				break

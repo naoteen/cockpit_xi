@@ -1,6 +1,7 @@
 extends Node3D
 
 signal switch_pressed(index: int)
+const V = preload("res://scripts/ui/visual_profile.gd")
 const MFD = preload("res://scripts/ui/mfd.gd")
 const Data = preload("res://scripts/ui/display_data.gd")
 var displays: Array[MFD] = []
@@ -18,7 +19,7 @@ func build(art, layout: Node3D) -> void:
 		displays.append(mfd)
 		mfd.switch_pressed.connect(func(index): switch_pressed.emit(index))
 		var d := mfd.dimensions
-		block(art,mfd,Vector3(0,0,-0.049),Vector3(d.x+0.065,d.y+0.059,0.126),"141e2b")
+		block(art,mfd,Vector3(0,0,-0.049),Vector3(d.x+0.065,d.y+0.059,0.126),V.BEZEL)
 		block(art,mfd,Vector3(0,0,-0.15),Vector3(d.x*0.8,d.y*0.68,0.125),"283645")
 		block(art,mfd,Vector3(0,-d.y*0.53,-0.25),Vector3(d.x*0.35,0.1,0.57),"253140")
 		block(art,mfd,Vector3(0,-d.y*0.53,-0.18),Vector3(d.x*0.25,0.04,0.38),"4c5d70")

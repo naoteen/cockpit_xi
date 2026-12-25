@@ -1,0 +1,28 @@
+{
+  "art": "industrial",
+  "draw_calls_last": 159,
+  "fps": 154.439747774744,
+  "fps_cap": 0,
+  "frame_ms": {
+    "max": 12.635,
+    "p50": 6.382,
+    "p95": 7.017,
+    "p99": 7.587
+  },
+  "frames": 9267,
+  "godot": "4.8-stable (official)",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "pid": 32624,
+  "preset": "facility",
+  "renderer": "gl_compatibility",
+  "sample_s": 60.0039829999999,
+  "viewport": [
+    1280.0,
+    720.0
+  ],
+  "vsync_mode": 0,
+  "window": [
+    1920,
+    1080
+  ]
+}

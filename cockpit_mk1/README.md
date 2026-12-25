@@ -1,5 +1,19 @@
 # TERN　｜　COCKPIT Mk.I
 
+## 表示と音の評価
+
+[比較スライダー](docs/av/index.html) · [表示と性能](docs/VISUAL_IMPLEMENTATION_REPORT.md) · [音響](docs/AUDIO_IMPLEMENTATION_REPORT.md)
+
+この README のあるディレクトリで、PowerShell からそれぞれ起動できます。
+
+```powershell
+.\tools\Start.ps1 -Preview ground -HD -Sound
+.\tools\Start.ps1 -Preview audio
+```
+
+プレビューは V で外界、B で HUD、P で給電、J で脚故障、M で警報確認、F2 で下方、F12 で保存。Esc で設定。飛行中は MAIN の DISPLAY で GRID、座標ラベル COORD、IR を個別に変更できます。
+
+
 二つのパッドを結ぶ、架空の単座飛行艇の手動試験版。既存 COMMONS、ネットワーク、LLM は不要。ゲームは冷間停止から始まる。機体と音は差し替えを想定した仮素材。
 
 ## 最短起動
@@ -29,7 +43,7 @@ $engine = (Get-Content .\tools.local.json -Raw -Encoding UTF8 | ConvertFrom-Json
 
 1. `1` でバッテリー、`2` で発電機。約 2.6 秒後に ONLINE を確認。`3` 主母線、`4` 冷却 AUTO、ポンプの FLOW が出てから `5` で ARM。F2 で下方を向き、独立した BATT スイッチと左 MFD の ELEC・PROP、右 MFD の THERMAL からも操作できる。
 2. `Space` を約 2 秒押し、離して昇降率が落ち着いたら `H`。B パッドは正面 160 m。初回は脚を出したままでよい。
-3. `W` で前進。残り約 12〜15 m で離す。必要なら短く `WASD` で修正。HUD 上の PAD B マーカーを目安に、SPD がほぼゼロになるまで待つ。
+3. `W` で前進。十分に加速した場合は残り約 40〜45 m を目安に離す。必要なら短く `WASD` で修正。HUD 上の PAD B マーカーを目安に、SPD がほぼゼロになるまで待つ。
 4. 脚が DOWN であることを確認し `C` で降下。高度保持は自動解除される。FEET が 3 / 3 になり GROUND と出たら離す。LANDINGS が 1 になれば B に到着。
 5. 続けて再離陸すると A が目標になる。終了する場合は `5 → 3 → 2 → 1` で電源を切り、`Esc` から終了。
 

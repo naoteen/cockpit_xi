@@ -44,6 +44,7 @@ func update(view: Viewport, art: String, preset: String) -> int:
 		"viewport":[resolution.x,resolution.y],"window":[window_size.x,window_size.y],
 		"vsync_mode":DisplayServer.window_get_vsync_mode(),"fps_cap":Engine.max_fps,
 		"gpu":RenderingServer.get_video_adapter_name(),"godot":Engine.get_version_info().string,
+		"draw_calls_last":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		"frames":frames.size(),"fps":frames.size()*1000.0/elapsed,
 		"sample_s":elapsed/1000.0,"frame_ms":{"p50":percentile(0.5),"p95":percentile(0.95),
 			"p99":percentile(0.99),"max":frames[-1]}}, "  "))

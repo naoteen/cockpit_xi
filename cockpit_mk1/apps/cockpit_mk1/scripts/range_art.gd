@@ -27,17 +27,70 @@ func set_night(night: bool) -> void:
 	daylight.light_energy = 0.29 if night else 1.18
 	daylight.rotation_degrees = Vector3(-26,-151,0) if night else Vector3(-36,-49,0)
 	if industrial:
-		sky.sky_top_color = Color("1e2d46") if night else Color("476778")
-		sky.sky_horizon_color = Color("737e90") if night else Color("c2c9c7")
-		sky.ground_horizon_color = sky.sky_horizon_color
-		sky.ground_bottom_color = Color("232b2f") if night else Color("77796c")
-		environment.ambient_light_color = Color("a2adc4") if night else Color("c9d7df")
-		environment.ambient_light_energy = 0.36 if night else 0.58
-		environment.fog_light_color = Color("596675") if night else Color("b3bdbd")
-		environment.fog_density = 0.00135
-		daylight.light_color = Color("b1c2eb") if night else Color("fff0d8")
-		daylight.light_energy = 0.28 if night else 1.34
-		daylight.rotation_degrees = Vector3(-19,-133,0) if night else Vector3(-23,-62,0)
+		set_light(2 if night else 0)
+
+func set_light(style: int) -> void:
+	var sky: ProceduralSkyMaterial = environment.sky.sky_material
+	sky.sky_top_color = Color(["315575","23345c","101c37"][style])
+	sky.sky_horizon_color = Color(["dad7c5","fba379","67769a"][style])
+	sky.sky_curve = [0.33,0.24,0.39][style]
+	sky.ground_horizon_color = sky.sky_horizon_color
+	sky.ground_bottom_color = Color(["65665f","514354","272d40"][style])
+	environment.ambient_light_color = Color(["adc5e1","839ad0","849bcf"][style])
+	environment.ambient_light_energy = [0.50,0.40,0.28][style]
+	environment.fog_light_color = Color(["7e95ac","997d89","566587"][style])
+	environment.fog_density = [0.00072,0.00090,0.0013][style]
+	environment.fog_sky_affect = 0.045
+	daylight.light_color = Color(["ffefda","ffae71","b1c2eb"][style])
+	daylight.light_specular = 0.36
+	daylight.light_energy = [1.02,0.84,0.24][style]
+	daylight.rotation_degrees = [Vector3(-33,-58,0),Vector3(-9,-125,0),Vector3(-19,-133,0)][style]
+
+# Two continuous, non-colliding ridgelines. Noise is sampled once at construction.
+func ridge(layer: int) -> void:
+	const N := 512
+	var noise := FastNoiseLite.new()
+	noise.seed = 2409+layer
+	noise.frequency = 0.004
+	noise.fractal_octaves = 5
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for row in 10:
+		var t := float(row)/9
+		for n in N+1:
+			var angle := TAU*(n%N)/N
+			var ray := Vector3(sin(angle),0,cos(angle))
+			var base := ray*(535+layer*360)
+			var height := (102.0+layer*78.0)*(1.0+noise.get_noise_2d(base.x,base.z)*0.93)
+			var detail := noise.get_noise_2d(base.x*2+91*t,base.z*2-142*t)
+			var pos := ray*(345+layer*310+260*t+detail*56)
+			pos.y = -9+height*pow(t,1.18)+detail*47*t
+			pos.z -= 70
+			st.set_uv(Vector2(n*0.25,pos.y/34.0))
+			st.add_vertex(pos)
+			if row>0 and n>0:
+				var k := row*(N+1)+n
+				for idx in [k-N-2,k,k-1,k-N-2,k-N-1,k]:
+					st.add_index(idx)
+	st.generate_normals()
+	st.generate_tangents()
+	var mountain := MeshInstance3D.new()
+	mountain.mesh = st.commit()
+	mountain.material_override = facility.surface("basalt",Color("65788a" if layer else "77828a"))
+	mountain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mountain)
+
+func tower() -> void:
+	facility.add(self,"Shaft",Vector3(47,11,-72),Vector3(6,22,6),"concrete","969e9f",0.24,4)
+	facility.add(self,"Foot",Vector3(47,1,-72),Vector3(6.1,2,6.1),"alloy","4e5660",0.1,2)
+	facility.add(self,"Gallery",Vector3(47,22,-72),Vector3(12,5,11),"alloy","384c5a",0.29,4)
+	facility.add(self,"Cap",Vector3(47,25,-72),Vector3(13,1,12),"alloy",PAINT,0.14,3)
+	for h in [5,11,17]:
+		facility.add(self,"Joint",Vector3(47,h,-72),Vector3(6.05,0.16,6.05),"alloy","535f6b",0.02,2)
+	for side in [-1,1]:
+		for j in range(-2,3):
+			facility.add(self,"Frame",Vector3(47+j*2.3,22,-72+side*5.49),Vector3(0.17,4.9,0.2),"alloy","8b9498",0.04,2)
+			facility.add(self,"Frame",Vector3(47+side*6,22,-72+j*2.1),Vector3(0.17,4.9,0.2),"alloy","8b9498",0.04,2)
 
 func mat(code: String) -> StandardMaterial3D:
 	if not mats.has(code):
@@ -159,9 +212,9 @@ func _ready() -> void:
 	add_child(sun)
 	set_night(false)
 	if industrial:
-		_block(Vector3(0,-0.30,0),Vector3(12000,0.2,12000),"777a71")
-		facility.add(self,"GradedGround",Vector3(0,-0.034,-99),Vector3(268,0.061,432),"basalt","a4a7a0",0,9.6)
-		facility.add(self,"Taxiway",Vector3(0,-0.051,-80),Vector3(62,0.1,212),"concrete","adb1ad",0.014,7.4)
+		_block(Vector3(0,-0.30,0),Vector3(12000,0.2,12000),"525852")
+		facility.add(self,"GradedGround",Vector3(0,-0.034,-99),Vector3(268,0.061,432),"basalt","878d8d",0,9.6)
+		facility.add(self,"Taxiway",Vector3(0,-0.051,-80),Vector3(62,0.1,212),"concrete","979fa3",0.014,7.4)
 		for side in [-1,1]:
 			facility.add(self,"TaxiShoulder",Vector3(side*34.1,-0.045,-80),Vector3(6,0.083,212),
 				"asphalt","c0c5c5",0.01,4.1)
@@ -185,15 +238,21 @@ func _ready() -> void:
 		_hangar(Vector3(-63,0,-35-i*39),8+i*1.5,32)
 	_hangar(Vector3(58,0,-183),13,38)
 	_hangar(Vector3(14,0,-250),14,54)
-	_block(Vector3(47,11,-72),Vector3(6,22,6),SNOW)
-	_block(Vector3(47,22,-72),Vector3(12,5,11),SLATE)
-	_block(Vector3(47,25,-72),Vector3(13,1,12),PAINT)
+	if industrial:
+		tower()
+	else:
+		_block(Vector3(47,11,-72),Vector3(6,22,6),SNOW)
+		_block(Vector3(47,22,-72),Vector3(12,5,11),SLATE)
+		_block(Vector3(47,25,-72),Vector3(13,1,12),PAINT)
 	_solid(Vector3(47,11,-72),Vector3(6,22,6))
 	_solid(Vector3(47,22,-72),Vector3(12,6,11))
 	_mast(Vector3(47,25,-72),9,SNOW)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
-	for i in 72:
+	if industrial:
+		ridge(0)
+		ridge(1)
+	for i in (0 if industrial else 72):
 		var a := TAU*i/72
 		var r := rng.randf_range(450,850)
 		var h := rng.randf_range(42,185)
@@ -205,10 +264,8 @@ func _ready() -> void:
 		mesa.top_radius = rng.randf_range(10,78)
 		mesa.bottom_radius = 161
 		mesa.height = h
-		mesa.material = mat(("4c5753" if i%3 else "4b5555") if industrial else (ROCK if i%3 else "956b5c"))
+		mesa.material = mat((ROCK if i%3 else "956b5c"))
 		peak.mesh = mesa
-		if industrial:
-			peak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		peak.position = center + Vector3.UP*(h/2-5)
 		add_child(peak)
 	_bake()
@@ -221,7 +278,7 @@ func box(parent: Node3D, pos: Vector3, size: Vector3, code: String) -> MeshInsta
 	mesh.size = size
 	mesh.material = mat(code)
 	item.mesh = mesh
-	if industrial and code in ["141e2b","283645","253140","4c5d70","253444","162230","172230","131b27","283646","4b5d71"]:
+	if industrial and code in ["252c34","283645","253140","4c5d70","253444","162230","172230","131b27","283646","4b5d71"]:
 		item.mesh = facility.beveled_box(size,0.009,0.27)
 		item.material_override = facility.surface("alloy",Color(code).lerp(Color("505964"),0.25))
 	item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TERN Mk.I　表示比較</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1020;color:#dce8f5;font:15px system-ui;margin:2em auto;width:min(96%,144vh,1680px)}
+header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:22px;letter-spacing:.08em}small{color:#9eaccf}
+button{border:1px solid #394569;background:#191f3b;border-radius:4px;padding:8px 14px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#101329;background:#8de7ef}
+figure{position:relative;margin:16px 0;aspect-ratio:16/9;cursor:ew-resize;touch-action:pan-y}
+img{position:absolute;inset:0;width:100%;user-select:none;pointer-events:none}#a{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:"";position:absolute;inset:0 auto 0 var(--split);width:2px;background:#8de7ef;box-shadow:0 0 8px #101329}
+input{accent-color:#8de7ef;flex:1}a{color:#8de7ef}
+</style>
+<header><h1>TERN　/　表示比較</h1><small>Godot 4.8　·　GL Compatibility　·　RTX 4070　·　1920 × 1080</small></header>
+<nav></nav>
+<figure style="--split:50%"><img id="b" alt="右側の画像"><img id="a" alt="左側の画像"></figure>
+<footer><a id="left"></a><input type="range" aria-label="比較位置" value="50"><a id="right"></a></footer>
+<p><small>境界をドラッグして比較できます。左右のリンクで原寸画像を開けます。</small></p>
+<script>
+const get = s => document.querySelector(s)
+const figure = get('figure'), range = get('input')
+function position(x) {
+  range.value = x
+  figure.style.setProperty('--split',range.value+'%')
+}
+range.oninput = () => position(range.value)
+function drag(e) {
+  const box = figure.getBoundingClientRect()
+  position(100*(e.clientX-box.left)/box.width)
+}
+figure.onpointerdown = e => {figure.setPointerCapture(e.pointerId);drag(e)}
+figure.onpointermove = e => {if(figure.hasPointerCapture(e.pointerId)) drag(e)}
+const scenes = [
+  ['正面','before-day','after-day'],['下方 MFD','before-down','after-down'],
+  ['自由視点','before-left','after-left'],['着陸施設','before-facility','after-facility'],
+  ['IR','before-ir','after-ir'],['HUDのみ','before-day','hud-day'],
+  ['計器のみ','before-day','instruments-day'],['背景のみ','before-day','terrain-day'],
+  ['時間帯','after-day','after-dusk','DAY','DUSK'],['地上','after-ground','sunset-ground','DAY','DUSK'],['脚故障','after-systems','after-ack','GEAR JAM','ACK ・ 右画面は ALERT']
+]
+for(const [name,a,b,l='変更前',r='変更後'] of scenes){
+  const button = document.createElement('button')
+  button.textContent = name
+  button.onclick = () => {
+    for(const item of document.querySelectorAll('button')) item.setAttribute('aria-pressed',item===button)
+    get('#left').href = get('#a').src = a+'.png'
+    get('#right').href = get('#b').src = b+'.png'
+    get('#left').textContent = l
+    get('#right').textContent = r
+    position(50)
+  }
+  get('nav').append(button)
+}
+get('button').click()
+</script></html>

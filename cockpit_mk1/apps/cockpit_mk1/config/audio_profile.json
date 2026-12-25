@@ -1,0 +1,27 @@
+{
+  "rate":48000, "seed":4271,
+  "bus_db":{"Ambience":-12,"Propulsion":-10,"Mechanical":-9,"UI":-12,"Info":-8,"Alert":-3},
+  "repeat":{"urgent_notice":1.2,"system_warning":2.0},
+  "cues":{
+    "info_popup":{"bus":"Info","hz":[1050,1050,1050],"step":0.22,"duration":0.115,"harmonics":[1,0,0.18,0,0.04],"peak":-12},
+    "contact_acquired":{"bus":"Info","hz":[550],"duration":0.56,"harmonics":[1,0,0.25,0,0.08],"am":5.5,"peak":-13},
+    "system_warning":{"bus":"Alert","hz":[1100,820,1100,940,1100,820,940,1100],"duration":0.093,"harmonics":[1,0.03,0.2,0,0.07],"peak":-11},
+    "urgent_notice":{"bus":"Alert","hz":[990,990,990,990],"duration":0.106,"step":0.202,"harmonics":[1,0,0.12,0.07,0.05],"peak":-10},
+    "caution":{"bus":"Alert","hz":[780],"duration":0.155,"harmonics":[1,0,0.09],"peak":-13},
+    "cabin_electric_loop":{"bus":"Ambience","partials":[[96,1],[192,0.22],[246,0.13]],"noise":[40,200,0.34],"am":0.375,"duration":8,"loop":true,"peak":-10},
+    "cabin_fan_loop":{"bus":"Ambience","partials":[[606,0.025]],"noise":[150,900,1.0],"am":0.25,"duration":8,"loop":true,"peak":-9},
+    "generator_loop":{"bus":"Ambience","partials":[[81,0.7],[156,0.25],[245,0.33],[326,0.08]],"noise":[68,455,0.37],"am":0.625,"duration":8,"loop":true,"peak":-10},
+    "propulsion_loop":{"bus":"Propulsion","partials":[[55,0.65],[113,0.57],[141,0.25],[308,0.12]],"noise":[90,900,0.9],"am":0.5,"duration":8,"loop":true,"peak":-7},
+    "system_transition":{"bus":"UI","hz":[660],"end":920,"duration":0.26,"peak":-16},
+    "ui_click":{"bus":"UI","partials":[[1340,0.3]],"noise":[690,3200,1],"duration":0.035,"decay":86,"peak":-12},
+    "ui_accept":{"bus":"UI","hz":[890],"duration":0.08,"peak":-12},
+    "ui_reject":{"bus":"UI","hz":[395],"end":220,"duration":0.145,"peak":-12},
+    "mode_change":{"bus":"UI","hz":[760,1030],"duration":0.078,"step":0.108,"peak":-14},
+    "generator_start":{"bus":"Mechanical","partials":[[55,0.52],[95,0.18]],"noise":[60,510,0.3],"sweep":104,"duration":1.5,"peak":-8},
+    "gear_move":{"bus":"Mechanical","partials":[[185,0.4],[453,0.22],[930,0.06]],"noise":[100,440,0.45],"duration":1,"loop":true,"peak":-11},
+    "gear_stop":{"bus":"Mechanical","partials":[[132,0.4]],"noise":[80,920,1],"duration":0.12,"decay":30,"peak":-9},
+    "contact":{"bus":"Mechanical","partials":[[85,0.68]],"noise":[70,1200,1],"duration":0.195,"decay":19,"peak":-8},
+    "impact":{"bus":"Mechanical","partials":[[61,0.54],[131,0.45]],"noise":[65,1800,1],"duration":0.37,"decay":13,"peak":-7},
+    "shot":{"bus":"Mechanical","partials":[[145,0.7]],"noise":[150,3400,1],"sweep":1150,"duration":0.085,"decay":44,"peak":-9}
+  }
+}

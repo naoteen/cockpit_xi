@@ -1,0 +1,611 @@
+{
+  "source": "original procedural synthesis; reference characteristics R01-R06",
+  "format": "PCM16 mono",
+  "rate": 48000,
+  "cues": {
+    "info_popup": {
+      "path": "assets/audio/info_popup.wav",
+      "seed": 5358,
+      "params": {
+        "bus": "Info",
+        "hz": [
+          1050,
+          1050,
+          1050
+        ],
+        "step": 0.22,
+        "duration": 0.115,
+        "harmonics": [
+          1,
+          0,
+          0.18,
+          0,
+          0.04
+        ],
+        "peak": -12
+      },
+      "seconds": 0.555,
+      "peak_dbfs": -12.0,
+      "rms_dbfs": -16.056,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 2277,
+      "sha256": "72b932c2abce7a06e3fac71bf992d9118a3d09e96269adc2f745ec0757c84061"
+    },
+    "contact_acquired": {
+      "path": "assets/audio/contact_acquired.wav",
+      "seed": 5960,
+      "params": {
+        "bus": "Info",
+        "hz": [
+          550
+        ],
+        "duration": 0.56,
+        "harmonics": [
+          1,
+          0,
+          0.25,
+          0,
+          0.08
+        ],
+        "am": 5.5,
+        "peak": -13
+      },
+      "seconds": 0.56,
+      "peak_dbfs": -13.0,
+      "rms_dbfs": -15.444,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 1362,
+      "sha256": "e6d5a02dade99431ea0e5913bdf1108eb2543d21dab9778e00dcea7ae077a9d4"
+    },
+    "system_warning": {
+      "path": "assets/audio/system_warning.wav",
+      "seed": 5801,
+      "params": {
+        "bus": "Alert",
+        "hz": [
+          1100,
+          820,
+          1100,
+          940,
+          1100,
+          820,
+          940,
+          1100
+        ],
+        "duration": 0.093,
+        "harmonics": [
+          1,
+          0.03,
+          0.2,
+          0,
+          0.07
+        ],
+        "peak": -11
+      },
+      "seconds": 0.744,
+      "peak_dbfs": -11.0,
+      "rms_dbfs": -12.992,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 3045,
+      "sha256": "031f815ba066530f8b4e6870c7860809ed8caec69def65c3d9fb5d2f0062afda"
+    },
+    "urgent_notice": {
+      "path": "assets/audio/urgent_notice.wav",
+      "seed": 5669,
+      "params": {
+        "bus": "Alert",
+        "hz": [
+          990,
+          990,
+          990,
+          990
+        ],
+        "duration": 0.106,
+        "step": 0.202,
+        "harmonics": [
+          1,
+          0,
+          0.12,
+          0.07,
+          0.05
+        ],
+        "peak": -10
+      },
+      "seconds": 0.712,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -15.202,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 2633,
+      "sha256": "8250ce40ca00303651dd6c33b69ad0ddaf02ac191f3e439421886dc16339a40d"
+    },
+    "caution": {
+      "path": "assets/audio/caution.wav",
+      "seed": 5026,
+      "params": {
+        "bus": "Alert",
+        "hz": [
+          780
+        ],
+        "duration": 0.155,
+        "harmonics": [
+          1,
+          0,
+          0.09
+        ],
+        "peak": -13
+      },
+      "seconds": 0.155,
+      "peak_dbfs": -13.0,
+      "rms_dbfs": -15.984,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 1044,
+      "sha256": "ef2d932c0851903f10f1ea74ed8f586304711eb607a9271b181337cac95ec74a"
+    },
+    "cabin_electric_loop": {
+      "path": "assets/audio/cabin_electric_loop.wav",
+      "seed": 6255,
+      "params": {
+        "bus": "Ambience",
+        "partials": [
+          [
+            96,
+            1
+          ],
+          [
+            192,
+            0.22
+          ],
+          [
+            246,
+            0.13
+          ]
+        ],
+        "noise": [
+          40,
+          200,
+          0.34
+        ],
+        "am": 0.375,
+        "duration": 8,
+        "loop": true,
+        "peak": -10
+      },
+      "seconds": 8.0,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -17.13,
+      "loop": true,
+      "boundary_delta": -6,
+      "slope_delta": 152,
+      "max_delta": 412,
+      "sha256": "5043de361eec910b72ac669bfcbcd086fab6cfa63f827543ed82eee493f42fa0"
+    },
+    "cabin_fan_loop": {
+      "path": "assets/audio/cabin_fan_loop.wav",
+      "seed": 5721,
+      "params": {
+        "bus": "Ambience",
+        "partials": [
+          [
+            606,
+            0.025
+          ]
+        ],
+        "noise": [
+          150,
+          900,
+          1.0
+        ],
+        "am": 0.25,
+        "duration": 8,
+        "loop": true,
+        "peak": -9
+      },
+      "seconds": 8.0,
+      "peak_dbfs": -9.0,
+      "rms_dbfs": -21.832,
+      "loop": true,
+      "boundary_delta": -1780,
+      "slope_delta": 1267,
+      "max_delta": 3929,
+      "sha256": "1add7948954bc9fa08144233935ad7749819a0a3492fcb7a12f70123772336f7"
+    },
+    "generator_loop": {
+      "path": "assets/audio/generator_loop.wav",
+      "seed": 5775,
+      "params": {
+        "bus": "Ambience",
+        "partials": [
+          [
+            81,
+            0.7
+          ],
+          [
+            156,
+            0.25
+          ],
+          [
+            245,
+            0.33
+          ],
+          [
+            326,
+            0.08
+          ]
+        ],
+        "noise": [
+          68,
+          455,
+          0.37
+        ],
+        "am": 0.625,
+        "duration": 8,
+        "loop": true,
+        "peak": -10
+      },
+      "seconds": 8.0,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -19.294,
+      "loop": true,
+      "boundary_delta": 272,
+      "slope_delta": 170,
+      "max_delta": 617,
+      "sha256": "5eea75ff331b09779deb65af7c64a19bc5efe6f46af1f7367780b0258dac14cf"
+    },
+    "propulsion_loop": {
+      "path": "assets/audio/propulsion_loop.wav",
+      "seed": 5923,
+      "params": {
+        "bus": "Propulsion",
+        "partials": [
+          [
+            55,
+            0.65
+          ],
+          [
+            113,
+            0.57
+          ],
+          [
+            141,
+            0.25
+          ],
+          [
+            308,
+            0.12
+          ]
+        ],
+        "noise": [
+          90,
+          900,
+          0.9
+        ],
+        "am": 0.5,
+        "duration": 8,
+        "loop": true,
+        "peak": -7
+      },
+      "seconds": 8.0,
+      "peak_dbfs": -7.001,
+      "rms_dbfs": -18.392,
+      "loop": true,
+      "boundary_delta": 444,
+      "slope_delta": 843,
+      "max_delta": 1829,
+      "sha256": "b1b355554a2a99bfcff558600a7ea7cc2aec609ed4b8c3453f43ba050480adbb"
+    },
+    "system_transition": {
+      "path": "assets/audio/system_transition.wav",
+      "seed": 6142,
+      "params": {
+        "bus": "UI",
+        "hz": [
+          660
+        ],
+        "end": 920,
+        "duration": 0.26,
+        "peak": -16
+      },
+      "seconds": 0.26,
+      "peak_dbfs": -16.001,
+      "rms_dbfs": -18.866,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 796,
+      "sha256": "83bfe941d87cd27507cad8fd74ac773188dd382a482da55c57c8f8842d982b9c"
+    },
+    "ui_click": {
+      "path": "assets/audio/ui_click.wav",
+      "seed": 5106,
+      "params": {
+        "bus": "UI",
+        "partials": [
+          [
+            1340,
+            0.3
+          ]
+        ],
+        "noise": [
+          690,
+          3200,
+          1
+        ],
+        "duration": 0.035,
+        "decay": 86,
+        "peak": -12
+      },
+      "seconds": 0.035,
+      "peak_dbfs": -12.0,
+      "rms_dbfs": -25.579,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 7562,
+      "sha256": "e61be77b87ba7445f5a013231c260c153f5061ba6f7e404a28c6d201d0fbcacc"
+    },
+    "ui_accept": {
+      "path": "assets/audio/ui_accept.wav",
+      "seed": 5212,
+      "params": {
+        "bus": "UI",
+        "hz": [
+          890
+        ],
+        "duration": 0.08,
+        "peak": -12
+      },
+      "seconds": 0.08,
+      "peak_dbfs": -12.0,
+      "rms_dbfs": -15.173,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 1291,
+      "sha256": "ff77d09fc44999d76b0c6a2d177e7daa9235f33eb8c52d226a2422a72f5559da"
+    },
+    "ui_reject": {
+      "path": "assets/audio/ui_reject.wav",
+      "seed": 5225,
+      "params": {
+        "bus": "UI",
+        "hz": [
+          395
+        ],
+        "end": 220,
+        "duration": 0.145,
+        "peak": -12
+      },
+      "seconds": 0.145,
+      "peak_dbfs": -12.0,
+      "rms_dbfs": -15.093,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 564,
+      "sha256": "567b34b200e94bffcf8f02fd851127665e040c836eb0a04679db5c32cf25a03f"
+    },
+    "mode_change": {
+      "path": "assets/audio/mode_change.wav",
+      "seed": 5401,
+      "params": {
+        "bus": "UI",
+        "hz": [
+          760,
+          1030
+        ],
+        "duration": 0.078,
+        "step": 0.108,
+        "peak": -14
+      },
+      "seconds": 0.186,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -17.651,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 1186,
+      "sha256": "d786e96861d188b4850e2dbb252d3e7a8749ea167eb3faa58d1079d7c228d2b4"
+    },
+    "generator_start": {
+      "path": "assets/audio/generator_start.wav",
+      "seed": 5891,
+      "params": {
+        "bus": "Mechanical",
+        "partials": [
+          [
+            55,
+            0.52
+          ],
+          [
+            95,
+            0.18
+          ]
+        ],
+        "noise": [
+          60,
+          510,
+          0.3
+        ],
+        "sweep": 104,
+        "duration": 1.5,
+        "peak": -8
+      },
+      "seconds": 1.5,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -15.945,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 1025,
+      "sha256": "976bf3931ece8390a30210b6c3bfd47cbfdf42c74234c466bd162b8a7e462067"
+    },
+    "gear_move": {
+      "path": "assets/audio/gear_move.wav",
+      "seed": 5220,
+      "params": {
+        "bus": "Mechanical",
+        "partials": [
+          [
+            185,
+            0.4
+          ],
+          [
+            453,
+            0.22
+          ],
+          [
+            930,
+            0.06
+          ]
+        ],
+        "noise": [
+          100,
+          440,
+          0.45
+        ],
+        "duration": 1,
+        "loop": true,
+        "peak": -11
+      },
+      "seconds": 1.0,
+      "peak_dbfs": -11.0,
+      "rms_dbfs": -20.105,
+      "loop": true,
+      "boundary_delta": 658,
+      "slope_delta": 705,
+      "max_delta": 1253,
+      "sha256": "0bfbef994de132477fe8538838dc408f1f9cafeb15d2763e94cb22e50eb1e4e3"
+    },
+    "gear_stop": {
+      "path": "assets/audio/gear_stop.wav",
+      "seed": 5235,
+      "params": {
+        "bus": "Mechanical",
+        "partials": [
+          [
+            132,
+            0.4
+          ]
+        ],
+        "noise": [
+          80,
+          920,
+          1
+        ],
+        "duration": 0.12,
+        "decay": 30,
+        "peak": -9
+      },
+      "seconds": 0.12,
+      "peak_dbfs": -9.0,
+      "rms_dbfs": -24.91,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 3299,
+      "sha256": "4c941b4e95075791382b85f12cd53d7bcce6645ea978906fc76ba95f5eed864c"
+    },
+    "contact": {
+      "path": "assets/audio/contact.wav",
+      "seed": 5019,
+      "params": {
+        "bus": "Mechanical",
+        "partials": [
+          [
+            85,
+            0.68
+          ]
+        ],
+        "noise": [
+          70,
+          1200,
+          1
+        ],
+        "duration": 0.195,
+        "decay": 19,
+        "peak": -8
+      },
+      "seconds": 0.195,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -24.443,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 3278,
+      "sha256": "ced4bbd55886a6a08f1a70bbb09a8be9959b6117247eff54f211f5204c864199"
+    },
+    "impact": {
+      "path": "assets/audio/impact.wav",
+      "seed": 4909,
+      "params": {
+        "bus": "Mechanical",
+        "partials": [
+          [
+            61,
+            0.54
+          ],
+          [
+            131,
+            0.45
+          ]
+        ],
+        "noise": [
+          65,
+          1800,
+          1
+        ],
+        "duration": 0.37,
+        "decay": 13,
+        "peak": -7
+      },
+      "seconds": 0.37,
+      "peak_dbfs": -7.001,
+      "rms_dbfs": -23.43,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 5245,
+      "sha256": "b51ff9aae8af6705e5572b2683d4eb342b7c4fc48c525a4933121893483f11c6"
+    },
+    "shot": {
+      "path": "assets/audio/shot.wav",
+      "seed": 4717,
+      "params": {
+        "bus": "Mechanical",
+        "partials": [
+          [
+            145,
+            0.7
+          ]
+        ],
+        "noise": [
+          150,
+          3400,
+          1
+        ],
+        "sweep": 1150,
+        "duration": 0.085,
+        "decay": 44,
+        "peak": -9
+      },
+      "seconds": 0.085,
+      "peak_dbfs": -9.0,
+      "rms_dbfs": -23.336,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 6935,
+      "sha256": "c393e5ae1ec064bb3853e7da78cf6ecf1a669a0accdc4990ecd2685b9dea2c87"
+    }
+  }
+}

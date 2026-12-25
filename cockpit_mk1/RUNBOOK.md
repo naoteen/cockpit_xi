@@ -62,6 +62,32 @@ $local = Get-Content .\tools.local.json -Raw -Encoding UTF8 | ConvertFrom-Json
 & $local.godot --main-pack "$PWD\build\Tern.pck"
 ```
 
+## ローカル LLM を使った開発
+
+自宅 PC では LM Studio で `qwen4-35b-a3b` をロードし、`http://127.0.0.1:1234` で API サーバーを起動する。ユーザーの Codex 設定 (`~/.codex/config.toml`) は以下の Windows サンドボックス設定で動作確認済み。
+
+```toml
+[windows]
+sandbox = "elevated"
+
+[features]
+prefer_mxc = true
+```
+
+このフォルダで PowerShell 7 を開き、開発用のローカル Codex を起動する。
+
+```powershell
+codex --oss --local-provider lmstudio -m qwen4-35b-a3b --sandbox workspace-write
+```
+
+Python からの接続試験は、リポジトリ直下に構築済みの venv を使う。
+
+```powershell
+& ..\.venv\Scripts\python.exe .\tools\check_local_llm.py --model qwen4-35b-a3b --timeout 120
+```
+
+API の実推論と、ローカル Codex からの具体的なファイル修正指示・テスト実行に成功。自律的な複数段階の修正ではパッチ形式エラーや応答中断が発生したため、短いタスクを対象にする。ゲーム内チャットと Python の機体 API は MK4・MK5 で実装する予定。実機での検査ログは `runs/setup/SETUP_REPORT.md` を参照。
+
 ## ログと復旧
 
 - ソース起動では `runs/player/` に設定 `settings.cfg`、`sortie-*.jsonl`、F12 の PNG を保存。配布版は `user://`（通常は `%APPDATA%\CockpitMk1`）。再起動は必ず冷間停止から。Esc の「再開・設定保存」で音量、感度、デッドゾーン、視野角、解像度、全画面を保存する。

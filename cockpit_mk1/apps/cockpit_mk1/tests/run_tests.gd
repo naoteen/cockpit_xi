@@ -128,6 +128,7 @@ func run() -> void:
 	await hud_preview()
 	await facility_art()
 	await training_drill()
+	await av_checks()
 	print("TESTS PASSED: " if failed == 0 else "TESTS FAILED: ",count-failed,"/",count)
 	quit(1 if failed else 0)
 
@@ -176,7 +177,7 @@ func cockpit() -> void:
 	world.read_controls = true
 	var craft = world.ship
 	await ticks(30)
-	check(world.audio.players.size()==9 and world.cockpit.visible and not world.shell.visible, "MK3 cockpit and audio")
+	check(world.audio.players.size()==20 and world.cockpit.visible and not world.shell.visible, "MK3 cockpit and audio")
 	tap(KEY_F3)
 	check(world.shell.visible and world.struts.size() == 3 and world.plumes.size() == 4, "MK3 chase camera and GLB")
 	tap(KEY_F3)
@@ -277,7 +278,7 @@ func cockpit() -> void:
 	key(KEY_W,true)
 	for k in 1000:
 		await physics_frame
-		if craft.position.z < -149.0:
+		if craft.position.z < -117.0:
 			break
 	key(KEY_W,false)
 	await ticks(220)
@@ -301,9 +302,9 @@ func cockpit() -> void:
 	check(craft.plant.instruments and not main.page.controls.is_empty(),"HUD physical battery restores screens")
 	# The dummy audio driver mixes in real time even with --fixed-fps.
 	var deadline := Time.get_ticks_msec() + 800
-	while world.audio.players["switch"].playing and Time.get_ticks_msec() < deadline:
+	while world.audio.players.ui_accept.playing and Time.get_ticks_msec() < deadline:
 		await process_frame
-	check(not world.audio.players["switch"].playing, "MK3 last switch cue finished")
+	check(not world.audio.players.ui_accept.playing, "MK3 last switch cue finished")
 	world.queue_free()
 	await process_frame
 
@@ -377,7 +378,7 @@ func hud_preview() -> void:
 	hud.clock = 0.5
 	check(hud.bearing_marker()==hud.OUTSIDE and not hud.valid("heading"),"HUD expired observation hidden")
 	tap(KEY_V)
-	check(world.preview_night and hud.night and not world.ship.plant.instruments,"HUD night preset is presentation only")
+	check(world.preview_night and not hud.night and not world.ship.plant.instruments,"HUD night preset is presentation only")
 	world.queue_free()
 	await process_frame
 
@@ -394,20 +395,38 @@ func training_drill() -> void:
 	check(world.cockpit.displays[1].page.tab==3,"TRAIN centre console page")
 	click_at(screen_for(world,1,"22"))
 	click_at(screen_for(world,1,"23"))
-	check(world.training.interval==11 and world.training.follow_speed==10,"TRAIN interval and speed console controls")
+	check(world.training.interval==11 and world.training.follow_speed==20,"TRAIN interval and speed console controls")
 	click_at(screen_for(world,1,"20"))
 	release_console()
 	check(world.training.enabled and world.training.phase=="LOCK" and world.audio.drill_phase=="LOCK",
 		"TRAIN initial locked phase and cue")
 	await ticks(2)
 	var lock_points: Array = world.training.lock_sources.duplicate()
-	var edge := world.panel.lock_indicator(world.camera.to_global(Vector3(70,0,20))) as Dictionary
-	var left_edge := world.panel.lock_indicator(world.camera.to_global(Vector3(-70,0,20))) as Dictionary
-	var side_arrows: PackedVector2Array = world.panel.warning_lines(Vector2.ZERO,1)
-	var center_y: PackedVector2Array = world.panel.reticle_lines(Vector2.ZERO)
-	check(lock_points.size()==2 and edge.heading.x>0.9 and edge.at.x>root.get_visible_rect().size.x*0.85
-		and left_edge.heading.x<0 and left_edge.at.x<150 and absf(side_arrows[0].y-side_arrows[3].y)>center_y[1].y-center_y[3].y,
-		"TRAIN larger warnings indicate the correct side even outside the view")
+	var original_rotation: Vector3 = world.camera.rotation
+	var all_views_have_warnings := true
+	var all_headings_correct := true
+	for yaw in [0.0,0.7,PI/2,PI,-PI/2]:
+		for pitch in [-1.48,-0.55,0.0,0.55,1.48]:
+			world.camera.rotation = Vector3(pitch,yaw,0)
+			var anchors: Array = world.panel.lock_anchors()
+			if anchors.size()!=2:
+				all_views_have_warnings = false
+				continue
+			for idx in anchors.size():
+				var anchor: Dictionary = anchors[idx]
+				var ray: Vector3 = anchor.ray
+				var expected: Vector3 = world.panel.observed_basis*world.panel.sphere.direction(-90.0 if idx==0 else 90.0,0)
+				all_views_have_warnings = all_views_have_warnings and ray.is_equal_approx(expected)
+				var target: Vector3 = world.camera.to_global(Vector3(35,50,100))
+				var indicator: Dictionary = world.panel.lock_indicator(anchor,target)
+				var target_ray: Vector3 = (target-world.camera.global_position).normalized()
+				var tangent := (target_ray-ray*target_ray.dot(ray)).normalized()
+				all_headings_correct = all_headings_correct and Vector3(indicator.tangent).dot(tangent)>0.98
+	world.camera.rotation = original_rotation
+	var side_arrows: PackedVector2Array = world.panel.warning_lines(Vector2.ZERO,Vector2.RIGHT)
+	check(lock_points.size()==2 and all_views_have_warnings and absf(side_arrows[0].y-side_arrows[3].y)>world.panel.size.y*0.14,
+		"TRAIN warning anchors stay fixed on aircraft HUD in all views")
+	check(all_headings_correct,"TRAIN warnings point along the sphere toward offscreen missiles")
 	await ticks(122)
 	check(world.training.phase=="LAUNCH" and world.audio.drill_phase=="LAUNCH" and world.training.active_targets()==2,
 		"TRAIN two targets launch after lock")
@@ -416,7 +435,7 @@ func training_drill() -> void:
 		and launched_points[0].distance_to(lock_points[0])<1.0,
 		"TRAIN lock warning continues on the launched missiles")
 	check(absf(world.training.next_launch-world.training.time-11.0)<0.2,"TRAIN interval schedules next wave")
-	check(world.audio.drill_players.LOCK.stream.data != world.audio.drill_players.LAUNCH.stream.data,
+	check(world.audio.players.contact_acquired.stream.data != world.audio.players.urgent_notice.stream.data,
 		"TRAIN lock and launch tones differ")
 	var ship_position: Vector3 = world.ship.global_position
 	var initial_distance: float = world.training.targets[0].position.distance_to(ship_position)
@@ -429,31 +448,31 @@ func training_drill() -> void:
 		and velocity_now.length()>initial_velocity.length() and initial_velocity.angle_to(velocity_now)>0.02,
 		"TRAIN momentum and thrust produce a curved approach")
 	var previous_scan: float = world.training.last_scan
-	for frame in 18:
+	for frame in 15:
 		await physics_frame
 		if world.training.last_scan>previous_scan:
 			break
-	check(world.training.observed_positions.size()==2 and absf(world.training.last_scan-previous_scan-0.25)<0.025,
-		"TRAIN radar keeps quarter-second samples")
+	check(world.training.observed_positions.size()==2 and absf(world.training.last_scan-previous_scan-0.1)<0.025,
+		"TRAIN radar samples every 0.1 seconds")
 	var previous_display: float = world.training.last_display
-	for frame in 33:
+	for frame in 15:
 		await physics_frame
 		if world.training.last_display>previous_display:
 			break
 	var shown: Array = world.training.presented_positions.duplicate()
 	var refreshed: float = world.training.last_display
 	check(shown.size()==2 and shown==world.training.observed_positions
-		and absf(refreshed-previous_display-0.5)<0.025,"TRAIN display uses the newest sensor sample every half second")
-	await ticks(17)
-	check(world.training.last_scan>refreshed and world.training.last_display==refreshed
+		and absf(refreshed-previous_display-0.1)<0.025,"TRAIN display uses a fresh sensor sample every 0.1 seconds")
+	await ticks(3)
+	check(world.training.last_display==refreshed
 		and world.training.presented_positions==shown,
-		"TRAIN square holds the same position even when sensor samples change")
-	for frame in 18:
+		"TRAIN square holds the same world position between samples")
+	for frame in 9:
 		await physics_frame
 		if world.training.last_display>refreshed:
 			break
 	check(world.training.presented_positions.size()==2 and world.training.presented_positions!=shown
-		and absf(world.training.last_display-refreshed-0.5)<0.025,"TRAIN marker jumps at the next display interval")
+		and absf(world.training.last_display-refreshed-0.1)<0.025,"TRAIN marker jumps at the next display interval")
 	tap(KEY_F1)
 	var first: Vector2 = world.camera.unproject_position(world.training.targets[0].global_position)
 	var move := InputEventMouseMotion.new()
@@ -463,9 +482,9 @@ func training_drill() -> void:
 	var physical_cursor: Vector2 = world.panel.sphere.project(world.panel,world.panel.aim_world)
 	check(physical_cursor.distance_to(first)<0.2 and world.panel.has_cursor,
 		"TRAIN aiming cursor follows sight ray offset=%.3f px" % physical_cursor.distance_to(first))
-	var signal_strength: float = world.audio.drill_players.LAUNCH.volume_db
-	check(signal_strength>world.audio.drill_players.LOCK.volume_db+3.0
-		and world.audio.drill_players.LAUNCH.stream.get_length()>0.7,"TRAIN launch alert intensifies")
+	var signal_strength: float = world.audio.players.urgent_notice.volume_db
+	check(signal_strength>world.audio.players.contact_acquired.volume_db+3.0
+		and world.audio.players.urgent_notice.stream.get_length()>0.7,"TRAIN launch alert intensifies")
 	tap(KEY_F)
 	await ticks(2)
 	check(world.training.hits==0 and world.training.rounds.any(func(round): return round.mesh.visible),
@@ -491,9 +510,23 @@ func training_drill() -> void:
 	check(not world.training.enabled and world.training.active_targets()==0 and world.audio.drill_phase=="OFF"
 		and world.training.presented_positions.is_empty(),
 		"TRAIN stop clears simulated targets and warnings")
+	world.ship.position.y += 15.0
+	world.ship.linear_velocity = Vector3.ZERO
+	await ticks(3)
+	world.training.command(20)
+	world.training.next_launch = world.training.time+100.0
+	world.training.targets[0].global_position = world.ship.global_position+Vector3(4.0,0.35,0)
+	world.training.targets[0].show()
+	world.training.velocities[0] = Vector3.LEFT*30.0
+	await ticks(5)
+	check(world.training.misses==1 and not world.training.targets[0].visible and world.ship.linear_velocity.x < -8.0
+		and world.ship.angular_velocity.length()>0.8,
+		"TRAIN missile blast strongly displaces and rotates ship")
+	world.training.command(20)
 	var deadline := Time.get_ticks_msec()+900
-	while Time.get_ticks_msec()<deadline and (world.audio.players.switch.playing or world.audio.drill_players.SHOT.playing):
+	while Time.get_ticks_msec()<deadline and (world.audio.players.ui_accept.playing or world.audio.players.shot.playing):
 		await process_frame
+	world.audio.stop_all()
 	world.queue_free()
 	await process_frame
 
@@ -584,3 +617,90 @@ func bench() -> void:
 	jet.jets[0].fault = true
 	jet.request(Vector3.UP*1.0e6, Vector3.ZERO, dt)
 	check(jet.jets[0].spool == 0.0 and jet.jets[1].spool > 0 and jet.jets[1].spool < jet.jets[1].target and jet.requested_lift <= jet.rated_lift, "F04 finite spool, nozzle fault")
+
+
+func av_checks() -> void:
+	var world = PreviewScene.instantiate()
+	root.add_child(world)
+	await ticks(2)
+	world.preview_sound = true
+	var sound = world.audio
+	var hud = world.panel
+	var flags = world.notices
+	var valid := true
+	for key in sound.players:
+		var player: AudioStreamPlayer = sound.players[key]
+		var stream: AudioStreamWAV = player.stream
+		var spec: Dictionary = sound.profile.cues[key]
+		valid = valid and player.bus=="Cockpit"+spec.bus and AudioServer.get_bus_index(player.bus)>0
+		valid = valid and stream.mix_rate==48000 and not stream.stereo and stream.format==AudioStreamWAV.FORMAT_16_BITS
+		valid = valid and (stream.loop_mode==AudioStreamWAV.LOOP_FORWARD)==spec.get("loop",false)
+		if spec.get("loop",false):
+			valid = valid and stream.loop_end==stream.data.size()/2
+	check(valid,"AV 20 PCM streams, loop samples and six routed buses")
+	check(not hud.coordinates and hud.world_grid,"AV debug coordinates independent from grid")
+	var pose: Transform3D = world.ship.transform
+	tap(KEY_B)
+	check(hud.style==1 and world.menu.values.world==0,"AV HUD DUSK independent of DAY")
+	tap(KEY_V)
+	tap(KEY_V)
+	check(world.menu.values.world==1 and world.ship.transform==pose,"AV DUSK keeps fixed pose")
+	world.operate(27)
+	check(hud.coordinates and hud.world_grid,"AV coordinates selectable")
+	tap(KEY_J)
+	var onset: int = hud.last_event.id
+	check(sound.last_event.id==onset and onset==flags.rows[0].id and sound.selected=="system_warning" and hud.alert_text=="GEAR JAM","AV same event ID on HUD, MFD and sound")
+	var frame = world.preview_obs
+	sound.present(hud.last_event)
+	check(sound.played.system_warning==1,"AV duplicate event ID ignored")
+	for n in 100:
+		flags.observe(frame,[],"OFF")
+		sound.update(frame,0.01)
+	check(sound.played.system_warning==1,"AV repeated observations do not replay")
+	sound.update(frame,1.01)
+	check(sound.played.system_warning==2,"AV warning repeats on scheduler only")
+	flags.observe(frame,[],"LAUNCH")
+	check(sound.selected=="urgent_notice" and not sound.players.system_warning.playing and sound.played.urgent_notice==1,"AV urgent preempts equipment")
+	flags.observe(frame,[],"OFF")
+	check(sound.selected=="system_warning" and sound.played.system_warning==3,"AV unacknowledged equipment returns")
+	world.operate(8)
+	check(sound.selected=="" and not sound.playing("Alert") and hud.alert_text.contains("ACK") and frame.alarms==["GEAR JAM"],"AV ACK silences but keeps fault")
+	flags.observe(frame,["GEAR JAM"],"OFF")
+	check(sound.played.system_warning==3,"AV no repeat after ACK")
+	frame.alarms.append("DERATE")
+	flags.observe(frame,["GEAR JAM"],"OFF")
+	check(sound.played.system_warning==4 and flags.title.begins_with("DERATE"),"AV new warning after ACK")
+	frame.alarms.clear()
+	flags.observe(frame,[],"OFF")
+	frame.alarms = ["GEAR JAM"]
+	flags.observe(frame,[],"OFF")
+	check(sound.played.system_warning==5 and sound.last_event.id!=onset,"AV recurrence gets fresh ID")
+	flags.observe(frame,["GEAR JAM"],"LAUNCH")
+	check(sound.selected=="urgent_notice","AV ACK does not mute training")
+	tap(KEY_P)
+	await ticks(4)
+	check(not hud.i.live and world.cockpit.displays[1].page.controls.is_empty() and sound.players.values().all(func(p): return not p.playing),"AV blackout silences and clears controls")
+	tap(KEY_P)
+	await ticks(3)
+	check(hud.i.live and not world.ship.plant.instruments and sound.played.system_warning==5,"AV restored preview isolated from plant and ACK retained")
+	frame.indications.gen = "STARTING"
+	frame.indications.gear = "EXT"
+	flags.observe(frame,[],"OFF")
+	sound.update(frame,0.1)
+	check(sound.playing("generator_start") and sound.playing("gear_move"),"AV starter and gear active")
+	frame.indications.gen = "FAULT"
+	frame.indications.gear = "STOP"
+	frame.sensors.pump.value = 0
+	flags.observe(frame,[],"OFF")
+	for n in 24:
+		sound.update(frame,0.1)
+	check(not sound.playing("generator_start") and not sound.playing("gear_move") and not sound.players.cabin_fan_loop.playing,"AV failed start, gear stop and cooling stop")
+	sound.mix(1,1,1,0)
+	check(AudioServer.is_bus_mute(AudioServer.get_bus_index("CockpitAlert")) and flags.title!="","AV bus mute preserves warning")
+	world.preview_sound = false
+	sound.stop_all()
+	world.queue_free()
+	await process_frame
+	# Let the dummy mixer release streams on its wall clock even under --fixed-fps.
+	OS.delay_msec(240)
+	await process_frame

@@ -1,8 +1,8 @@
 {
   "id": "TERN-MK1",
   "revision": 1,
-  "mass_kg": 1200,
-  "inertia_kg_m2": [1050, 2050, 1680],
+  "mass_kg": 1000,
+  "inertia_kg_m2": [750, 1450, 1200],
   "gravity": 9.81,
   "drag": 6.0,
   "wind_mps": [0, 0, 0],

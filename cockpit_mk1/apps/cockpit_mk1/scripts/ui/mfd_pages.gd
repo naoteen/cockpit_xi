@@ -6,7 +6,7 @@ signal changed
 const Data = preload("res://scripts/ui/display_data.gd")
 const PAGES := [["ELEC","PROP"],["FLIGHT","SYSTEMS","LAND","TRAIN","DISPLAY"],["THERMAL","GEAR","ALERT"]]
 const TITLES := ["POWER","MAIN","STATUS"]
-const LABELS := {0:"BATT",1:"GEN",2:"MAIN BUS",3:"COOL",4:"ARM",5:"GEAR",6:"ALT HOLD",7:"ATT HOLD",8:"ACK",20:"START / STOP",21:"INTERVAL −",22:"INTERVAL +",23:"SPEED −",24:"SPEED +",25:"GRID",26:"IR",27:"COORD",28:"NEXT"}
+const LABELS := {0:"BATT",1:"GEN",2:"MAIN BUS",3:"COOL",4:"ARM",5:"GEAR",6:"ALT HOLD",7:"ATT HOLD",8:"ACK",20:"START / STOP",21:"INTERVAL −",22:"INTERVAL +",23:"SPEED −",24:"SPEED +",25:"GRID",26:"IR",27:"COORD",28:"NEXT",29:"D-07"}
 const ACTIONS := [[[0,1,2],[4]],[[6,7],[],[5,6],[20,21,22,23,24],[25,26,27]],[[3],[5],[8]]]
 const V = preload("res://scripts/ui/visual_profile.gd")
 const PAPER := V.TEXT
@@ -53,6 +53,8 @@ func update_controls() -> void:
 	var pages: Array = PAGES[station]
 	for i in pages.size():
 		controls["tab_%d" % i] = Rect2(26+i*(size.x-52)/pages.size(),68,(size.x-52)/pages.size()-4,56)
+	if station==1 and tab==3:
+		controls["29"] = Rect2(26,485,size.x-52,68)
 	var actions: Array = ACTIONS[station][tab]
 	if station==2 and tab==2 and obs.alarms.size()>5:
 		actions = [8,28]
@@ -180,7 +182,10 @@ func _draw() -> void:
 			draw_rect(rect,CYAN if pressed==key else EDGE,false,2)
 		if key=="20" and not drill.is_empty():
 			title = "STOP" if drill.enabled else "START"
-		text_at(rect.position.x+12,rect.position.y+rect.size.y*0.65,title,20 if station==1 and tab==3 else 22,CYAN if selected else (MUTED if is_tab else PAPER))
+		if key=="29":
+			title = "D-07    /    STOP AIR COMBAT      [F5]" if drill.get("duel",false) else "D-07    /    AIR COMBAT      [F5]"
+			draw_rect(rect,AMBER if drill.get("duel",false) else CYAN,false,3)
+		text_at(rect.position.x+12,rect.position.y+rect.size.y*0.65,title,26 if key=="29" else (20 if station==1 and tab==3 else 22),CYAN if selected else (MUTED if is_tab else PAPER))
 	if stale():
 		return
 	if station == 0:
@@ -330,13 +335,12 @@ func training_page() -> void:
 		return
 	var state: String = drill.phase
 	var tone := RED if state=="LAUNCH" else (AMBER if state=="LOCK" else CYAN)
-	metric(184,"RANGE EXERCISE",state,tone)
+	metric(184,"D-07   /   "+drill.attack if drill.get("duel",false) else "GROUND LAUNCHERS",state,tone)
 	metric(252,"LAUNCH INTERVAL","%.0f s" % drill.interval)
 	metric(318,"FOLLOW SPEED","%.0f m/s" % drill.speed)
-	metric(384,"ACTIVE TARGETS","%d / 2" % drill.active)
+	metric(384,"INBOUND MISSILES","%d / %d" % [drill.active,1 if drill.get("duel",false) else 2])
 	metric(450,"INTERCEPTED  /  REACHED","%d  /  %d" % [drill.hits,drill.misses])
-	text_at(31,527,"LEFT / F   FIRE     ·     HOLD RIGHT   MFD",25,MUTED)
-	text_at(31,567,"F1  FORWARD     ·     F2  CONSOLE",23,MUTED)
+	text_at(31,598,"F / RT   FIRE      B / LT   WEAPON      F1   FORWARD",23,MUTED)
 
 func warning_banner() -> void:
 	var phase: String = drill.get("phase","OFF")

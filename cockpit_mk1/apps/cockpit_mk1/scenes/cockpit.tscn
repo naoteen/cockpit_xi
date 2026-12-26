@@ -5,20 +5,22 @@
 [node name="Cockpit" type="Node3D"]
 
 [node name="Power" type="Node3D" parent="."]
-position = Vector3(-0.78, -0.26, -1.76)
-rotation = Vector3(-0.45, 0.42, 0)
+position = Vector3(-0.613, -0.603, -1.52)
+rotation = Vector3(-0.76, 0.59, -0.40)
 script = ExtResource("1")
+dimensions = Vector2(0.405, 0.405)
 
 [node name="Main" type="Node3D" parent="."]
-position = Vector3(0, -0.34, -1.85)
-rotation = Vector3(-0.48, 0, 0)
+position = Vector3(0, -0.672, -1.62)
+rotation = Vector3(-0.825, 0, 0)
 script = ExtResource("1")
 station = 1
-dimensions = Vector2(0.96, 0.72)
+dimensions = Vector2(0.715, 0.536)
 pixels = Vector2i(1024, 768)
 
 [node name="Status" type="Node3D" parent="."]
-position = Vector3(0.78, -0.26, -1.76)
-rotation = Vector3(-0.45, -0.42, 0)
+position = Vector3(0.613, -0.603, -1.52)
+rotation = Vector3(-0.76, -0.59, 0.40)
 script = ExtResource("1")
 station = 2
+dimensions = Vector2(0.405, 0.405)

@@ -14,6 +14,14 @@ func run() -> void:
 	for key in audio.players:
 		monitor.solo(key)
 		ok = ok and audio.players[key].playing
+	var before: int = audio.played.get("shot",0)
+	monitor.action("BURST")
+	for frame in 80:
+		monitor._process(1.0/60.0)
+	ok = ok and audio.played.shot-before==15 and monitor.mode=="IDLE"
+	monitor.action("STOP")
+	for voice in audio.shots:
+		ok = ok and not voice.playing
 	monitor.action("SEQUENCE")
 	var phases := []
 	for frame in 166:
@@ -37,16 +45,20 @@ func run() -> void:
 	capture.clear_buffer()
 	var peak := 0.0
 	var frames := 0
+	var shots := 0
 	var start := Time.get_ticks_msec()
 	while Time.get_ticks_msec()-start<2500:
 		await process_frame
+		if shots<15 and (Time.get_ticks_msec()-start)*15>=shots*1000:
+			audio.play_once("shot")
+			shots += 1
 		monitor._process(0.033)
 		for sample in capture.get_buffer(capture.get_frames_available()):
 			peak = maxf(peak,maxf(absf(sample.x),absf(sample.y)))
 			frames += 1
 	print("Mix rate ",AudioServer.get_mix_rate()," frames ",frames," dropped ",capture.get_discarded_frames(),
-		" voices ",audio.high_water," peak dBFS ",linear_to_db(peak))
-	ok = ok and frames>0 and peak>0.01 and linear_to_db(peak)<=-1.0 and audio.high_water>=9 and capture.get_discarded_frames()==0
+		" shots ",shots," voices ",audio.high_water," peak dBFS ",linear_to_db(peak))
+	ok = ok and frames>0 and peak>0.01 and linear_to_db(peak)<=-1.0 and shots==15 and audio.high_water>=10 and capture.get_discarded_frames()==0
 	AudioServer.remove_bus_effect(0,AudioServer.get_bus_effect_count(0)-1)
 	monitor.action("STOP")
 	await create_timer(0.3).timeout

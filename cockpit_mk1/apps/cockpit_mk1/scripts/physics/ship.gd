@@ -14,6 +14,7 @@ var jammed := false
 var pilot := Pilot.new()
 var drive := Drive.new(cfg)
 var feet: Array[CollisionShape3D] = []
+var terrain_height: Callable
 var ground := false
 var contact := false
 var foot_count := 0
@@ -76,8 +77,12 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	ground = foot_count == 3 and not hull_contact and leg == 1.0 and not damage
 	previous_speed = state.linear_velocity
 
+func clearance(point: Vector3) -> float:
+	var level: float = terrain_height.call(point) if terrain_height.is_valid() else 0.0
+	return point.y - level
+
 func height() -> float:
-	return global_position.y - STANCE
+	return clearance(global_position) - STANCE
 
 func online() -> bool:
 	return plant.arm and plant.available()
@@ -135,9 +140,9 @@ func _physics_process(dt: float) -> void:
 	drive.deliver(self, plant.drive_w)
 	if plant.gear_power:
 		var next := move_toward(leg, target, dt/cfg.gear_travel_s)
-		# Do not insert a foot below the flat ground while extending.
+		# Do not insert a foot below the surface while extending.
 		for foot in feet:
-			if next > leg and to_global(Vector3(foot.position.x, -0.8 - 0.85 * next, foot.position.z)).y < 0.02:
+			if next > leg and clearance(to_global(Vector3(foot.position.x, -0.8 - 0.85 * next, foot.position.z))) < 0.02:
 				next = leg
 		leg = next
 		for foot in feet:

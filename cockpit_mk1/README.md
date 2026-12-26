@@ -1,5 +1,28 @@
 # TERN　｜　COCKPIT Mk.I
 
+## D-07 対機訓練
+
+通常起動後、1 で給電して F5 を押すと、敵機が基地上空を移動しながら小型ミサイルとビームを撃ちます。Xbox では RT で射撃、LT で武器切替。中央 MFD の TRAIN からも開始できます。[操作と画面](docs/AR_TRAINING.md)
+
+## ビームの部位破壊プレビュー
+
+~~~powershell
+.\tools\Start.ps1 -Preview beam -HD -Dusk -Sound -Chase
+~~~
+
+操縦なしで、コアの溶融から機能停止、撃墜までを 0.25 倍速で繰り返します。F3 で一人称と三人称を切り替え、S で速度変更、Space で停止、ピリオドでコマ送り。1 ～ 7 で命中部位を選べます。[操作方法・画像・検証結果](docs/BEAM.md)
+
+## 沿岸基地
+
+[基地と海岸の画像・性能測定](docs/COAST.md) を参照。通常起動で新フィールドを飛行できます。景観を確認する場合は、このフォルダで次のいずれかを実行します。
+
+~~~powershell
+.\tools\Start.ps1 -Preview coast -HD
+.\tools\Start.ps1 -Preview offshore -HD -Dusk
+~~~
+
+基地上空は `coast`、海岸は `headland`、山側は `ridge`、沖合は `offshore`。プレビュー中は F6 で操縦席の表示を切り替え、V で外界の照明を変更できます。
+
 ## 表示と音の評価
 
 [比較スライダー](docs/av/index.html) · [表示と性能](docs/VISUAL_IMPLEMENTATION_REPORT.md) · [音響](docs/AUDIO_IMPLEMENTATION_REPORT.md)
@@ -8,8 +31,11 @@
 
 ```powershell
 .\tools\Start.ps1 -Preview ground -HD -Sound
+.\tools\Start.ps1 -Preview loft -HD -Sound
 .\tools\Start.ps1 -Preview audio
 ```
+
+`loft` では地上発射、上昇、降下、再装填を操縦なしで繰り返し確認できます。`audio` の BURST で機銃を約1秒間試聴できます。
 
 プレビューは V で外界、B で HUD、P で給電、J で脚故障、M で警報確認、F2 で下方、F12 で保存。Esc で設定。飛行中は MAIN の DISPLAY で GRID、座標ラベル COORD、IR を個別に変更できます。
 

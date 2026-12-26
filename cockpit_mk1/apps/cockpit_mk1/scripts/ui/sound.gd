@@ -4,6 +4,9 @@ const DATA := "res://config/audio_profile.json"
 var profile: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 var players := {}
 var channels := {}
+var shots: Array[AudioStreamPlayer] = []
+var shot_index := 0
+const SHOT_PITCH := [1.0,0.972,1.025,0.949,1.012,0.987,1.036]
 var played := {}
 var last_event := {}
 var last_alert_id := -1
@@ -38,6 +41,15 @@ func _ready() -> void:
 		players[key] = output
 		add_child(output)
 
+	# The tail lasts just under three firing intervals. Keep each pitch independent.
+	shots.append(players.shot)
+	for n in 2:
+		var voice := AudioStreamPlayer.new()
+		voice.stream = players.shot.stream
+		voice.bus = players.shot.bus
+		add_child(voice)
+		shots.append(voice)
+
 func mix(master: float,machine: float,ui: float,alert: float) -> void:
 	for group in profile.bus_db:
 		var index := AudioServer.get_bus_index("Cockpit"+group)
@@ -51,8 +63,16 @@ func silence(channel: String) -> void:
 		channels.erase(channel)
 
 func play_once(key: String,gain := 0.65) -> void:
+	if key=="shot":
+		var voice := shots[shot_index%shots.size()]
+		voice.pitch_scale = SHOT_PITCH[shot_index%SHOT_PITCH.size()]
+		voice.volume_db = linear_to_db(gain)
+		voice.play()
+		shot_index += 1
+		played.shot = played.get("shot",0)+1
+		return
 	var channel: String = profile.cues[key].bus
-	if channel=="Mechanical" and key in ["gear_move","generator_start"]:
+	if key.begins_with("beam_") or key in ["gear_move","generator_start"]:
 		channel = key
 	silence(channel)
 	channels[channel] = key
@@ -96,6 +116,9 @@ func playing(channel: String) -> bool:
 func stop_all() -> void:
 	for player in players.values():
 		player.stop()
+	for voice in shots:
+		voice.stop()
+	shot_index = 0
 	channels.clear()
 	last_alert_id = -1
 	selected = ""
@@ -138,10 +161,10 @@ func update(obs: Dictionary,delta: float) -> void:
 	var s: Dictionary = obs.sensors
 	var thrust := clampf(s.drive.value/rated_power,0,1)
 	var gen := clampf(s.generator.value/rated_power,0,1)
-	continuous("cabin_electric_loop",0.35,1,delta)
+	continuous("cabin_electric_loop",0.41,1,delta)
 	continuous("cabin_fan_loop",0.48*s.pump.value,0.90+0.16*s.pump.value,delta)
-	continuous("generator_loop",0.32+gen*0.23 if i.gen=="ONLINE" else 0.0,0.93+gen*0.17,delta)
-	continuous("propulsion_loop",0.76*pow(thrust,0.6),0.85+0.33*thrust,delta)
+	continuous("generator_loop",0.42+gen*0.26 if i.gen=="ONLINE" else 0.0,0.93+gen*0.17,delta)
+	continuous("propulsion_loop",0.86*pow(thrust,0.6),0.85+0.33*thrust,delta)
 	measure()
 
 func measure() -> void:
@@ -149,5 +172,23 @@ func measure() -> void:
 	for output in players.values():
 		if output.playing:
 			count += 1
+	for n in range(1,shots.size()):
+		if shots[n].playing:
+			count += 1
 	high_water = maxi(high_water,count)
 	mix_peak = maxf(mix_peak,maxf(AudioServer.get_bus_peak_volume_left_db(0,0),AudioServer.get_bus_peak_volume_right_db(0,0)))
+
+func beam_transport(paused: bool, speed: float, outside: bool) -> void:
+	for key in players:
+		if key.begins_with("beam_"):
+			var voice: AudioStreamPlayer = players[key]
+			voice.stream_paused = paused
+			voice.pitch_scale = speed
+			voice.volume_db = -2.8 if outside else (-4.2 if key in ["beam_pulse","beam_charge"] else -8.2)
+
+func stop_beam() -> void:
+	for key in players:
+		if key.begins_with("beam_"):
+			silence(key)
+			players[key].stream_paused = false
+			players[key].pitch_scale = 1.0

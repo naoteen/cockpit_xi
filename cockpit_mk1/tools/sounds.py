@@ -1,7 +1,7 @@
 """Reproducible offline TERN equipment effects. No input recordings or third-party packages."""
 from array import array
 from hashlib import sha256
-from math import cos, exp, log10, pi, sin, sqrt, tau
+from math import cos, exp, log10, pi, sin, sqrt, tanh, tau
 from pathlib import Path
 from random import Random
 import argparse
@@ -37,10 +37,31 @@ def fade(x):
     return 0.5 - 0.5*cos(pi*min(1, x))
 
 
+def machine_layer(spec, count, rng):
+    raw = band_noise(count, spec['noise'], rng)
+    if 'air' in spec:
+        air = band_noise(count, spec['air'], rng)
+        raw = [x+y for x,y in zip(raw, air)]
+    for i in range(count):
+        t = i / RATE
+        raw[i] += sum(a*sin(tau*t*(f+.5*t*spec.get('sweep', 0)))
+                      for f,a in spec.get('partials', []))
+        raw[i] *= exp(-spec.get('decay', 0)*t)
+    return raw
+
+
 def render(cue, seed):
     duration = cue['duration']
     count = round(RATE * duration)
-    if 'hz' in cue:
+    rng = Random(seed)
+    if 'layers' in cue:
+        # Separate pressure transient, receiver movement and reflected cabin tail.
+        raw = [0.] * count
+        for layer in cue['layers']:
+            start = round(RATE * layer['delay'])
+            for i, x in enumerate(machine_layer(layer, count-start, rng)):
+                raw[start+i] += x * fade(i/24)
+    elif 'hz' in cue:
         step = round(RATE * cue.get('step', duration))
         raw = [0.] * (step * (len(cue['hz'])-1) + count)
         for j, hz in enumerate(cue['hz']):
@@ -50,17 +71,21 @@ def render(cue, seed):
                 phase = tau * t * (hz + .5*(cue.get('end', hz)-hz)*t/duration)
                 raw[j*step+i] = sum(a*sin(k*phase) for k, a in enumerate(harmonics, 1)
                                       if a and k*hz < RATE/2)
+                # The lower component and its slightly displaced neighbour beat together.
+                raw[j*step+i] += cue.get('body', 0)*sin(phase*.5)
+                raw[j*step+i] += cue.get('roughness', 0)*sin(phase*.536)
                 raw[j*step+i] *= fade(i/200) * fade((count-1-i)/(2400 if duration>.4 else 270))
     else:
-        raw = band_noise(count, cue['noise'], Random(seed))
-        for i in range(count):
-            t = i / RATE
-            raw[i] += sum(a*sin(tau*t*(f+.5*t*cue.get('sweep', 0))) for f,a in cue['partials'])
-            raw[i] *= exp(-cue.get('decay', 0)*t)
+        raw = machine_layer(cue, count, rng)
+    # Soft saturation thickens low, sustained vibrations without raising peak levels.
+    if 'drive' in cue:
+        level = cue['drive']/max(map(abs,raw))
+        raw = [tanh(x*level) for x in raw]
+    attack = 24 if 'layers' in cue else 120
     if 'am' in cue:
         raw = [x*(1+.13*sin(tau*i*cue['am']/RATE)) for i,x in enumerate(raw)]
     weights = ([1.]*len(raw) if cue.get('loop') else
-               [fade(i/120)*fade((len(raw)-1-i)/min(2400,count//4)) for i in range(len(raw))])
+               [fade(i/attack)*fade((len(raw)-1-i)/min(2400,count//4)) for i in range(len(raw))])
     dc = sum(x*w for x,w in zip(raw, weights))/sum(weights)
     raw = [(x-dc)*w for x,w in zip(raw, weights)]
     gain = 32767*10**(cue['peak']/20)/max(map(abs,raw))

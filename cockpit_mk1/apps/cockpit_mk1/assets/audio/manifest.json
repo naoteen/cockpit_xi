@@ -9,9 +9,9 @@
       "params": {
         "bus": "Info",
         "hz": [
-          1050,
-          1050,
-          1050
+          668,
+          668,
+          668
         ],
         "step": 0.22,
         "duration": 0.115,
@@ -22,16 +22,18 @@
           0,
           0.04
         ],
-        "peak": -12
+        "peak": -12,
+        "body": 0.26,
+        "roughness": 0.08
       },
       "seconds": 0.555,
       "peak_dbfs": -12.0,
-      "rms_dbfs": -16.056,
+      "rms_dbfs": -18.183,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 2277,
-      "sha256": "72b932c2abce7a06e3fac71bf992d9118a3d09e96269adc2f745ec0757c84061"
+      "max_delta": 1206,
+      "sha256": "caef2aa7b608a751a85ba35b72a12c06f135298953d0445b0d29e5b430010fe1"
     },
     "contact_acquired": {
       "path": "assets/audio/contact_acquired.wav",
@@ -39,7 +41,7 @@
       "params": {
         "bus": "Info",
         "hz": [
-          550
+          306
         ],
         "duration": 0.56,
         "harmonics": [
@@ -50,16 +52,18 @@
           0.08
         ],
         "am": 5.5,
-        "peak": -13
+        "peak": -13,
+        "body": 0.44,
+        "roughness": 0.17
       },
       "seconds": 0.56,
       "peak_dbfs": -13.0,
-      "rms_dbfs": -15.444,
+      "rms_dbfs": -18.536,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 1362,
-      "sha256": "e6d5a02dade99431ea0e5913bdf1108eb2543d21dab9778e00dcea7ae077a9d4"
+      "max_delta": 517,
+      "sha256": "2f85eeb33b6e9914850038ad3bd5720f5adf2eeeb997753e2db82461a0d67594"
     },
     "system_warning": {
       "path": "assets/audio/system_warning.wav",
@@ -67,14 +71,14 @@
       "params": {
         "bus": "Alert",
         "hz": [
-          1100,
-          820,
-          1100,
-          940,
-          1100,
-          820,
-          940,
-          1100
+          594,
+          416,
+          594,
+          491,
+          594,
+          416,
+          491,
+          594
         ],
         "duration": 0.093,
         "harmonics": [
@@ -84,16 +88,19 @@
           0,
           0.07
         ],
-        "peak": -11
+        "peak": -11,
+        "body": 0.55,
+        "roughness": 0.3,
+        "drive": 1.12
       },
       "seconds": 0.744,
       "peak_dbfs": -11.0,
-      "rms_dbfs": -12.992,
+      "rms_dbfs": -15.583,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 3045,
-      "sha256": "031f815ba066530f8b4e6870c7860809ed8caec69def65c3d9fb5d2f0062afda"
+      "max_delta": 1534,
+      "sha256": "0862cdecc22ec38c331e70f6f2fcc93501d2d57595973e473900c318a41e87da"
     },
     "urgent_notice": {
       "path": "assets/audio/urgent_notice.wav",
@@ -101,10 +108,10 @@
       "params": {
         "bus": "Alert",
         "hz": [
-          990,
-          990,
-          990,
-          990
+          513,
+          513,
+          513,
+          513
         ],
         "duration": 0.106,
         "step": 0.202,
@@ -115,16 +122,19 @@
           0.07,
           0.05
         ],
-        "peak": -10
+        "peak": -10,
+        "body": 0.66,
+        "roughness": 0.38,
+        "drive": 1.1
       },
       "seconds": 0.712,
       "peak_dbfs": -10.0,
-      "rms_dbfs": -15.202,
+      "rms_dbfs": -17.741,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 2633,
-      "sha256": "8250ce40ca00303651dd6c33b69ad0ddaf02ac191f3e439421886dc16339a40d"
+      "max_delta": 1239,
+      "sha256": "6ca5a3aa704b415a3ecfeb872980ed345b1203c15a47f65662c1b0badf7c39b7"
     },
     "caution": {
       "path": "assets/audio/caution.wav",
@@ -132,7 +142,7 @@
       "params": {
         "bus": "Alert",
         "hz": [
-          780
+          442
         ],
         "duration": 0.155,
         "harmonics": [
@@ -140,16 +150,18 @@
           0,
           0.09
         ],
-        "peak": -13
+        "peak": -13,
+        "body": 0.38,
+        "roughness": 0.2
       },
       "seconds": 0.155,
       "peak_dbfs": -13.0,
-      "rms_dbfs": -15.984,
+      "rms_dbfs": -19.029,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 1044,
-      "sha256": "ef2d932c0851903f10f1ea74ed8f586304711eb607a9271b181337cac95ec74a"
+      "max_delta": 472,
+      "sha256": "8d110b45731ded7e6c66a1ab5a9935aa41b4a123ede1849f1b0ba53ea488a055"
     },
     "cabin_electric_loop": {
       "path": "assets/audio/cabin_electric_loop.wav",
@@ -158,36 +170,41 @@
         "bus": "Ambience",
         "partials": [
           [
-            96,
-            1
+            59,
+            0.75
           ],
           [
-            192,
-            0.22
+            60.625,
+            0.24
           ],
           [
-            246,
-            0.13
+            119,
+            0.33
+          ],
+          [
+            174.5,
+            0.1
           ]
         ],
         "noise": [
-          40,
-          200,
-          0.34
+          35,
+          158,
+          0.73
         ],
         "am": 0.375,
         "duration": 8,
         "loop": true,
-        "peak": -10
+        "peak": -9,
+        "drive": 1.1
       },
       "seconds": 8.0,
-      "peak_dbfs": -10.0,
-      "rms_dbfs": -17.13,
+      "peak_dbfs": -9.0,
+      "rms_dbfs": -17.054,
       "loop": true,
-      "boundary_delta": -6,
-      "slope_delta": 152,
-      "max_delta": 412,
-      "sha256": "5043de361eec910b72ac669bfcbcd086fab6cfa63f827543ed82eee493f42fa0"
+      "boundary_delta": -223,
+      "slope_delta": 369,
+      "max_delta": 792,
+      "sha256": "21e8d94f628c5e52be2d9b926a1a80cfbd5c6ac5d12bcd4019910ad271c01a2d"
     },
     "cabin_fan_loop": {
       "path": "assets/audio/cabin_fan_loop.wav",
@@ -196,14 +213,22 @@
         "bus": "Ambience",
         "partials": [
           [
-            606,
-            0.025
+            164,
+            0.056
+          ],
+          [
+            168.25,
+            0.036
+          ],
+          [
+            402,
+            0.014
           ]
         ],
         "noise": [
-          150,
-          900,
-          1.0
+          80,
+          650,
+          1
         ],
         "am": 0.25,
         "duration": 8,
@@ -212,12 +237,12 @@
       },
       "seconds": 8.0,
       "peak_dbfs": -9.0,
-      "rms_dbfs": -21.832,
+      "rms_dbfs": -22.527,
       "loop": true,
-      "boundary_delta": -1780,
-      "slope_delta": 1267,
-      "max_delta": 3929,
-      "sha256": "1add7948954bc9fa08144233935ad7749819a0a3492fcb7a12f70123772336f7"
+      "boundary_delta": -1246,
+      "slope_delta": 920,
+      "max_delta": 2885,
+      "sha256": "323fdd179bfa805ccf35cae4199d87cc714b7d4ce979a47066c8edc558b54b99"
     },
     "generator_loop": {
       "path": "assets/audio/generator_loop.wav",
@@ -226,40 +251,49 @@
         "bus": "Ambience",
         "partials": [
           [
-            81,
-            0.7
+            46,
+            0.5
           ],
           [
-            156,
-            0.25
+            73,
+            0.61
           ],
           [
-            245,
-            0.33
+            75.375,
+            0.32
           ],
           [
-            326,
-            0.08
+            143,
+            0.26
+          ],
+          [
+            223,
+            0.13
+          ],
+          [
+            293,
+            0.06
           ]
         ],
         "noise": [
-          68,
-          455,
-          0.37
+          35,
+          250,
+          1.09
         ],
         "am": 0.625,
         "duration": 8,
         "loop": true,
-        "peak": -10
+        "peak": -8,
+        "drive": 1.22
       },
       "seconds": 8.0,
-      "peak_dbfs": -10.0,
-      "rms_dbfs": -19.294,
+      "peak_dbfs": -8.0,
+      "rms_dbfs": -17.256,
       "loop": true,
-      "boundary_delta": 272,
-      "slope_delta": 170,
-      "max_delta": 617,
-      "sha256": "5eea75ff331b09779deb65af7c64a19bc5efe6f46af1f7367780b0258dac14cf"
+      "boundary_delta": 417,
+      "slope_delta": 448,
+      "max_delta": 1298,
+      "sha256": "45de98a276162dbb51bdfe8f04aec5396790c111fae63cfc1de96e7dad71fd75"
     },
     "propulsion_loop": {
       "path": "assets/audio/propulsion_loop.wav",
@@ -268,40 +302,54 @@
         "bus": "Propulsion",
         "partials": [
           [
-            55,
-            0.65
+            48,
+            0.67
           ],
           [
-            113,
-            0.57
+            51.5,
+            0.22
           ],
           [
-            141,
-            0.25
+            82,
+            0.39
           ],
           [
-            308,
-            0.12
+            118,
+            0.33
+          ],
+          [
+            165,
+            0.18
+          ],
+          [
+            241,
+            0.1
           ]
         ],
         "noise": [
-          90,
-          900,
-          0.9
+          32,
+          155,
+          1.45
         ],
         "am": 0.5,
         "duration": 8,
         "loop": true,
-        "peak": -7
+        "peak": -6.8,
+        "air": [
+          135,
+          710,
+          0.41
+        ],
+        "drive": 1.36
       },
       "seconds": 8.0,
-      "peak_dbfs": -7.001,
-      "rms_dbfs": -18.392,
+      "peak_dbfs": -6.801,
+      "rms_dbfs": -16.074,
       "loop": true,
-      "boundary_delta": 444,
-      "slope_delta": 843,
-      "max_delta": 1829,
-      "sha256": "b1b355554a2a99bfcff558600a7ea7cc2aec609ed4b8c3453f43ba050480adbb"
+      "boundary_delta": -44,
+      "slope_delta": 1536,
+      "max_delta": 2039,
+      "sha256": "6259d5e2601ab6c9dbdf6a3daf6eef76274c0c72d56d4094619419edb8bea57b"
     },
     "system_transition": {
       "path": "assets/audio/system_transition.wav",
@@ -309,20 +357,22 @@
       "params": {
         "bus": "UI",
         "hz": [
-          660
+          348
         ],
-        "end": 920,
+        "end": 487,
         "duration": 0.26,
-        "peak": -16
+        "peak": -16,
+        "body": 0.3,
+        "roughness": 0.12
       },
       "seconds": 0.26,
       "peak_dbfs": -16.001,
-      "rms_dbfs": -18.866,
+      "rms_dbfs": -21.226,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 796,
-      "sha256": "83bfe941d87cd27507cad8fd74ac773188dd382a482da55c57c8f8842d982b9c"
+      "max_delta": 358,
+      "sha256": "b494b163b396c7c94614b7e1ee3937eed403d9b9add58e00400cf946bbcef357"
     },
     "ui_click": {
       "path": "assets/audio/ui_click.wav",
@@ -331,13 +381,17 @@
         "bus": "UI",
         "partials": [
           [
-            1340,
-            0.3
+            661,
+            0.2
+          ],
+          [
+            172,
+            0.5
           ]
         ],
         "noise": [
-          690,
-          3200,
+          240,
+          1900,
           1
         ],
         "duration": 0.035,
@@ -346,12 +400,12 @@
       },
       "seconds": 0.035,
       "peak_dbfs": -12.0,
-      "rms_dbfs": -25.579,
+      "rms_dbfs": -28.157,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 7562,
-      "sha256": "e61be77b87ba7445f5a013231c260c153f5061ba6f7e404a28c6d201d0fbcacc"
+      "max_delta": 3055,
+      "sha256": "9b69842704b21d777ab9db14ff083426f23d6b0ac9d8036bb45f0dba7969fb60"
     },
     "ui_accept": {
       "path": "assets/audio/ui_accept.wav",
@@ -359,19 +413,21 @@
       "params": {
         "bus": "UI",
         "hz": [
-          890
+          515
         ],
         "duration": 0.08,
-        "peak": -12
+        "peak": -12,
+        "body": 0.24,
+        "roughness": 0.06
       },
       "seconds": 0.08,
       "peak_dbfs": -12.0,
-      "rms_dbfs": -15.173,
+      "rms_dbfs": -16.913,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 1291,
-      "sha256": "ff77d09fc44999d76b0c6a2d177e7daa9235f33eb8c52d226a2422a72f5559da"
+      "max_delta": 665,
+      "sha256": "beec0c1fa59a7e4fafb7dad678f535919342ce88d70693c593cc4c2682cdf37e"
     },
     "ui_reject": {
       "path": "assets/audio/ui_reject.wav",
@@ -379,20 +435,22 @@
       "params": {
         "bus": "UI",
         "hz": [
-          395
+          296
         ],
-        "end": 220,
+        "end": 143,
         "duration": 0.145,
-        "peak": -12
+        "peak": -12,
+        "body": 0.4,
+        "roughness": 0.19
       },
       "seconds": 0.145,
       "peak_dbfs": -12.0,
-      "rms_dbfs": -15.093,
+      "rms_dbfs": -18.094,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 564,
-      "sha256": "567b34b200e94bffcf8f02fd851127665e040c836eb0a04679db5c32cf25a03f"
+      "max_delta": 336,
+      "sha256": "0cc0d0055a689c523394109aa3ea9e6497622fb46cd0aacc48de1a46951585b7"
     },
     "mode_change": {
       "path": "assets/audio/mode_change.wav",
@@ -400,21 +458,23 @@
       "params": {
         "bus": "UI",
         "hz": [
-          760,
-          1030
+          383,
+          532
         ],
         "duration": 0.078,
         "step": 0.108,
-        "peak": -14
+        "peak": -14,
+        "body": 0.26,
+        "roughness": 0.08
       },
       "seconds": 0.186,
       "peak_dbfs": -14.0,
-      "rms_dbfs": -17.651,
+      "rms_dbfs": -19.605,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 1186,
-      "sha256": "d786e96861d188b4850e2dbb252d3e7a8749ea167eb3faa58d1079d7c228d2b4"
+      "max_delta": 537,
+      "sha256": "e8da7502a302521a601350dd14efa25e3ae1b421807384441669cc55d815778a"
     },
     "generator_start": {
       "path": "assets/audio/generator_start.wav",
@@ -423,31 +483,35 @@
         "bus": "Mechanical",
         "partials": [
           [
-            55,
-            0.52
+            38,
+            0.48
           ],
           [
-            95,
-            0.18
+            40,
+            0.17
+          ],
+          [
+            77,
+            0.2
           ]
         ],
         "noise": [
-          60,
-          510,
-          0.3
+          43,
+          420,
+          0.8
         ],
-        "sweep": 104,
+        "sweep": 65,
         "duration": 1.5,
         "peak": -8
       },
       "seconds": 1.5,
       "peak_dbfs": -8.0,
-      "rms_dbfs": -15.945,
+      "rms_dbfs": -18.309,
       "loop": false,
       "boundary_delta": 0,
-      "slope_delta": 0,
-      "max_delta": 1025,
-      "sha256": "976bf3931ece8390a30210b6c3bfd47cbfdf42c74234c466bd162b8a7e462067"
+      "slope_delta": 1,
+      "max_delta": 1591,
+      "sha256": "a074611920eec077c1320730129bde2de3745875ccbf5aaf2001672312a815ee"
     },
     "gear_move": {
       "path": "assets/audio/gear_move.wav",
@@ -456,22 +520,26 @@
         "bus": "Mechanical",
         "partials": [
           [
-            185,
-            0.4
+            87,
+            0.46
           ],
           [
-            453,
+            92,
+            0.18
+          ],
+          [
+            175,
             0.22
           ],
           [
-            930,
-            0.06
+            371,
+            0.13
           ]
         ],
         "noise": [
-          100,
-          440,
-          0.45
+          78,
+          525,
+          0.9
         ],
         "duration": 1,
         "loop": true,
@@ -479,12 +547,12 @@
       },
       "seconds": 1.0,
       "peak_dbfs": -11.0,
-      "rms_dbfs": -20.105,
+      "rms_dbfs": -21.973,
       "loop": true,
-      "boundary_delta": 658,
-      "slope_delta": 705,
-      "max_delta": 1253,
-      "sha256": "0bfbef994de132477fe8538838dc408f1f9cafeb15d2763e94cb22e50eb1e4e3"
+      "boundary_delta": 580,
+      "slope_delta": 924,
+      "max_delta": 1587,
+      "sha256": "a71ba27de0e4833089ff67897699b57737abdf86cdbe18d74b64e3ce03b8202c"
     },
     "gear_stop": {
       "path": "assets/audio/gear_stop.wav",
@@ -582,30 +650,554 @@
       "seed": 4717,
       "params": {
         "bus": "Mechanical",
-        "partials": [
-          [
-            145,
-            0.7
-          ]
+        "duration": 0.186,
+        "peak": -7.3,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              570,
+              7400,
+              2.1
+            ],
+            "decay": 225
+          },
+          {
+            "delay": 0.001,
+            "noise": [
+              85,
+              1650,
+              1.55
+            ],
+            "decay": 54
+          },
+          {
+            "delay": 0.002,
+            "noise": [
+              40,
+              260,
+              0.95
+            ],
+            "partials": [
+              [
+                141,
+                0.88
+              ],
+              [
+                82,
+                0.94
+              ],
+              [
+                223,
+                0.26
+              ]
+            ],
+            "sweep": -530,
+            "decay": 32
+          },
+          {
+            "delay": 0.019,
+            "noise": [
+              420,
+              3900,
+              0.84
+            ],
+            "partials": [
+              [
+                743,
+                0.14
+              ],
+              [
+                1287,
+                0.08
+              ]
+            ],
+            "decay": 164
+          },
+          {
+            "delay": 0.041,
+            "noise": [
+              170,
+              2100,
+              0.56
+            ],
+            "partials": [
+              [
+                318,
+                0.18
+              ],
+              [
+                632,
+                0.075
+              ]
+            ],
+            "decay": 110
+          },
+          {
+            "delay": 0.029,
+            "noise": [
+              52,
+              770,
+              0.59
+            ],
+            "partials": [
+              [
+                61,
+                0.23
+              ],
+              [
+                93,
+                0.16
+              ]
+            ],
+            "decay": 22
+          }
         ],
-        "noise": [
-          150,
-          3400,
-          1
-        ],
-        "sweep": 1150,
-        "duration": 0.085,
-        "decay": 44,
-        "peak": -9
+        "drive": 1.46
       },
-      "seconds": 0.085,
-      "peak_dbfs": -9.0,
-      "rms_dbfs": -23.336,
+      "seconds": 0.186,
+      "peak_dbfs": -7.3,
+      "rms_dbfs": -22.555,
       "loop": false,
       "boundary_delta": 0,
       "slope_delta": 0,
-      "max_delta": 6935,
-      "sha256": "c393e5ae1ec064bb3853e7da78cf6ecf1a669a0accdc4990ecd2685b9dea2c87"
+      "max_delta": 14776,
+      "sha256": "c4afa9bafcb8a96918cf050f51f5b67057225e4af1a1d1e17267d02dc755d2cb"
+    },
+    "beam_charge": {
+      "path": "assets/audio/beam_charge.wav",
+      "seed": 5389,
+      "params": {
+        "bus": "Mechanical",
+        "duration": 0.66,
+        "peak": -14,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              43,
+              570,
+              0.35
+            ],
+            "partials": [
+              [
+                59,
+                0.38
+              ],
+              [
+                62,
+                0.22
+              ],
+              [
+                104,
+                0.26
+              ]
+            ],
+            "sweep": 188,
+            "decay": 0
+          },
+          {
+            "delay": 0.41,
+            "noise": [
+              120,
+              1550,
+              0.29
+            ],
+            "partials": [
+              [
+                217,
+                0.08
+              ]
+            ],
+            "sweep": 350,
+            "decay": 0
+          }
+        ],
+        "drive": 1.52
+      },
+      "seconds": 0.66,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -20.39,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 1997,
+      "sha256": "4cb84dd59ac8a34ea78c2049510c53bf8d973508b2797b61606f2c769e0f345e"
+    },
+    "beam_pulse": {
+      "path": "assets/audio/beam_pulse.wav",
+      "seed": 5324,
+      "params": {
+        "bus": "Mechanical",
+        "duration": 0.82,
+        "peak": -7,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              1700,
+              8200,
+              1.6
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 54
+          },
+          {
+            "delay": 0,
+            "noise": [
+              68,
+              930,
+              1.26
+            ],
+            "partials": [
+              [
+                97,
+                0.74
+              ],
+              [
+                133,
+                0.22
+              ]
+            ],
+            "sweep": -250,
+            "decay": 7
+          },
+          {
+            "delay": 0.063,
+            "noise": [
+              50,
+              7100,
+              1.18
+            ],
+            "partials": [
+              [
+                530,
+                0.17
+              ],
+              [
+                565,
+                0.08
+              ]
+            ],
+            "sweep": -875,
+            "decay": 7.7
+          },
+          {
+            "delay": 0.114,
+            "noise": [
+              27,
+              164,
+              0.9
+            ],
+            "partials": [
+              [
+                56,
+                0.36
+              ]
+            ],
+            "sweep": -27,
+            "decay": 5.2
+          }
+        ],
+        "drive": 1.52
+      },
+      "seconds": 0.82,
+      "peak_dbfs": -7.001,
+      "rms_dbfs": -22.497,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 14615,
+      "sha256": "5e38cb283bd4cf16783eaf7251030cca5b879cc946d9606b91980f9d16d27e0c"
+    },
+    "beam_cut": {
+      "path": "assets/audio/beam_cut.wav",
+      "seed": 5103,
+      "params": {
+        "bus": "Mechanical",
+        "duration": 0.61,
+        "peak": -10,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              410,
+              7900,
+              1.6
+            ],
+            "partials": [
+              [
+                820,
+                0.15
+              ],
+              [
+                1143,
+                0.18
+              ]
+            ],
+            "sweep": -1140,
+            "decay": 9
+          },
+          {
+            "delay": 0.032,
+            "noise": [
+              130,
+              1300,
+              0.8
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 5
+          },
+          {
+            "delay": 0.15,
+            "noise": [
+              2780,
+              9400,
+              1.32
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 21
+          },
+          {
+            "delay": 0.22,
+            "noise": [
+              260,
+              3800,
+              0.82
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 15
+          }
+        ],
+        "drive": 1.52
+      },
+      "seconds": 0.61,
+      "peak_dbfs": -10.0,
+      "rms_dbfs": -22.888,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 15720,
+      "sha256": "92ccb02956fa29d6a594f8317ba89e663dc211d3b21c811b705798eb6cd35337"
+    },
+    "beam_break": {
+      "path": "assets/audio/beam_break.wav",
+      "seed": 5288,
+      "params": {
+        "bus": "Mechanical",
+        "duration": 0.53,
+        "peak": -9,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              100,
+              1700,
+              1.2
+            ],
+            "partials": [
+              [
+                122,
+                0.6
+              ]
+            ],
+            "sweep": -133,
+            "decay": 13
+          },
+          {
+            "delay": 0.037,
+            "noise": [
+              830,
+              5800,
+              1.34
+            ],
+            "partials": [
+              [
+                335,
+                0.3
+              ],
+              [
+                931,
+                0.11
+              ]
+            ],
+            "sweep": -222,
+            "decay": 20
+          },
+          {
+            "delay": 0.114,
+            "noise": [
+              45,
+              320,
+              1.1
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 8
+          }
+        ],
+        "drive": 1.52
+      },
+      "seconds": 0.53,
+      "peak_dbfs": -9.0,
+      "rms_dbfs": -23.476,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 11715,
+      "sha256": "8d64bd84fa83fff79fcea65e4ff3eb415cc508949d0dce3f8495c1e9297b3c57"
+    },
+    "beam_vent": {
+      "path": "assets/audio/beam_vent.wav",
+      "seed": 5216,
+      "params": {
+        "bus": "Mechanical",
+        "duration": 1.06,
+        "peak": -14,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              140,
+              2650,
+              1.12
+            ],
+            "partials": [
+              [
+                411,
+                0.11
+              ]
+            ],
+            "sweep": -315,
+            "decay": 3.6
+          },
+          {
+            "delay": 0.075,
+            "noise": [
+              51,
+              570,
+              0.64
+            ],
+            "partials": [
+              [
+                109,
+                0.23
+              ]
+            ],
+            "sweep": -92,
+            "decay": 2.8
+          }
+        ],
+        "drive": 1.52
+      },
+      "seconds": 1.06,
+      "peak_dbfs": -14.0,
+      "rms_dbfs": -27.664,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 5232,
+      "sha256": "7311526e249f84e7b2651c111f7cfcf0f8f25f12f872c39a6d3469abd9d10598"
+    },
+    "beam_blast": {
+      "path": "assets/audio/beam_blast.wav",
+      "seed": 5305,
+      "params": {
+        "bus": "Mechanical",
+        "duration": 2.1,
+        "peak": -6.65,
+        "layers": [
+          {
+            "delay": 0,
+            "noise": [
+              520,
+              4200,
+              1.5
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 17
+          },
+          {
+            "delay": 0.01,
+            "noise": [
+              42,
+              660,
+              1.93
+            ],
+            "partials": [
+              [
+                85,
+                0.75
+              ]
+            ],
+            "sweep": -124,
+            "decay": 6
+          },
+          {
+            "delay": 0.051,
+            "noise": [
+              22,
+              136,
+              1.46
+            ],
+            "partials": [
+              [
+                47,
+                0.26
+              ]
+            ],
+            "sweep": -18,
+            "decay": 2.8
+          },
+          {
+            "delay": 0.22,
+            "noise": [
+              70,
+              1070,
+              1.72
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 5
+          },
+          {
+            "delay": 0.37,
+            "noise": [
+              38,
+              220,
+              1.54
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 3.1
+          },
+          {
+            "delay": 0.61,
+            "noise": [
+              26,
+              451,
+              0.72
+            ],
+            "partials": [],
+            "sweep": 0,
+            "decay": 2.3
+          }
+        ],
+        "drive": 1.52
+      },
+      "seconds": 2.1,
+      "peak_dbfs": -6.65,
+      "rms_dbfs": -21.67,
+      "loop": false,
+      "boundary_delta": 0,
+      "slope_delta": 0,
+      "max_delta": 11215,
+      "sha256": "7ddfb6ea1ca9e0ef2fdfe593b513b1415858d616164db5c6c41d7ff33af8e239"
     }
   }
 }

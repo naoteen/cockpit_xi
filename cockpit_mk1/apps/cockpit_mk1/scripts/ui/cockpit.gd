@@ -21,21 +21,21 @@ func build(art, layout: Node3D) -> void:
 		var d := mfd.dimensions
 		block(art,mfd,Vector3(0,0,-0.049),Vector3(d.x+0.065,d.y+0.059,0.126),V.BEZEL)
 		block(art,mfd,Vector3(0,0,-0.15),Vector3(d.x*0.8,d.y*0.68,0.125),"283645")
-		block(art,mfd,Vector3(0,-d.y*0.53,-0.25),Vector3(d.x*0.35,0.1,0.57),"253140")
-		block(art,mfd,Vector3(0,-d.y*0.53,-0.18),Vector3(d.x*0.25,0.04,0.38),"4c5d70")
+		block(art,mfd,Vector3(0,-d.y*0.5-0.072,-0.25),Vector3(d.x*0.35,0.1,0.57),"253140")
+		block(art,mfd,Vector3(0,-d.y*0.5-0.072,-0.18),Vector3(d.x*0.25,0.04,0.38),"4c5d70")
 		for side in [-1,1]:
 			block(art,mfd,Vector3(side*(d.x/2+0.014),d.y*0.36,0.015),Vector3(0.009,0.029,0.004),"637286")
-	battery_button = block(art,self,Vector3(-0.56,-0.49,-1.47),Vector3(0.185,0.095,0.13),"a34f2a")
-	battery_light = block(art,self,Vector3(-0.56,-0.43,-1.467),Vector3(0.151,0.025,0.089),"ffa438")
+	battery_button = block(art,self,Vector3(-0.409,-0.704,-1.178),Vector3(0.147,0.095,0.13),"a34f2a")
+	battery_light = block(art,self,Vector3(-0.409,-0.644,-1.175),Vector3(0.119,0.025,0.089),"ffa438")
 	var caption := Label3D.new()
 	caption.text = "BATT   [1]"
 	caption.font_size = 32
 	caption.pixel_size = 0.00077
 	caption.outline_size = 3
-	caption.position = Vector3(-0.56,-0.486,-1.402)
+	caption.position = Vector3(-0.409,-0.7,-1.11)
 	add_child(caption)
 	for side in [-1,1]:
-		var x: float = side*0.88
+		var x: float = side*0.94
 		block(art,self,Vector3(x,-0.81,-1.29),Vector3(0.24,0.13,0.31),"283646")
 		var grip := block(art,self,Vector3(x,-0.65,-1.29),Vector3(0.084,0.28,0.10),"131b27")
 		grip.rotation_degrees.z = side*12.0

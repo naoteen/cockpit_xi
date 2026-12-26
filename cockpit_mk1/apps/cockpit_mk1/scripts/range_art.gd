@@ -14,9 +14,14 @@ var hangar_number := 0
 var batches := {}
 var mats := {}
 var environment := Environment.new()
+const Coast = preload("res://scripts/field/coastal_field.gd")
+var field: Coast
 var daylight := DirectionalLight3D.new()
 
 func set_night(night: bool) -> void:
+	if field:
+		set_light(2 if night else 0)
+		return
 	var sky: ProceduralSkyMaterial = environment.sky.sky_material
 	sky.sky_top_color = Color("14213e") if night else Color("256f9f")
 	sky.sky_horizon_color = Color("536381") if night else Color("f4dbba")
@@ -26,59 +31,27 @@ func set_night(night: bool) -> void:
 	daylight.light_color = Color("a3b7f4") if night else Color("ffe4c9")
 	daylight.light_energy = 0.29 if night else 1.18
 	daylight.rotation_degrees = Vector3(-26,-151,0) if night else Vector3(-36,-49,0)
-	if industrial:
-		set_light(2 if night else 0)
 
 func set_light(style: int) -> void:
-	var sky: ProceduralSkyMaterial = environment.sky.sky_material
-	sky.sky_top_color = Color(["315575","23345c","101c37"][style])
-	sky.sky_horizon_color = Color(["dad7c5","fba379","67769a"][style])
-	sky.sky_curve = [0.33,0.24,0.39][style]
-	sky.ground_horizon_color = sky.sky_horizon_color
-	sky.ground_bottom_color = Color(["65665f","514354","272d40"][style])
-	environment.ambient_light_color = Color(["adc5e1","839ad0","849bcf"][style])
-	environment.ambient_light_energy = [0.50,0.40,0.28][style]
-	environment.fog_light_color = Color(["7e95ac","997d89","566587"][style])
-	environment.fog_density = [0.00072,0.00090,0.0013][style]
-	environment.fog_sky_affect = 0.045
-	daylight.light_color = Color(["ffefda","ffae71","b1c2eb"][style])
+	if field:
+		daylight.rotation_degrees = [Vector3(-37,121,0),Vector3(-7.5,117,0),Vector3(-21,143,0)][style]
+		field.paint_sky(style,daylight)
+	else:
+		var sky: ProceduralSkyMaterial = environment.sky.sky_material
+		sky.sky_top_color = Color(["315575","23345c","101c37"][style])
+		sky.sky_horizon_color = Color(["dad7c5","fba379","67769a"][style])
+		sky.sky_curve = [0.33,0.24,0.39][style]
+		sky.ground_horizon_color = sky.sky_horizon_color
+		sky.ground_bottom_color = Color(["65665f","514354","272d40"][style])
+		daylight.rotation_degrees = [Vector3(-33,-58,0),Vector3(-9,-125,0),Vector3(-19,-133,0)][style]
+	environment.ambient_light_color = Color(["b8cbe2","93a4ca","849bcf"][style])
+	environment.ambient_light_energy = [0.50,0.42,0.24][style]
+	environment.fog_light_color = Color(["92afc7","a67e86","566587"][style])
+	environment.fog_density = [0.00071,0.00078,0.0012][style]
+	environment.fog_sky_affect = 0.025
+	daylight.light_color = Color(["ffefd6","ffac67","b1c2eb"][style])
 	daylight.light_specular = 0.36
-	daylight.light_energy = [1.02,0.84,0.24][style]
-	daylight.rotation_degrees = [Vector3(-33,-58,0),Vector3(-9,-125,0),Vector3(-19,-133,0)][style]
-
-# Two continuous, non-colliding ridgelines. Noise is sampled once at construction.
-func ridge(layer: int) -> void:
-	const N := 512
-	var noise := FastNoiseLite.new()
-	noise.seed = 2409+layer
-	noise.frequency = 0.004
-	noise.fractal_octaves = 5
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for row in 10:
-		var t := float(row)/9
-		for n in N+1:
-			var angle := TAU*(n%N)/N
-			var ray := Vector3(sin(angle),0,cos(angle))
-			var base := ray*(535+layer*360)
-			var height := (102.0+layer*78.0)*(1.0+noise.get_noise_2d(base.x,base.z)*0.93)
-			var detail := noise.get_noise_2d(base.x*2+91*t,base.z*2-142*t)
-			var pos := ray*(345+layer*310+260*t+detail*56)
-			pos.y = -9+height*pow(t,1.18)+detail*47*t
-			pos.z -= 70
-			st.set_uv(Vector2(n*0.25,pos.y/34.0))
-			st.add_vertex(pos)
-			if row>0 and n>0:
-				var k := row*(N+1)+n
-				for idx in [k-N-2,k,k-1,k-N-2,k-N-1,k]:
-					st.add_index(idx)
-	st.generate_normals()
-	st.generate_tangents()
-	var mountain := MeshInstance3D.new()
-	mountain.mesh = st.commit()
-	mountain.material_override = facility.surface("basalt",Color("65788a" if layer else "77828a"))
-	mountain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mountain)
+	daylight.light_energy = [1.0,0.94,0.24][style]
 
 func tower() -> void:
 	facility.add(self,"Shaft",Vector3(47,11,-72),Vector3(6,22,6),"concrete","969e9f",0.24,4)
@@ -170,6 +143,16 @@ func _hangar(pos: Vector3, height: float, width: float) -> void:
 	if industrial:
 		hangar_number += 1
 		facility.hangar(self,pos,height,width,hangar_number)
+		for rib in range(1,17):
+			_block(pos+Vector3(width*(rib/17.0-0.5),height+0.306,0),Vector3(0.095,0.083,18.52),"657276")
+		for x in [-0.37,0.37]:
+			var vent := pos+Vector3(width*x,height+0.56,-3.5)
+			_block(vent,Vector3(2.6,0.5,7.7),"525955")
+			_block(vent+Vector3.UP*0.27,Vector3(2.24,0.12,7.41),"939791")
+			for i in 6:
+				_block(vent+Vector3(0,0.36,i*1.18-2.91),Vector3(1.84,0.065,0.81),"354048")
+		for x in [-0.47,0.47]:
+			_block(pos+Vector3(width*x,height+0.53,8.8),Vector3(0.42,0.55,0.42),"ffb02d")
 	else:
 		_block(pos+Vector3.UP*height/2,Vector3(width,height,18),STEEL)
 		_block(pos+Vector3.UP*height,Vector3(width+1,0.55,19),SNOW)
@@ -205,15 +188,21 @@ func _ready() -> void:
 	sun.light_color = Color("ffe4c9")
 	sun.light_energy = 1.1
 	sun.shadow_enabled = industrial
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	sun.directional_shadow_max_distance = 148.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = 350.0
 	sun.shadow_bias = 0.09
 	sun.shadow_normal_bias = 0.85
 	add_child(sun)
+	if industrial:
+		field = Coast.new()
+		add_child(field)
+		sky.sky_material = field.atmosphere
 	set_night(false)
 	if industrial:
-		_block(Vector3(0,-0.30,0),Vector3(12000,0.2,12000),"525852")
-		facility.add(self,"GradedGround",Vector3(0,-0.034,-99),Vector3(268,0.061,432),"basalt","878d8d",0,9.6)
+		facility.add(self,"WestApron",Vector3(-57,-0.034,-90),Vector3(41,0.061,174),"concrete","a5a39c",0,8)
+		facility.add(self,"EastApron",Vector3(58,-0.034,-174),Vector3(42,0.061,40),"concrete","a5a39c",0,8)
+		facility.add(self,"HangarApron",Vector3(14,-0.034,-230),Vector3(62,0.061,59),"concrete","a5a39c",0,8)
+		facility.add(self,"TowerAccess",Vector3(46,-0.034,-71),Vector3(18,0.061,22),"concrete","a5a39c",0,8)
 		facility.add(self,"Taxiway",Vector3(0,-0.051,-80),Vector3(62,0.1,212),"concrete","979fa3",0.014,7.4)
 		for side in [-1,1]:
 			facility.add(self,"TaxiShoulder",Vector3(side*34.1,-0.045,-80),Vector3(6,0.083,212),
@@ -240,6 +229,7 @@ func _ready() -> void:
 	_hangar(Vector3(14,0,-250),14,54)
 	if industrial:
 		tower()
+		preload("res://scripts/field/station.gd").new().build(self)
 	else:
 		_block(Vector3(47,11,-72),Vector3(6,22,6),SNOW)
 		_block(Vector3(47,22,-72),Vector3(12,5,11),SLATE)
@@ -249,9 +239,6 @@ func _ready() -> void:
 	_mast(Vector3(47,25,-72),9,SNOW)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
-	if industrial:
-		ridge(0)
-		ridge(1)
 	for i in (0 if industrial else 72):
 		var a := TAU*i/72
 		var r := rng.randf_range(450,850)

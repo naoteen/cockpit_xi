@@ -177,7 +177,7 @@ func cockpit() -> void:
 	world.read_controls = true
 	var craft = world.ship
 	await ticks(30)
-	check(world.audio.players.size()==20 and world.cockpit.visible and not world.shell.visible, "MK3 cockpit and audio")
+	check(world.audio.players.size()==26 and world.audio.players.has("beam_blast") and world.cockpit.visible and not world.shell.visible, "MK3 cockpit and audio")
 	tap(KEY_F3)
 	check(world.shell.visible and world.struts.size() == 3 and world.plumes.size() == 4, "MK3 chase camera and GLB")
 	tap(KEY_F3)
@@ -395,13 +395,17 @@ func training_drill() -> void:
 	check(world.cockpit.displays[1].page.tab==3,"TRAIN centre console page")
 	click_at(screen_for(world,1,"22"))
 	click_at(screen_for(world,1,"23"))
-	check(world.training.interval==11 and world.training.follow_speed==20,"TRAIN interval and speed console controls")
+	check(world.training.interval==11 and world.training.follow_speed==48,"TRAIN interval and speed console controls")
 	click_at(screen_for(world,1,"20"))
 	release_console()
 	check(world.training.enabled and world.training.phase=="LOCK" and world.audio.drill_phase=="LOCK",
 		"TRAIN initial locked phase and cue")
 	await ticks(2)
 	var lock_points: Array = world.training.lock_sources.duplicate()
+	check(world.training.mounted[0].is_visible_in_tree() and lock_points[0].is_equal_approx(world.training.mounted[0].global_position)
+		and is_equal_approx(lock_points[0].y,2.65),"TRAIN lock is on loaded ground rail")
+	check(world.training.launchers.size()==4 and is_equal_approx(world.training.launchers[2].position.y,0.0),
+		"TRAIN both launcher pairs fixed on ground")
 	var original_rotation: Vector3 = world.camera.rotation
 	var all_views_have_warnings := true
 	var all_headings_correct := true
@@ -431,7 +435,7 @@ func training_drill() -> void:
 	check(world.training.phase=="LAUNCH" and world.audio.drill_phase=="LAUNCH" and world.training.active_targets()==2,
 		"TRAIN two targets launch after lock")
 	var launched_points: Array = world.training.warning_sources()
-	check(world.training.lock_sources.is_empty() and lock_points.size()==2 and launched_points.size()==2
+	check(world.training.trails[0].emitting and world.training.lock_sources.is_empty() and lock_points.size()==2 and launched_points.size()==2
 		and launched_points[0].distance_to(lock_points[0])<1.0,
 		"TRAIN lock warning continues on the launched missiles")
 	check(absf(world.training.next_launch-world.training.time-11.0)<0.2,"TRAIN interval schedules next wave")
@@ -447,6 +451,11 @@ func training_drill() -> void:
 	check(world.training.targets[0].position.distance_to(ship_position)<initial_distance-3.0
 		and velocity_now.length()>initial_velocity.length() and initial_velocity.angle_to(velocity_now)>0.02,
 		"TRAIN momentum and thrust produce a curved approach")
+	check(velocity_now.y>12 and world.training.targets[0].position.y>lock_points[0].y+6 and not world.training.mounted[0].visible,
+		"TRAIN rises from launcher under thrust")
+	await ticks(45)
+	check(world.training.velocities[0].y<0 and world.training.velocities[0].length()>43,
+		"TRAIN loft transitions to fast descent")
 	var previous_scan: float = world.training.last_scan
 	for frame in 15:
 		await physics_frame
@@ -508,7 +517,7 @@ func training_drill() -> void:
 	click_at(screen_for(world,1,"20"))
 	release_console()
 	check(not world.training.enabled and world.training.active_targets()==0 and world.audio.drill_phase=="OFF"
-		and world.training.presented_positions.is_empty(),
+		and world.training.presented_positions.is_empty() and world.training.trails.all(func(m): return not m.visible and not m.emitting),
 		"TRAIN stop clears simulated targets and warnings")
 	world.ship.position.y += 15.0
 	world.ship.linear_velocity = Vector3.ZERO
@@ -637,7 +646,7 @@ func av_checks() -> void:
 		valid = valid and (stream.loop_mode==AudioStreamWAV.LOOP_FORWARD)==spec.get("loop",false)
 		if spec.get("loop",false):
 			valid = valid and stream.loop_end==stream.data.size()/2
-	check(valid,"AV 20 PCM streams, loop samples and six routed buses")
+	check(valid,"AV 26 PCM streams, loop samples and six routed buses")
 	check(not hud.coordinates and hud.world_grid,"AV debug coordinates independent from grid")
 	var pose: Transform3D = world.ship.transform
 	tap(KEY_B)

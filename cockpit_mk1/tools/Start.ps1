@@ -1,4 +1,4 @@
-param([switch]$Editor,[switch]$Smoke,[switch]$Chase,[switch]$HD,[ValidateSet('day','night','down','left','landing','fault','facility','rear','up','bank','dusk','ground','ir','jam','ack','off','systems','train','display','land','tower','audio')][string]$Preview,[switch]$Sound,[switch]$LegacyArt,[ValidateSet('none','pump','supply','sensor','gear')][string]$Fault='none')
+param([switch]$Editor,[switch]$Smoke,[switch]$Chase,[switch]$HD,[ValidateSet('day','night','down','left','landing','fault','facility','rear','up','bank','dusk','ground','ir','jam','ack','off','systems','train','display','land','tower','loft','beam','coast','headland','ridge','offshore','audio')][string]$Preview,[switch]$Sound,[switch]$Dusk,[switch]$LegacyArt,[ValidateSet('none','pump','supply','sensor','gear')][string]$Fault='none')
 . "$PSScriptRoot\Common.ps1"
 if ($Editor) { Invoke-MkGodot 'editor' @('--editor'); return }
 if (!(Test-Path (Join-Path $project '.godot\imported'))) { Import-MkAssets }
@@ -12,6 +12,7 @@ if ($Preview -eq 'audio') {
 } elseif ($Preview) {
     $flags = @('res://scenes/hud_preview.tscn') + $flags + "--preset=$Preview"
 }
+if ($Dusk -and $Preview) { $flags += '--dusk' }
 if ($Sound) { $flags += '--sound' }
 if ($LegacyArt) { $flags += '--art=legacy' }
 if ($Chase) { $flags += '--chase' }

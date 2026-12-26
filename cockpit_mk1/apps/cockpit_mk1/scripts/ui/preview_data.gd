@@ -14,7 +14,7 @@ static func sample(seed: Dictionary, scenario: String) -> Dictionary:
 		"altitude_agl":13.35 if scenario=="landing" else 20.35,"climb":-1.2 if scenario=="landing" else 0.1,
 		"speed":8.3 if scenario=="landing" else 15.6,"forward":8.3 if scenario=="landing" else 15.6,
 		"lateral":0.3,"heading":0.0,"pitch":0.0,"roll":0.0,"east":0.0,"north":80.0 if scenario=="landing" else 34.0}
-	if scenario in ["ground","off"]:
+	if scenario in ["ground","off","loft"]:
 		frame.indications.merge({"mode":"GROUND","gear":"DOWN","ground":true,"contact":true,"support":3},true)
 		frame.switches.arm = false
 		frame.indications.limit = "OFF"

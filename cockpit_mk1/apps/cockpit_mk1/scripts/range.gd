@@ -14,6 +14,13 @@ const VisualMeasure = preload("res://scripts/ui/visual_measure.gd")
 const Data = preload("res://scripts/ui/display_data.gd")
 const Training = preload("res://scripts/training_range.gd")
 const INFRARED = preload("res://scripts/ui/cockpit_ir.gdshader")
+const SCENIC := {
+	"coast":[Vector3(-135,146,97),Vector3(62,0,-122)],
+	"headland":[Vector3(222,58,116),Vector3(185,0,-161)],
+	"ridge":[Vector3(362,168,33),Vector3(-110,18,-129)],
+	"offshore":[Vector3(126,28,-152),Vector3(498,0,-311)]
+}
+var scenic_view := false
 const EYE := Vector3(0,0.42,-0.62)
 const RIGHT_HOLD_US := 280_000
 const EXTERIOR_LAYER := 2
@@ -59,9 +66,12 @@ var nav_goal := -1.0
 var nav_time := -1.0
 var visual_measure := VisualMeasure.new()
 var training := Training.new()
+var beam := preload("res://scripts/beam/drill.gd").new()
 var fire_requested := false
 var fire_mouse_held := false
 var fire_key_held := false
+var fire_pad_held := false
+var trigger_down := {}
 var training_version := -1
 var ir_selected := false
 var infrared_screen := MeshInstance3D.new()
@@ -86,6 +96,10 @@ func _ready() -> void:
 			book.open(ship.cfg,data_dir)
 			book.write("fixture",ship.plant.fixture,0)
 	add_child(art)
+	if art.field:
+		art.field.configure_ground($Ground/Floor)
+		ship.terrain_height = art.field.surface
+	refresh_scenic_readings()
 	art.set_night(preview_night)
 	ship.add_child(shell)
 	ship.add_child(cockpit)
@@ -113,11 +127,14 @@ func _ready() -> void:
 	cockpit.switch_pressed.connect(operate)
 	if preview=="fault":
 		cockpit.displays[2].page.tab = 2
-	camera.far = 1400
-	camera.near = 0.045
+	if art.field and DisplayServer.get_name()!="headless":
+		get_viewport().msaa_3d = Viewport.MSAA_4X
+	camera.far = 3800 if art.field else 1400
+	camera.near = 0.14 if art.field else 0.045
 	configure_infrared()
 	add_child(audio)
 	add_child(training)
+	add_child(beam)
 	notices.issued.connect(route)
 	audio.rated_power = ship.cfg.generator_w
 	for mfd in cockpit.displays:
@@ -130,6 +147,7 @@ func _ready() -> void:
 	panel.camera = camera
 	panel.cockpit = cockpit
 	panel.training = training
+	panel.beam = beam
 	panel.preview = preview
 	panel.fixture = ship.plant.fixture
 	canvas.add_child(menu)
@@ -167,29 +185,53 @@ func _ready() -> void:
 		if preview in ["landing","facility"]:
 			panel.mode = 1
 		apply_preferences()
+	if preview=="beam":
+		panel.world_grid = false
+		panel.mode = 0
+		beam.start(self,true)
+	elif not preview_scene:
+		beam.start(self,false)
+		training.beam = beam
+		Input.joy_connection_changed.connect(joy_connection_changed)
 	var obs := display_observation()
 	sync_notices(obs)
 	panel.show_obs(obs)
 	cockpit.set_obs(obs,0.0,destination)
 	print("TERN ready / 60 Hz / ", ProjectSettings.get_setting("physics/3d/physics_engine")," / ", DisplayServer.get_name())
 
+func refresh_scenic_readings() -> void:
+	if preview=="beam":
+		for key in ["speed","forward","lateral","climb"]:
+			preview_obs.sensors[key].value = 0.0
+	if SCENIC.has(preview) or preview=="beam":
+		var values := {"altitude_agl":ship.height(),"east":ship.position.x,"north":-ship.position.z,
+			"pitch":ship.rotation_degrees.x,"heading":fposmod(-ship.rotation_degrees.y,360.0)}
+		for key in values:
+			preview_obs.sensors[key].value = values[key]
+
 func prepare_preview(args: PackedStringArray) -> void:
 	preview = "day"
 	for arg in args:
-		if arg.begins_with("--preset=") and arg.get_slice("=",1) in ["day","night","down","left","landing","fault","facility","rear","up","bank","dusk","ground","ir","jam","ack","off","systems","train","display","land","tower"]:
+		if arg.begins_with("--preset=") and (arg.get_slice("=",1) in SCENIC or arg.get_slice("=",1) in ["day","night","down","left","landing","fault","facility","rear","up","bank","dusk","ground","ir","jam","ack","off","systems","train","display","land","tower","loft","beam"]):
 			preview = arg.get_slice("=",1)
 	preview_night = preview=="night"
 	preview_obs = Preview.sample(ship.panel.current,"landing" if preview=="land" else preview)
 	ship.freeze = true
 	ship.set_physics_process(false)
 	ship.position = Vector3(0,15,-80) if preview in ["landing","land"] else Vector3(0,22,-34)
-	if preview in ["ground","off"]:
+	if preview in ["ground","off","loft"]:
 		ship.position = Vector3.UP*ship.STANCE
+	if preview=="beam":
+		ship.position = Vector3(248,98,-326)
 	if preview=="bank":
 		ship.rotation_degrees = Vector3(5,0,23)
 	if preview=="facility":
 		ship.position = Vector3(13,9.9,-133)
 		ship.rotation_degrees = Vector3(-8,24,0)
+	if SCENIC.has(preview):
+		var view: Array = SCENIC[preview]
+		ship.transform = Transform3D(Basis.IDENTITY,view[0]).looking_at(view[1])
+		scenic_view = true
 	# The stage uses the real cockpit and terrain with a fixed local observation.
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(data_dir))
 
@@ -246,7 +288,6 @@ func sync_notices(obs: Dictionary) -> void:
 
 func apply_preferences() -> void:
 	keys.install(menu.values.deadzone)
-	camera.fov = menu.values.fov
 	panel.brightness = menu.values.hud_brightness
 	panel.light = menu.values.world
 	panel.style = menu.values.style
@@ -262,7 +303,8 @@ func apply_preferences() -> void:
 	cockpit.displays[1].page.set_display_options(panel.world_grid,ir_selected)
 	for display in cockpit.displays:
 		display.material.albedo_color = Color(Color.WHITE*menu.values.mfd_brightness,1)
-	cockpit.apply_visibility(not chasing,menu.values.seams)
+	cockpit.apply_visibility(not chasing and not scenic_view,menu.values.seams)
+	panel.visible = not scenic_view
 	audio.mix(menu.values.master,menu.values.volume,menu.values.ui,menu.values.warning)
 	if not test:
 		Engine.max_fps = 60 if menu.values.hd else 30
@@ -278,7 +320,8 @@ func set_view(value: bool) -> void:
 	chasing = value
 	shell.visible = chasing
 	camera.set_cull_mask_value(EXTERIOR_LAYER,chasing)
-	cockpit.apply_visibility(not chasing,menu.values.seams)
+	cockpit.apply_visibility(not chasing and not scenic_view,menu.values.seams)
+	panel.visible = not scenic_view
 	panel.chase = chasing
 	preset_view(false,false)
 
@@ -290,10 +333,15 @@ func preset_view(down: bool, first_person := true) -> void:
 	else:
 		clear_fire()
 	check_console = down
-	aim = Vector2(0,-deg_to_rad(32.0) if down else 0.0)
+	aim = Vector2(0,-deg_to_rad(46.0) if down else 0.0)
 	pose_camera()
 
 func pose_camera() -> void:
+	camera.fov = menu.values.fov
+	if check_console and not chasing:
+		camera.fov = 47.0
+	elif chasing or SCENIC.has(preview):
+		camera.fov = 63.0
 	camera.rotation = Vector3(aim.y - (0.23 if chasing else 0.0),aim.x,0)
 	camera.position = Vector3.UP*0.56 + camera.basis.z * 9.2 if chasing else EYE
 	panel.console = check_console or aim.y < -0.37
@@ -305,6 +353,7 @@ func clear_fire() -> void:
 	fire_requested = false
 	fire_mouse_held = false
 	fire_key_held = false
+	fire_pad_held = false
 
 func look(value: bool) -> void:
 	looking = value
@@ -369,8 +418,10 @@ func operate(index: int) -> void:
 			update_infrared(live)
 			notices.commit("mode_change",["GRID","IR","COORD"][index-25])
 		return
-	if index>=20 and index<=24:
+	if index in [20,21,22,23,24,29]:
 		if not preview_scene and ship.plant.instruments:
+			if index in [20,29]:
+				clear_fire()
 			var before := training.revision
 			training.command(index)
 			if before!=training.revision:
@@ -397,13 +448,52 @@ func operate(index: int) -> void:
 		book.write("switch",{"key":key,"accepted":why=="","reason":why,
 			"observation_id":ship.panel.current.observation_id},ship.sim_time)
 
+func switch_weapon() -> void:
+	if not preview_scene and ship.plant.instruments:
+		clear_fire()
+		beam.select_weapon(not beam.enabled)
+		notices.commit("mode_change","BEAM" if beam.enabled else "GUN")
+
+func joy_connection_changed(device: int, connected: bool) -> void:
+	if not connected:
+		trigger_down.erase(device)
+		fire_pad_held = false
+
+func read_trigger(event: InputEventJoypadMotion) -> void:
+	if event.axis not in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]:
+		return
+	var held: Dictionary = trigger_down.get_or_add(event.device,{})
+	if event.axis_value <= 0.25:
+		held.erase(event.axis)
+		if event.axis==JOY_AXIS_TRIGGER_RIGHT:
+			fire_pad_held = false
+	elif event.axis_value >= 0.55 and not held.has(event.axis):
+		held[event.axis] = true
+		if event.axis==JOY_AXIS_TRIGGER_LEFT:
+			switch_weapon()
+		elif not chasing and right_started_usec<0 and (beam.enabled or training.enabled):
+			fire_pad_held = true
+			fire_requested = true
+
 func _input(event: InputEvent) -> void:
 	if not is_node_ready() or menu.visible or not active:
+		return
+	if event is InputEventJoypadMotion and not preview_scene:
+		read_trigger(event)
 		return
 	if event.is_action_pressed("mk_menu"):
 		menu.open_menu()
 		get_viewport().set_input_as_handled()
 		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode==KEY_F5 and not preview_scene:
+			operate(29)
+			return
+		if event.physical_keycode==KEY_B and not preview_scene:
+			switch_weapon()
+			return
+		if beam.enabled and beam.handle(event.physical_keycode):
+			return
 	var now := Time.get_ticks_usec()
 	update_right_hold(now)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
@@ -420,20 +510,20 @@ func _input(event: InputEvent) -> void:
 		pose_camera()
 		get_viewport().set_input_as_handled()
 		return
-	if event is InputEventMouse and console_pointer and not chasing:
+	if event is InputEventMouse and console_pointer and not chasing and not scenic_view:
 		if cockpit.pointer(camera,event):
 			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not chasing:
 		if right_started_usec<0:
-			fire_mouse_held = event.pressed and training.enabled
+			fire_mouse_held = event.pressed and (training.enabled or beam.enabled)
 			if fire_mouse_held:
 				fire_requested = true
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.physical_keycode==KEY_F and not event.echo:
 		if right_started_usec<0:
-			fire_key_held = event.pressed and training.enabled
+			fire_key_held = event.pressed and (training.enabled or beam.enabled)
 			if fire_key_held:
 				fire_requested = true
 		get_viewport().set_input_as_handled()
@@ -445,6 +535,10 @@ func _input(event: InputEvent) -> void:
 			KEY_F4:
 				panel.mode = (panel.mode+1)%panel.MODES.size()
 				notices.commit("mode_change",panel.MODES[panel.mode])
+			KEY_F6:
+				if preview_scene:
+					scenic_view = not scenic_view
+					apply_preferences()
 			KEY_V:
 				if preview_scene:
 					menu.values.world = (menu.values.world+2)%3
@@ -470,6 +564,7 @@ func _input(event: InputEvent) -> void:
 						preview_obs = Preview.sample(ship.panel.current,"landing" if preview=="land" else preview)
 						if not preview_obs.alarms.is_empty():
 							preview_obs = Preview.sample(ship.panel.current,"day")
+					refresh_scenic_readings()
 					panel.show_obs(preview_obs)
 					sync_notices(preview_obs)
 	if event.is_action_pressed("mk_view"):
@@ -516,7 +611,7 @@ func _notification(what: int) -> void:
 		active = true
 
 func refresh_cursor() -> void:
-	panel.has_cursor = active and not menu.visible and not chasing and not console_pointer
+	panel.has_cursor = preview!="beam" and active and not menu.visible and not chasing and not console_pointer
 	panel.console_pointer = console_pointer
 	if panel.has_cursor:
 		panel.aim_world = camera.project_ray_normal(aiming_pixel())
@@ -527,18 +622,39 @@ func aiming_pixel() -> Vector2:
 func _physics_process(_dt: float) -> void:
 	if read_controls and active:
 		keys.read(ship.pilot,menu.values.gain)
-	if not preview_scene:
+	if preview=="beam":
+		if not preview_off:
+			beam.tick(_dt)
+	elif preview=="loft":
+		# Isolated demonstration. The preview ship is frozen and has no pilot input.
+		var live: bool = display_observation().indications.live
+		if live and not training.enabled:
+			training.interval = 6.0
+			training.command(20)
+		training.tick(_dt,ship,ship.to_global(EYE),live)
+		sync_notices(display_observation())
+	elif not preview_scene:
 		var eye: Vector3 = ship.to_global(EYE)
 		training.tick(_dt,ship,eye,ship.plant.instruments)
-		if training.enabled and active and not chasing and right_started_usec<0 and (fire_requested or fire_mouse_held or fire_key_held):
+		if beam.enabled and not ship.plant.instruments:
+			beam.select_weapon(false)
+			clear_fire()
+		beam.request = beam.enabled and fire_requested and active
+		beam.tick(_dt)
+		if not beam.enabled and training.enabled and active and not chasing and right_started_usec<0 and (fire_requested or fire_mouse_held or fire_key_held or fire_pad_held):
 			var pixel := aiming_pixel()
 			if get_viewport().get_visible_rect().has_point(pixel) and not cockpit.screen_covered(camera,pixel,5):
 				var muzzle: Vector3 = ship.to_global(Vector3(0,-0.66,-2.00))
 				if training.fire(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel),muzzle):
 					notices.commit("shot","TRAIN",0)
 		fire_requested = false
-	# Physics occlusion is cached per navigation fix. HUD projection still follows every frame.
 	var obs := display_observation()
+	panel.enemy_clear = false
+	if obs.indications.live and not chasing and is_instance_valid(beam.drone) and not beam.drone.exploded and not beam.drone.landed:
+		var target: Vector3 = beam.drone.global_position
+		var sensor: Vector3 = ship.to_global(EYE)
+		panel.enemy_clear = sensor.distance_squared_to(target)<=525.0*525.0 and training.occlusion(sensor,target,ship.get_rid()).is_empty()
+	# Physics occlusion is cached per navigation fix. HUD projection still follows every frame.
 	if obs.sim_time_s != nav_time or destination != nav_goal:
 		nav_time = obs.sim_time_s
 		nav_goal = destination
@@ -560,6 +676,10 @@ func _process(delta: float) -> void:
 			plumes[k].visible = intensity > 0.01
 			plumes[k].scale.y = maxf(0.01, intensity * 0.55)
 			plumes[k].position.y = -0.77 - plumes[k].scale.y / 2
+	if is_instance_valid(beam.drone):
+		beam.sync_view()
+	if training.duel:
+		training.opponent.fx.draw_view(camera,not chasing)
 	var obs := display_observation()
 	panel.clock = 0.0 if preview_scene else ship.sim_time
 	if not preview_scene and reported != ship.panel.sequence:

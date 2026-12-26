@@ -1,6 +1,6 @@
 extends RefCounted
 
-const RADIUS := 3.1
+const RADIUS := 6.2
 const WORLD_STEP := 25
 const TRAVEL_STEP := 10.0
 const TRAVEL_GAP := 12.0
@@ -10,10 +10,10 @@ var reference_ring: Array[Vector3] = []
 
 func _init() -> void:
 	for latitude in LATITUDES:
-		for azimuth in range(0,360,8):
+		for azimuth in range(0,360,4):
 			# The small gaps distinguish elevation from the continuous horizon.
 			grid.append({"from": direction(azimuth,latitude),
-				"to": direction(azimuth+(7.6 if latitude==0 else 5.8),latitude),
+				"to": direction(azimuth+(3.9 if latitude==0 else 3.2),latitude),
 				"horizon": latitude==0})
 	for azimuth in range(0,360,30):
 		for latitude in [-83,-63,-43,-23,-3,17,37,57,77]:
@@ -40,7 +40,7 @@ func project(hud, direction_world: Vector3) -> Vector2:
 	return hud.project(point(hud.camera.global_position,direction_world))
 
 func line(hud, from: Vector3, to: Vector3, forward: Vector3, rect: Rect2) -> PackedVector2Array:
-	if (from+to).dot(forward)<0.94:
+	if (from+to).dot(forward)<0.76:
 		return PackedVector2Array()
 	var a := project(hud,from)
 	var b := project(hud,to)
@@ -80,7 +80,7 @@ func draw(hud) -> void:
 	for azimuth in range(0,360,30):
 		for elevation in [-70,-40,-15,0,15,40,70]:
 			var ray := direction(azimuth,elevation)
-			if ray.dot(forward)<0.64:
+			if ray.dot(forward)<0.4:
 				continue
 			var p := project(hud,ray)+Vector2(4,-5)
 			if hud.visible_point(p,12) and absf(p.x-hud.size.x/2)>72:
@@ -131,7 +131,7 @@ func draw_world_ticks(hud) -> void:
 	for coordinate in world_ticks(eye):
 		var delta := coordinate-eye
 		var distance_sq := delta.length_squared()
-		if distance_sq < 18*18 or distance_sq > 106*106 or delta.dot(forward) < sqrt(distance_sq)*0.65:
+		if distance_sq < 18*18 or distance_sq > 106*106 or delta.dot(forward) < sqrt(distance_sq)*0.4:
 			continue
 		var p: Vector2 = hud.project(coordinate)
 		if not hud.visible_point(p,9.0):

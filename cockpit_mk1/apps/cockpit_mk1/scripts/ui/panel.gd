@@ -38,6 +38,7 @@ var cursor_label := ""
 var feedback := ""
 var feedback_t := 0.0
 var rejected := false
+var beam
 var chase := false
 var console := false
 var looking := false
@@ -52,6 +53,7 @@ var night := false
 var clock := 0.0
 var nav_scan_time := -1.0
 var beacon_clear := false
+var enemy_clear := false
 var observed_basis := Basis.IDENTITY
 var velocity := Vector3.ZERO
 
@@ -201,6 +203,41 @@ func tape(x: float, y: float, key: String,label: String, sign: float, signed := 
 		if (signed or base >= 0) and absf(top-y)<87.0 and absf(top-y)>20.0:
 			stroke(Vector2(x+sign*42,top),Vector2(x+sign*(56 if step%2==0 else 50),top),BLUE)
 
+func enemy_marker() -> Vector2:
+	if not enemy_clear or chase or not i.get("live",false) or beam==null or not is_instance_valid(beam.drone):
+		return OUTSIDE
+	if beam.drone.exploded or beam.drone.landed:
+		return OUTSIDE
+	var at := project(beam.drone.global_position)
+	return at if visible_point(at,14.0) else OUTSIDE
+
+func draw_enemy() -> void:
+	var at := enemy_marker()
+	if at==OUTSIDE:
+		return
+	# Fit the brackets to the D-07 silhouette and leave the centre clear for aiming.
+	var target: Vector3 = beam.drone.global_position
+	var distance := camera.global_position.distance_to(target)
+	var right := project(target+camera.global_basis.x*5.3)
+	var extent := clampf(at.distance_to(right)+5.0,18.0,size.y*0.18)
+	var leg := clampf(extent*0.39,8.0,19.0)
+	var marks := PackedVector2Array()
+	for corner in [Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,1)]:
+		var p: Vector2 = at+corner*extent
+		var a := p-Vector2(corner.x*leg,0)
+		var b := p-Vector2(0,corner.y*leg)
+		if visible_point(p) and visible_point(a) and visible_point(b):
+			marks.append_array(PackedVector2Array([a,p,p,b]))
+	strokes(marks,AMBER,2.1,1.0)
+	var tip := at-Vector2(0,extent+2)
+	if visible_point(tip,10):
+		strokes(PackedVector2Array([tip+Vector2(-7,-6),tip,tip,tip+Vector2(7,-6)]),AMBER,2.25,1.0)
+	var label := at+Vector2(extent+10,5)
+	if label.x+100>size.x:
+		label.x = at.x-extent-105
+	if visible_point(label+Vector2(46,-5),15) and visible_point(label) and visible_point(label+Vector2(90,0)):
+		txt(label,"D-07   %.0f m" % distance,15,AMBER,0)
+
 func projected_tracks() -> void:
 	if training == null or not training.enabled:
 		return
@@ -335,27 +372,32 @@ func _draw() -> void:
 	var mid := size.x/2.0
 	var stale := clock-float(obs.sim_time_s)>Data.MAX_AGE
 	if i.live and not stale and not chase:
+		# Keep instrument spacing readable across panoramic fields of view.
+		var spread := maxf(1.0,tan(deg_to_rad(camera.fov*0.5))/tan(deg_to_rad(30.0)))
+		var heading_height := rad_to_deg(atan(tan(deg_to_rad(21.0))*spread))
 		if mode != 2 and valid("pitch") and valid("roll"):
 			sphere.draw(self)
 			if world_grid:
 				sphere.draw_world_ticks(self)
 			for sector in [0.0,90.0,180.0,270.0]:
 				var east: bool = sector==0.0 or sector==180.0
-				var position_tape := sphere.anchor(self,sector,14.0)
+				var position_tape := sphere.anchor(self,sector,rad_to_deg(atan(tan(deg_to_rad(14.0))*spread)))
 				if visible_point(position_tape,112):
 					horizontal_position_tape(position_tape,"east" if east else "north","X  m / E" if east else "Y  m / N",1.0 if sector==0.0 or sector==270.0 else -1.0)
 		if mode != 2 and not console:
 			for side in [-1,1]:
-				var tape_pos := sphere.anchor(self,side*34,4)
+				var tape_pos := sphere.anchor(self,side*rad_to_deg(atan(tan(deg_to_rad(34.0))*spread)),4)
 				if visible_point(tape_pos,87):
 					tape(tape_pos.x,tape_pos.y,"speed" if side<0 else "altitude_agl","SPD  m/s" if side<0 else "AGL  m",-side)
-			var left := sphere.anchor(self,-24,-13)
-			var right := sphere.anchor(self,24,-13)
+			var readout_az := rad_to_deg(atan(tan(deg_to_rad(24.0))*spread))
+			var left := sphere.anchor(self,-readout_az,-17)
+			var right := sphere.anchor(self,readout_az,-17)
 			if visible_point(left,37):
 				txt(left,"V/S %+.1f m/s  ·  LIFT %.1f kN" % [v("climb"),v("lift")/1000.0],16,WHITE)
 			if visible_point(right,37):
 				txt(right,"GEAR %s  ·  %d/3" % [i.gear,i.support],16,WHITE)
 		projected_symbols()
+		draw_enemy()
 		projected_tracks()
 		projected_lock()
 		sensor_mark()
@@ -373,7 +415,7 @@ func _draw() -> void:
 			stroke(Vector2(mid-64*appear,62),Vector2(mid+64*appear,62),CYAN)
 		txt(Vector2(mid,27),"HUD  "+MODES[mode]+("  /  IR" if infrared_active else ""),14,BLUE)
 		var heading := "%03d°" % posmod(roundi(v("heading")),360) if valid("heading") else "---"
-		for tag in [Vector2(0,21),Vector2(90,21),Vector2(180,21),Vector2(270,21),Vector2(0,60),Vector2(0,-58)]:
+		for tag in [Vector2(0,heading_height),Vector2(90,heading_height),Vector2(180,heading_height),Vector2(270,heading_height),Vector2(0,60),Vector2(0,-58)]:
 			var label := sphere.anchor(self,tag.x,tag.y)
 			if visible_point(label,85) and label.y>82:
 				txt(label,"HDG "+heading+"  /  "+i.mode,16)
@@ -382,6 +424,16 @@ func _draw() -> void:
 	elif not chase:
 		txt(Vector2(mid,45),"STALE" if stale else ("計器電源 OFF  /  P で復帰" if preview!="" else "計器電源 OFF  /  1 または BATT"),21,BLUE)
 	projected_cursor()
+	if training!=null and training.duel and i.live and not console:
+		var combat: String = "D-07   /   "+training.opponent.action
+		draw_rect(Rect2(size.x-248,89,232,33 if beam.enabled else 55),Color("081621df"))
+		txt(Vector2(size.x-26,113),combat,17,AMBER if training.phase=="LOCK" else CYAN,2)
+		if not beam.enabled:
+			txt(Vector2(size.x-26,135),"GUN   /   B · LT  ビーム",14,WHITE,2)
+	if beam!=null and beam.enabled and i.live:
+		draw_beam()
+	if preview=="beam":
+		return
 	if preview != "":
 		txt(Vector2(25,40),"PREVIEW  /  "+preview.to_upper()+"    LIGHT "+V.STYLE[light]+"    HUD "+V.STYLE[style],15,CYAN,0)
 		txt(Vector2(size.x-25,40),"F2 MFD    V 照明    B HUD    P 電源    J 故障    M ACK    F12 撮影",14,WHITE,2)
@@ -403,3 +455,41 @@ func _draw() -> void:
 		elif not i.live or looking:
 			txt(Vector2(mid,size.y-19),"右短押し  見回し切替    右長押し  MFD    F1  正面    F2  手元    F3  機外    F4  HUD",15,BLUE)
 
+
+func draw_beam() -> void:
+	var mid := size.x*0.5
+	var ready: bool = beam.cooldown<0.0001
+	var accent := Color("67f3c9") if ready else AMBER
+	var badge := "READY" if ready else "%.1f s" % beam.cooldown
+	if beam.status=="CHARGING":
+		badge = "CHARGING"
+	var pos := Vector2(22,21)
+	if not beam.replay:
+		pos.y = 83
+	draw_rect(Rect2(pos,Vector2(218,43)),Color("081621df"))
+	draw_rect(Rect2(pos,Vector2(3,43)),accent)
+	txt(pos+Vector2(14,20),"BEAM   /   "+badge,15,accent,0)
+	stroke(pos+Vector2(15,32),pos+Vector2(201,32),BLUE,2)
+	stroke(pos+Vector2(15,32),pos+Vector2(15+186*(1.0-beam.cooldown/beam.CHARGE),32),accent,3)
+	if not beam.replay:
+		txt(pos+Vector2(0,63),"B / LT  機銃" if training.duel else "B / LT  機銃    R  標的再配置",14,WHITE,0)
+		if beam.contact_key!="":
+			txt(pos+Vector2(0,87),beam.contact_key+"   /   "+beam.status,14,AMBER,0)
+		return
+	var rate := "PAUSE" if beam.paused else "%.2f ×" % beam.RATE[beam.speed_index]
+	var nameplate := "EXTERNAL" if chase else "COCKPIT"
+	var target: String = beam.POINTS[beam.scenario]
+	var state: String = beam.status
+	var x := size.x-286.0
+	draw_rect(Rect2(x,21,264,43),Color("081621df"))
+	txt(Vector2(x+12,40),nameplate+"    /    "+rate,15,CYAN,0)
+	txt(Vector2(x+12,57),"D-07    "+target+"    "+state,13,AMBER,0)
+	var bottom := size.y-65
+	draw_rect(Rect2(0,bottom,size.x,65),Color("06101be9"))
+	stroke(Vector2(23,bottom),Vector2(size.x-23,bottom),BLUE,2)
+	stroke(Vector2(23,bottom),Vector2(23+(size.x-46)*beam.frame/beam.duration_frames(),bottom),CYAN,3)
+	for time in [0.8,1.04,1.29,2.0]:
+		var mark: float = 23.0+(size.x-46)*time*60.0/beam.duration_frames()
+		stroke(Vector2(mark,bottom-4),Vector2(mark,bottom+4),AMBER,2)
+	txt(Vector2(mid,bottom+24),"F3  視点切替     Z  機外拡大     ← →  回り込み     S  速度     SPACE  停止     .  コマ送り     R  再生     F6  表示",15,WHITE)
+	txt(Vector2(mid,bottom+49),"1  コア     2  腕     3  推進器     4  センサー     5  脚     6  装甲     7  姿勢制御     /     T %+.2f s" % ((beam.frame-beam.FIRE_FRAME)/60.0),14,CYAN)

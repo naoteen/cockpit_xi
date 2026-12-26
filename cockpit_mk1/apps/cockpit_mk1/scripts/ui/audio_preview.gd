@@ -24,7 +24,7 @@ var last_id := 0
 func add_button(parent: Control,title: String,action: Callable) -> void:
 	var b := Button.new()
 	b.text = title
-	b.custom_minimum_size = Vector2(140,39)
+	b.custom_minimum_size = Vector2(140,34)
 	b.pressed.connect(action)
 	parent.add_child(b)
 
@@ -34,7 +34,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.position = Vector2(44,32)
 	box.custom_minimum_size.x = 1192
-	box.add_theme_constant_override("separation",11)
+	box.add_theme_constant_override("separation",8)
 	add_child(box)
 	var heading := Label.new()
 	heading.text = "TERN     /     AUDIO MONITOR                                   48 kHz    ·    PREVIEW"
@@ -58,14 +58,14 @@ func _ready() -> void:
 		add_button(controls,"FAN    %d%%" % k,set_mix.bind(false,k))
 	var actions := HBoxContainer.new()
 	box.add_child(actions)
-	for label in ["SEQUENCE","SUSTAIN","COMPETE","ACK","STOP"]:
+	for label in ["SEQUENCE","SUSTAIN","COMPETE","BURST","ACK","STOP"]:
 		add_button(actions,label,action.bind(label))
 	box.add_child(readout)
 	readout.add_theme_font_size_override("font_size",20)
 	box.add_child(notice)
 	notice.add_theme_font_size_override("font_size",22)
 	var help := Label.new()
-	help.text = "単音は上の一覧から選択。POWER で給電切替、PROP と FAN で混合。STOP で停止。\nSEQUENCE  通知 → 認識 → 機器警報 → 緊急 → ACK → 復帰     SUSTAIN  継続     COMPETE  競合\nACK は機器警報のみ消音。緊急通知はシナリオ終了まで継続。"
+	help.text = "BURST で機銃の連射。単音は上の一覧から選択。POWER で給電切替、PROP と FAN で混合。STOP で停止。\nSEQUENCE  通知 → 認識 → 機器警報 → 緊急 → ACK → 復帰     SUSTAIN  継続     COMPETE  競合\nACK は機器警報のみ消音。緊急通知はシナリオ終了まで継続。"
 	help.modulate = V.DIAGRAM
 	box.add_child(help)
 
@@ -119,6 +119,9 @@ func action(label: String) -> void:
 		acks = obs.alarms.duplicate()
 		return
 	clear()
+	if label=="BURST":
+		mode = "BURST"
+		return
 	if label=="STOP":
 		return
 	mode = label
@@ -132,6 +135,17 @@ func action(label: String) -> void:
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	if mode=="BURST":
+		var pulse := int(elapsed*15)
+		if pulse!=stage and pulse<15:
+			stage = pulse
+			last = "SHOT   %02d / 15" % (pulse+1)
+			audio.play_once("shot")
+		audio.measure()
+		if elapsed>=1.25:
+			mode = "IDLE"
+		update_readout()
+		return
 	if mode not in ["IDLE","SOLO"]:
 		obs.sim_time_s = elapsed
 		obs.indications.live = power
@@ -160,6 +174,9 @@ func _process(delta: float) -> void:
 		audio.update(obs,delta)
 	else:
 		audio.measure()
+	update_readout()
+
+func update_readout() -> void:
 	readout.text = "%s    /    %.1f s     POWER %s     PROP %d%%     FAN %d%%     VOICES MAX %d     MASTER PEAK %s" % [mode,elapsed,"ON" if power else "OFF",roundi(prop*100),roundi(flow*100),audio.high_water,("%.1f dB" % audio.mix_peak) if audio.mix_peak>-100 else "—"]
 	notice.text = "%03d    %s" % [last_id,events.title if events.title!="" else last]
 	notice.modulate = V.WARNING if events.level>=2 else V.ACTIVE

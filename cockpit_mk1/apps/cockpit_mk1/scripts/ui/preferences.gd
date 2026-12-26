@@ -2,7 +2,8 @@ extends ColorRect
 
 const V = preload("res://scripts/ui/visual_profile.gd")
 var selectors := {}
-var values := {"gain":1.0,"deadzone":0.16,"fov":60.0,"volume":0.68,"warning":0.68,"hd":false,"fullscreen":false,
+const PANORAMA_FOV := 80.0
+var values := {"gain":1.0,"deadzone":0.16,"fov":PANORAMA_FOV,"volume":0.68,"warning":0.68,"hd":false,"fullscreen":false,
 	"seams":false,"hud_brightness":1.0,"style":0,"world":0,"mfd_brightness":1.0,"master":1.0,"ui":0.68,"coordinates":false,"guides":true}
 var flight
 var path: String
@@ -22,6 +23,9 @@ func configure(host, dir: String, testing: bool, hd: bool) -> void:
 			var stored = ini.get_value("flight",key,values[key])
 			if typeof(stored)==typeof(values[key]):
 				values[key] = stored
+		# Upgrade only the old factory presets. Subsequent choices, including 60°, persist.
+		if not ini.has_section_key("flight","panorama") and values.fov in [60.0,63.0]:
+			values.fov = PANORAMA_FOV
 		if not ini.has_section_key("flight","style") and ini.get_value("flight","hud_night",false):
 			values.style = 2
 	if hd:
@@ -47,6 +51,7 @@ F4 HUD ページ    F12 撮影    V 照明   B HUD（プレビュー）
 パッド    左スティック 移動 ／ 右 旋回・ピッチ
 RB / LB    上下      左右キーで機器選択 → A
 X    脚       Y    視点       B    支援解除
+RT    射撃       LT    武器切替       F5    対機訓練
 
 接地・停止後  5 → 3 → 2 → 1 で電源 OFF
 橙の標柱の間を抜け、北の B パッドへ。""".replace("\r",""),16)
@@ -54,7 +59,7 @@ X    脚       Y    視点       B    支援解除
 	box.custom_minimum_size.x = 285
 	row.add_child(box)
 	_label(box,"PAUSE    /    設定",24)
-	for spec in [["gain","入力感度",0.5,1.5],["deadzone","デッドゾーン",0.05,0.4],["fov","視野角",52,82],
+	for spec in [["gain","入力感度",0.5,1.5],["deadzone","デッドゾーン",0.05,0.4],["fov","全天周視野角",52,94],
 		["master","総合音量",0.0,1.0],["ui","UI・情報音",0.0,1.0],["volume","機内・推進・機械音",0.0,1.0],["warning","警報音",0.0,1.0],["hud_brightness","HUD 輝度",V.MIN_LIGHT,V.MAX_LIGHT],["mfd_brightness","MFD 輝度",V.MIN_LIGHT,V.MAX_LIGHT]]:
 		var label := _label(box,spec[1],16)
 		var slider := HSlider.new()
@@ -131,6 +136,7 @@ func save_settings() -> void:
 		var ini := ConfigFile.new()
 		for key in values:
 			ini.set_value("flight",key,values[key])
+		ini.set_value("flight","panorama",true)
 		ini.save(path)
 
 func close_menu() -> void:

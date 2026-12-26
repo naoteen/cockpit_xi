@@ -1,0 +1,31 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS coast two feet (-0.000038, 7.039997, -0.000008)
+PASS cold start and bus 
+PASS capture front 
+PASS capture dusk 
+PASS capture ir 
+PASS capture desk 
+PASS airbrake MFD 
+PASS capture energy 
+PASS capture rear 
+PASS capture side 
+PASS capture standing 
+PASS crouch 
+PASS capture crouch 
+PASS two battery shots 
+PASS beam battery drain 1715277.77777782
+PASS airborne 0.48109769821167
+PASS capture airborne 
+PASS hover 1.53075075149536
+PASS leg FCS 
+PASS capture trim 
+PASS landed (0.419749, 7.020925, 0.000085)
+PASS detached shell 
+PASS capture release 
+PASS capture fault 
+PASS fault annunciation 
+MK2 FAILURES 0

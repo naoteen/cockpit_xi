@@ -238,10 +238,13 @@ func fire(point: Vector3) -> bool:
 	end = wall.get("position",end)
 	if muzzle.distance_to(end)<0.1:
 		return false
+	var battery_mode: bool = not replay and world.get("mk2")==true
+	if battery_mode and not world.ship.plant.fire_beam():
+		return false
 	var result := drone.trace(muzzle,end,WIDTH)
 	var direct := drone.trace(muzzle,end,WIDTH*0.18)
 	fx.fire(muzzle,end)
-	cooldown = CHARGE
+	cooldown = 0.0 if battery_mode else CHARGE
 	contact_key = ""
 	cue("pulse")
 	status = "DISCHARGE"

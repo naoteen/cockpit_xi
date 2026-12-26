@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/ui/instrument_face.gd"
 
 signal switch_pressed(index: int)
 signal changed
@@ -41,21 +41,27 @@ var font := SystemFont.new()
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	font.font_names = PackedStringArray(["Bahnschrift","Yu Gothic UI","Meiryo"])
-	font.font_weight = 600
+	font.font_weight = 550
 	resized.connect(update_controls)
 	update_controls()
+
+func pages_for_station() -> Array:
+	if obs.has("mk2"):
+		if station==1: return PAGES[1]+["ENERGY"]
+		if station==2: return ["THERMAL","LEG","ALERT"]
+	return PAGES[station]
 
 func update_controls() -> void:
 	controls.clear()
 	if obs.is_empty() or not obs.indications.live:
 		repaint()
 		return
-	var pages: Array = PAGES[station]
+	var pages:=pages_for_station()
 	for i in pages.size():
 		controls["tab_%d" % i] = Rect2(26+i*(size.x-52)/pages.size(),68,(size.x-52)/pages.size()-4,56)
 	if station==1 and tab==3:
 		controls["29"] = Rect2(26,485,size.x-52,68)
-	var actions: Array = ACTIONS[station][tab]
+	var actions: Array = [] if tab==5 else ACTIONS[station][tab]
 	if station==2 and tab==2 and obs.alarms.size()>5:
 		actions = [8,28]
 	for i in actions.size():
@@ -125,7 +131,7 @@ func _gui_input(event: InputEvent) -> void:
 					var next := int(over.get_slice("_",1))
 					if next!=tab:
 						tab = next
-						selection.emit(PAGES[station][tab])
+						selection.emit(pages_for_station()[tab])
 					update_controls()
 				elif over=="28":
 					page_offset = page_offset+5 if page_offset+5<obs.alarms.size() else 0
@@ -166,36 +172,41 @@ func _draw() -> void:
 	if obs.is_empty() or not obs.indications.live:
 		draw_rect(Rect2(Vector2.ZERO,size),Color.BLACK)
 		return
-	draw_line(Vector2(26,60),Vector2(size.x-26,60),EDGE,2)
-	draw_rect(Rect2(26,58,52,4),CYAN)
-	text_at(28,48,TITLES[station],33)
-	text_at(size.x-28,46,"STALE" if stale() else obs.indications.mode,23,AMBER if stale() else MUTED,true)
+	faceplate()
+	for n in 3:
+		draw_line(Vector2(33+n*9,46),Vector2(43+n*9,26),ROSE if n==0 else VIOLET,4,true)
+	text_at(73,48,TITLES[station],31)
+	text_at(size.x-33,46,"STALE" if stale() else obs.indications.mode,22,AMBER if stale() else LILAC,true)
 	for key in controls:
 		var rect: Rect2 = controls[key]
 		var is_tab: bool = key.begins_with("tab_")
-		var selected: bool = is_tab and int(key.get_slice("_",1)) == tab
-		var title: String = PAGES[station][int(key.get_slice("_",1))] if is_tab else LABELS[int(key)]
-		draw_rect(rect,EDGE if hover==key else (V.PANEL if selected or not is_tab else BG))
-		if is_tab:
-			draw_rect(Rect2(rect.position.x,119,rect.size.x,4 if selected else 1),CYAN if selected else EDGE)
-		else:
-			draw_rect(rect,CYAN if pressed==key else EDGE,false,2)
+		var selected: bool = is_tab and int(key.get_slice("_",1))==tab
+		var title: String = pages_for_station()[int(key.get_slice("_",1))] if is_tab else LABELS[int(key)]
+		if obs.has("mk2") and key in ["5","6","7"]:
+			title={"5":"CROUCH","6":"AIRBRAKE","7":"ATT ASSIST"}[key]
 		if key=="20" and not drill.is_empty():
 			title = "STOP" if drill.enabled else "START"
 		if key=="29":
-			title = "D-07    /    STOP AIR COMBAT      [F5]" if drill.get("duel",false) else "D-07    /    AIR COMBAT      [F5]"
-			draw_rect(rect,AMBER if drill.get("duel",false) else CYAN,false,3)
-		text_at(rect.position.x+12,rect.position.y+rect.size.y*0.65,title,26 if key=="29" else (20 if station==1 and tab==3 else 22),CYAN if selected else (MUTED if is_tab else PAPER))
+			title = "D-07    /    STOP AIR COMBAT    [F5]" if drill.get("duel",false) else "D-07    /    AIR COMBAT    [F5]"
+		var active: bool = selected or hover==key
+		var rim := ROSE if selected or pressed==key else (LILAC if active else EDGE)
+		facet(rect.grow(-2),12,Color("403958") if active else (V.PANEL if not is_tab else DARK),rim,3 if active else 2)
+		var px := 25 if key=="29" else (20 if station==1 and tab==3 else 22)
+		center_text(rect.get_center()+Vector2(0,px*0.35),title,px,PAPER if active or not is_tab else MUTED)
+		if selected:
+			draw_line(rect.position+Vector2(18,rect.size.y-4),rect.end-Vector2(18,4),ROSE,4,true)
 	if stale():
 		return
-	if station == 0:
+	if obs.has("mk2") and mk2_page():
+		if station==2: warning_banner()
+	elif station == 0:
 		power()
 	elif station == 1:
 		main()
 	else:
 		status()
 		warning_banner()
-	if result != "":
+	if result != "" and not (obs.has("mk2") and station==2 and tab<2):
 		draw_rect(Rect2(26,size.y-133,size.x-52,33),BG)
 		text_at(28,size.y-108,result,20,RED if rejected else CYAN)
 
@@ -209,13 +220,14 @@ func datum(x: float,y: float,label: String,reading: String,ink := PAPER,px := 28
 	text_at(x,y,label,19,MUTED)
 	text_at(x,y+32,reading,px,ink)
 
-func gauge(center: Vector2,radius: float,ratio: float,tint: Color) -> void:
-	draw_arc(center,radius,2.32,7.11,72,EDGE,9,true)
-	if ratio>0:
-		draw_arc(center,radius,2.32,2.32+4.79*minf(1,ratio),72,tint,8,true)
-	for n in 21:
-		var axis := Vector2.from_angle(2.32+4.79*n/20)
-		draw_line(center+axis*(radius-10),center+axis*(radius-(20 if n%5==0 else 15)),MUTED,2,true)
+func center_text(pos: Vector2, label: String, px: int, ink := PAPER) -> void:
+	var width := font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	text_at(pos.x-width*0.5,pos.y,label,px,ink)
+
+func dial(at: Vector2, r: float, fraction: float, label: String, reading: String, ink: Color) -> void:
+	iris(at,r,fraction,ink)
+	center_text(at+Vector2(0,-9),label,18,MUTED)
+	center_text(at+Vector2(0,23),reading,26,PAPER)
 
 func airframe(center: Vector2,scale_factor: float,feet: bool) -> void:
 	var i: Dictionary = obs.indications
@@ -243,27 +255,21 @@ func power() -> void:
 	if tab==0:
 		var online: bool = i.gen=="ONLINE"
 		var connected: bool = sw.bus and online
-		datum(31,155,"BATTERY",value("battery_soc",100," %"))
-		datum(288,155,"GEN  /  "+i.gen,value("generator",0.001," kW"),RED if i.gen=="FAULT" else PAPER)
-		bar(31,200,164,obs.sensors.battery_soc.value)
+		var bus_ink := CYAN if connected else MUTED
+		dial(Vector2(135,264),94,obs.sensors.battery_soc.value,"BATT",value("battery_soc",100," %"),ROSE)
+		datum(267,178,"GEN  /  "+i.gen,value("generator",0.001," kW"),RED if i.gen=="FAULT" else PAPER)
 		if i.gen=="STARTING":
-			bar(288,200,164,obs.sensors.startup.value)
-			text_at(460,234,value("startup",100," %"),18,CYAN,true)
+			bar(267,222,206,obs.sensors.startup.value)
+			text_at(470,256,value("startup",100," %"),18,CYAN,true)
 		elif online and obs.sensors.generator_rating.value>0:
-			bar(288,200,164,obs.sensors.generator.value/obs.sensors.generator_rating.value)
-		var a := CYAN if sw.battery else MUTED
-		var b := CYAN if connected else MUTED
-		draw_polyline(PackedVector2Array([Vector2(88,215),Vector2(88,254),Vector2(194,254)]),a,3,true)
-		draw_polyline(PackedVector2Array([Vector2(352,215),Vector2(352,254),Vector2(290,254)]),CYAN if online else EDGE,3,true)
-		draw_line(Vector2(194,254),Vector2(290,254),CYAN if online else EDGE,3,true)
-		draw_line(Vector2(352,254),Vector2(352,276),b,3,true)
-		draw_line(Vector2(352,276),Vector2(352 if sw.bus else 320,301),b,4,true)
-		for pos in [Vector2(88,254),Vector2(352,254),Vector2(352,276),Vector2(352,301)]:
-			draw_circle(pos,5,PAPER)
-		text_at(31,286,"AUX   /   INSTR",18,a)
-		draw_line(Vector2(284,307),Vector2(460,307),b,5,true)
-		datum(31,334,"TOTAL LOAD",value("load",0.001," kW"))
-		datum(265,334,"MAIN BUS","CONNECTED" if connected else ("NO POWER" if sw.bus else "OPEN"),b,25)
+			bar(267,222,206,obs.sensors.generator.value/obs.sensors.generator_rating.value)
+		datum(267,281,"TOTAL LOAD",value("load",0.001," kW"))
+		datum(267,344,"MAIN BUS","CONNECTED" if connected else ("NO POWER" if sw.bus else "OPEN"),bus_ink,23)
+		var contact := Vector2(219,371)
+		draw_polyline(PackedVector2Array([Vector2(135,368),Vector2(145,380),Vector2(196,380),contact]),CYAN if sw.battery else MUTED,3,true)
+		draw_line(contact,Vector2(249,371 if sw.bus else 352),bus_ink,4,true)
+		draw_circle(contact,5,PAPER)
+		draw_circle(Vector2(249,371),5,PAPER)
 	else:
 		airframe(Vector2(134,246),0.91,false)
 		datum(262,156,"THRUST  /  "+("ARM" if sw.arm else "SAFE"),i.limit,AMBER if i.limit in ["POWER","THERMAL"] else PAPER)
@@ -273,40 +279,51 @@ func power() -> void:
 		datum(262,320,"REQUEST",value("requested_lift",0.001," kN"))
 		text_at(32,365,"DRAW   "+value("drive",0.001," kW"),22)
 
+func flight_page() -> void:
+	var i: Dictionary = obs.indications
+	var valid := Data.valid(obs,"pitch",clock) and Data.valid(obs,"roll",clock)
+	var center := Vector2(512,378)
+	for side in [-1,1]:
+		draw_set_transform(center,0,Vector2(side,1))
+		for offset in [0,11]:
+			draw_polyline(PackedVector2Array([Vector2(26,-181-offset),Vector2(107,-181-offset),Vector2(162,-126-offset),Vector2(223,-126-offset),Vector2(266,-169-offset),Vector2(461,-169-offset)]),VIOLET if offset==0 else EDGE,3,true)
+			draw_polyline(PackedVector2Array([Vector2(16,213+offset),Vector2(149,213+offset),Vector2(229,133+offset),Vector2(267,133+offset)]),EDGE if offset else VIOLET,3,true)
+		draw_set_transform(Vector2.ZERO)
+		var x: float = center.x+side*351
+		facet(Rect2(x-126,221,252,113),28,DARK,VIOLET,3)
+		center_text(Vector2(x,260),"GROUND SPEED" if side<0 else "AGL",22,MUTED)
+		center_text(Vector2(x,308),value("speed",1," m/s") if side<0 else value("altitude_agl",1," m"),40)
+		facet(Rect2(x-128,349,256,222),52,Color("1d1b39"),EDGE,3)
+	gyro(center,160,obs.sensors.pitch.value,deg_to_rad(obs.sensors.roll.value),valid)
+	center_text(Vector2(512,175),"HDG   "+value("heading",1,"°"),26,CYAN)
+	if obs.has("mk2"):
+		text_at(58,176,obs.mk2.motion+"    /    BRAKE %d%%" % (obs.mk2.drive.brake*100),23,CYAN)
+		text_at(961,176,"ATT ASSIST    "+("ON" if obs.mk2.assist else "OFF"),23,CYAN,true)
+	center_text(Vector2(512,580),"V/S   "+value("climb",1," m/s"),23)
+	dial(Vector2(161,460),94,obs.sensors.lift.value/maxf(1,rated_lift),"LIFT",value("lift",0.001," kN"),ROSE)
+	dial(Vector2(863,460),94,obs.sensors.gear_extension.value,"LEG" if obs.has("mk2") else "GEAR",i.gear,RED if i.gear=="JAM" else ROSE)
+	center_text(Vector2(161,611),i.mode if obs.has("mk2") else "HOLD   "+value("altitude_ref",1," m"),22)
+	center_text(Vector2(863,611),"%s    %d / %d" % ["CONTACT" if i.contact else "CLEAR",i.support,2 if obs.has("mk2") else 3],23)
+	var fix := Data.navigation_fix(obs,goal,clock)
+	center_text(Vector2(512,642),fix.get("label","NAV")+"    "+("---" if fix.is_empty() else "%.1f m" % fix.distance),25,CYAN)
+
 func main() -> void:
-	if tab==3:
-		training_page()
-		return
-	if tab==4:
-		display_page()
-		return
+	match tab:
+		0:
+			flight_page()
+			return
+		3:
+			training_page()
+			return
+		4:
+			display_page()
+			return
 	var i: Dictionary = obs.indications
 	var center := Vector2(270,379)
-	if tab==0:
-		for side in [-1,1]:
-			var angle := 0.0 if side==1 else PI
-			draw_arc(center,188,angle-1.17,angle+1.17,60,MUTED,4,true)
-			for n in range(-12,13):
-				var ray := Vector2.from_angle(angle+n*PI/36)
-				draw_line(center+ray*181,center+ray*(163 if n%3==0 else 172),MUTED,3,true)
-		if Data.valid(obs,"pitch",clock) and Data.valid(obs,"roll",clock):
-			draw_set_transform(center,-deg_to_rad(obs.sensors.roll.value))
-			for n in range(-90,91,10):
-				var y := (float(obs.sensors.pitch.value)-n)*4
-				if absf(y)>117: continue
-				var span := 94 if n==0 else 48
-				for d in [-1,1]:
-					draw_line(Vector2(18*d,y),Vector2(span*d,y),CYAN if n==0 else EDGE,4,true)
-				text_at(56,y-5,str(n),17,MUTED)
-			draw_set_transform(Vector2.ZERO)
-			draw_polyline(PackedVector2Array([center+Vector2(-85,0),center+Vector2(-29,0),center+Vector2(0,18),center+Vector2(29,0),center+Vector2(85,0)]),PAPER,6,true)
-		text_at(200,202,"HDG   "+value("heading",1,"°"),25,CYAN)
-		text_at(176,581,"HOLD   "+value("altitude_ref",1," m"),26)
-	else:
-		airframe(center,1.62,true)
-		if Data.valid(obs,"gear_extension",clock):
-			gauge(center,204,obs.sensors.gear_extension.value,RED if i.gear=="JAM" else CYAN)
-			text_at(176,585,"GEAR   "+value("gear_extension",100," %"),25)
+	if Data.valid(obs,"gear_extension",clock):
+		iris(center,204,obs.sensors.gear_extension.value,RED if i.gear=="JAM" else ROSE)
+		center_text(Vector2(center.x,625),"GEAR   "+value("gear_extension",100," %"),25)
+	airframe(center,0.98,true)
 	draw_line(Vector2(526,169),Vector2(526,586),EDGE,2)
 	if tab==1:
 		datum(574,191,"ELECTRICAL",i.gen+("  /  BUS ON" if obs.switches.bus else "  /  BUS OPEN"),RED if i.gen=="FAULT" else PAPER)
@@ -367,12 +384,8 @@ func status() -> void:
 		var flow: float = obs.sensors.pump.value
 		var temp: float = obs.sensors.drive_temperature.value
 		var hot := RED if "HEAT TRIP" in obs.alarms or "DERATE" in obs.alarms else (AMBER if "HOT" in obs.alarms else PAPER)
-		var pump := AMBER if "LOW FLOW" in obs.alarms else (CYAN if flow>0 else MUTED)
-		var center := Vector2(132,265)
-		gauge(center,94,flow,pump)
-		text_at(98,251,"FLOW",20,MUTED)
-		text_at(78,284,value("pump",100," %"),28,pump)
-		draw_polyline(PackedVector2Array([Vector2(222,230),Vector2(240,230),Vector2(240,308),Vector2(222,308)]),pump,3,true)
+		var pump := AMBER if "LOW FLOW" in obs.alarms else ROSE
+		dial(Vector2(135,265),94,flow,"FLOW",value("pump",100," %"),pump)
 		datum(273,188,"COOLING",obs.switches.cooling)
 		datum(273,263,"CORE",value("drive_temperature",1," °C",-273.15),hot)
 		bar(273,314,202,inverse_lerp(ambient,385,temp),hot)
@@ -395,3 +408,70 @@ func status() -> void:
 			text_at(30,y,"WARN" if alert.level==2 else "CAUT",19,ink)
 			text_at(129,y,alert.label,24,PAPER)
 			text_at(482,y,"ACK" if alert.ack else "NEW",20,MUTED if alert.ack else ink,true)
+
+func mk2_page() -> bool:
+	var m: Dictionary=obs.mk2
+	var d: Dictionary=m.drive
+	if station==1 and tab==5:
+		metric(187,"GEN  /  LOAD    kW","%.1f    /    %.1f" % [obs.sensors.generator.value/1000,obs.sensors.load.value/1000])
+		metric(254,"KINETIC  /  POTENTIAL    kJ","%.1f    /    %.1f" % [m.ledger.kinetic/1000,m.ledger.potential/1000])
+		metric(322,"BATTERY  /  CONSUMED    MJ","%.2f    /    %.2f" % [m.battery_j/1e6,m.energy.consumed/1e6])
+		metric(390,"DRIVE  /  NEGATIVE WORK    kW","%.1f    /    %.1f" % [obs.sensors.drive.value/1000,d.negative/1000])
+		metric(458,"HEAT  /  EXHAUST + AIR    kW","%.1f    /    %.1f" % [d.heat/1000,d.env/1000])
+		metric(526,"LEG  /  BRAKE    kW","%.1f    /    %.1f" % [m.power.legs/1000,m.power.brake/1000])
+		metric(594,"UNRESOLVED    J / TICK","%.2f" % m.ledger.unresolved_j)
+	elif station==1 and tab==1:
+		for side in [-1,1]:
+			var suffix: String="_L" if side<0 else "_R"
+			for n in 7:
+				var key: String=["THR","SHOULDER","ARM","HIP","KNEE","ANKLE","FOOT"][n]+suffix
+				var part: Dictionary=obs.parts[key]
+				var state: String=part.get("status","---")
+				var x: float=512+side*[160,210,252,110,110,110,110][n]
+				var y: float=186+n*68
+				var ink: Color={"OK":CYAN,"DEGRADED":AMBER,"JAMMED":AMBER,"---":MUTED}.get(state,RED)
+				draw_line(Vector2(x,y-11),Vector2(512,y-11),EDGE,3)
+				facet(Rect2(x-28,y-34,56,48),11,DARK,ink,3)
+				center_text(Vector2(x,y),key.left(2),20,ink)
+				text_at(x+side*42,y,key+"   "+state,18,ink,side<0)
+		draw_line(Vector2(512,175),Vector2(512,583),VIOLET,4)
+		facet(Rect2(452,210,120,162),28,LENS,LILAC)
+		center_text(Vector2(512,300),"CORE",24)
+	elif station==1 and tab==2:
+		metric(190,"AGL",value("altitude_agl",1," m"))
+		metric(275,"DESCENT  /  CLIMB",value("climb",1," m/s"))
+		metric(360,"SUPPORT",obs.indications.mode)
+		metric(445,"CONTACT","%d / 2" % obs.indications.support)
+		metric(530,"ASSIST   /   THRUST",value("lift",0.001," kN"))
+	elif station==0 and tab==1:
+		metric(180,"CMD / BANK","%.1f kN" % (d.request_n/2000))
+		for n in 2:
+			var key: String=["THR_L","THR_R"][n]
+			var part: Dictionary=obs.parts[key]
+			text_at(32,238+n*55,key+"   "+part.get("status","---"),18,MUTED)
+			text_at(480,238+n*55,"%.1fkN   %.0fK" % [[d.left,d.right][n]/1000,part.K] if part.valid else "---",21,PAPER,true)
+		metric(365,m.reason.to_upper() if m.reason!="" else obs.indications.limit,value("drive",0.001," kW"))
+	elif station==2 and tab==0:
+		for n in 4:
+			var pair: Array=[["THR_L","THR_R"],["GEN","BAT"],["ATT_ACT","RADIATOR"],["KNEE_L","KNEE_R"]][n]
+			for j in 2:
+				var key: String=pair[j]
+				var p: Dictionary=obs.parts[key]
+				text_at(31+230*j,194+n*47,key,18,MUTED)
+				text_at(245+230*j,194+n*47,"%.0f K" % p.K if p.valid else "---",21,AMBER if p.get("available",0)<1 else CYAN,true)
+		text_at(32,382,"PUMP   "+value("pump",100," %")+"     "+obs.switches.cooling,22)
+	elif station==2 and tab==1:
+		for n in 2:
+			var side: String=["L","R"][n]
+			var p: Dictionary=obs.parts["KNEE_"+side]
+			text_at(32,192+n*70,side+"    "+p.get("status","---"),21)
+			if p.valid and m.support.has(side):
+				var foot: Dictionary=m.support[side]
+				text_at(480,192+n*70,"%d°  /  %.1f kN EST" % [roundi(rad_to_deg(p.angle)),foot.load/1000],20,CYAN,true)
+				text_at(32,222+n*70,"CONTACT" if foot.contact else "CLEAR",18,MUTED)
+		text_at(32,343,obs.indications.mode+"    "+value("lift",0.001," kN"),20)
+		var vector: Vector3=d.get("fcs_n",Vector3.ZERO)*0.001
+		text_at(32,373,"FCS  %+.1f  %+.1f  %+.1f kN   /   %.0f kW" % [vector.x,vector.y,vector.z,d.get("fcs_w",0)/1000],18,CYAN)
+	else:
+		return false
+	return true

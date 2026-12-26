@@ -4,6 +4,8 @@ const MAX_BYTES := 8 * 1024 * 1024
 var file: FileAccess
 var session: String
 var directory := "user://"
+var previous_machine := -1
+var previous_mode := ""
 var last_alerts := []
 var history: Array[float] = []
 var started: int
@@ -37,6 +39,17 @@ func frame(obs: Dictionary, delta: float) -> void:
 		return
 	var now := Time.get_ticks_msec()
 	history.append(1000.0*delta)
+	if obs.has("mk2"):
+		var signature: String=obs.indications.mode+"/"+obs.mk2.motion+"/"+obs.mk2.support.get("phase","")
+		if previous_mode!=signature:
+			write("motion",signature,obs.sim_time_s)
+			previous_mode=signature
+		for label in obs.part_events:
+			var serial: int=obs.part_events[label]
+			if serial>previous_machine:
+				write("part",{"label":label,"id":serial},obs.sim_time_s)
+		for serial in obs.part_events.values():
+			previous_machine=maxi(serial,previous_machine)
 	if obs.alarms != last_alerts:
 		write("alarm",obs.alarms,obs.sim_time_s)
 		last_alerts = obs.alarms.duplicate()

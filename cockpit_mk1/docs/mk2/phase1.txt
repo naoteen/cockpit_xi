@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Mk.II { "mass": 10782.0, "com": (0.0, -1.636532, 0.195463), "tensor": [X: (77894.45, 0.000244, 0.0), Y: (0.000244, 24178.6, -6876.966), Z: (0.0, -6876.966, 88043.29)], "diag": (77894.45, 24178.6, 88043.29), "off_diag": (0.000244, 0.0, -6876.966), "error_ratio": 0.08077045175778 }
+PASS independent, jam persists 
+PASS power and derating { "sensor_id": "THR_R", "valid": true, "sample_time_s": 2.0, "status": "DEGRADED", "event_id": 3, "available": 0.5, "K": 295.0, "angle": 0.0 }
+PASS missing telemetry 
+PASS MFD / audio / record event 
+PASS ACK only silences 
+PASS asymmetric release 
+PASS parallel axes { "mass": 4.0, "com": (0.0, 0.0, 0.0), "tensor": [X: (0.666667, 0.0, 0.0), Y: (0.0, 4.666667, 0.0), Z: (0.0, 0.0, 4.666667)], "diag": (0.666667, 4.666667, 4.666667), "off_diag": (0.0, 0.0, 0.0), "error_ratio": 0.0 }
+Jolt dP (0.0, 0.0, 0.0) dL (0.0, 0.0, 0.0) dE J 0.00000035762787
+PASS free separation 
+MK2 FAILURES 0

@@ -1,0 +1,24 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS coast two feet (-0.000038, 7.039997, -0.000008)
+PASS cold start and bus 
+forward { "n": 165, "p50": 19.845, "p95": 26.131, "p99": 29.476, "max": 30.836, "physics_p50_ms": 1.23, "physics_p95_ms": 2.265, "bodies": 1, "draws": 745.0 }
+PASS airbrake MFD 
+instruments { "n": 118, "p50": 16.728, "p95": 21.527, "p99": 23.418, "max": 24.774, "physics_p50_ms": 6.363, "physics_p95_ms": 6.363, "bodies": 1, "draws": 365.0 }
+PASS crouch 
+PASS two battery shots 
+PASS beam battery drain 1715277.77777743
+stand { "n": 367, "p50": 16.607, "p95": 18.573, "p99": 21.802, "max": 32.667, "physics_p50_ms": 1.371, "physics_p95_ms": 1.762, "bodies": 1, "draws": 883.0 }
+PASS airborne 0.48109674453735
+PASS hover 1.53093099594116
+burn { "n": 138, "p50": 16.689, "p95": 19.039, "p99": 19.556, "max": 20.641, "physics_p50_ms": 1.244, "physics_p95_ms": 2.475, "bodies": 1, "draws": 872.0 }
+PASS leg FCS 
+PASS landed (0.393404, 7.020927, 0.000075)
+trim { "n": 421, "p50": 16.587, "p95": 19.914, "p99": 21.38, "max": 23.98, "physics_p50_ms": 1.218, "physics_p95_ms": 1.501, "bodies": 1, "draws": 856.0 }
+PASS detached shell 
+separate { "n": 105, "p50": 16.477, "p95": 19.604, "p99": 21.521, "max": 22.996, "physics_p50_ms": 2.074, "physics_p95_ms": 2.074, "bodies": 2, "draws": 856.0 }
+PASS fault annunciation 
+MK2 FAILURES 0

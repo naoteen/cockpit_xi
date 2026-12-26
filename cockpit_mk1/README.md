@@ -1,5 +1,11 @@
 # TERN　｜　COCKPIT Mk.I
 
+## TERN Mk.II　Phase 1〜3
+
+既定は Mk.I。Mk.II は [Start-Mk2.cmd](Start-Mk2.cmd) で起動。自動デモは `.\Start-Mk2.cmd demo`。Godotでは scenes/mk2.tscn を選択する。
+
+[操縦ガイド](docs/MK2_FLIGHT_MANUAL.md) · [試験結果・画像・性能](docs/MK2_VERIFICATION.md) · [共通機械モデル](docs/MK2_MACHINE_ARCHITECTURE.md) · [エネルギー](docs/MK2_ENERGY_MODEL.md) · [外装と脚](docs/MK2_ASSETS.md)
+
 ## D-07 対機訓練
 
 通常起動後、1 で給電して F5 を押すと、敵機が基地上空を移動しながら小型ミサイルとビームを撃ちます。Xbox では RT で射撃、LT で武器切替。中央 MFD の TRAIN からも開始できます。[操作と画面](docs/AR_TRAINING.md)

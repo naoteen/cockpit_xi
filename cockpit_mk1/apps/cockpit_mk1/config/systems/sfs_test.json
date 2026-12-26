@@ -1,0 +1,5 @@
+{
+  "size":[13,1.1,12], "platform_kg":5100, "deck_y":-7.04,
+  "thrust_z":2.8, "thrust_n":89000, "generator_w":3100000, "lift_cap_n":225000,
+  "lift_k":48, "lift_center":[0,0,-0.3], "drag_k":8, "brake_k":29
+}

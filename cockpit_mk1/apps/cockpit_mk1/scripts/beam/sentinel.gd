@@ -14,6 +14,7 @@ const EYE := "ff5639"
 const CYAN := "48f3fe"
 var factory := Parts.new()
 var pieces := {}
+var machine := preload("res://scripts/machines/assembly.gd").new()
 var mats := {}
 var burns := []
 var disabled := {}
@@ -29,6 +30,7 @@ var bob_height := 0.0
 var landed := false
 var exploded := false
 var scan := 0.0
+var elapsed := 0.0
 
 func apply_hit_impulse(impulse: Vector3, point: Vector3) -> void:
 	if landed or exploded or mass_kg <= 0.0:
@@ -61,6 +63,8 @@ func section(key: String, at: Vector3) -> Node3D:
 	add_child(p)
 	p.position = at
 	pieces[key] = p
+	# D-07 keeps its calibrated rigid proxy. No per-section mass is inferred.
+	machine.add_part(key,"",at,0,Vector3.ZERO)
 	return p
 
 func plate(p: Node3D, at: Vector3, size: Vector3, code: String, roll := 0.0, bevel := 0.065) -> MeshInstance3D:
@@ -230,6 +234,7 @@ func bore(key: String, start: Vector3, axis: Vector3, radius: float) -> void:
 	disabled[key] = false
 
 func animate(t: float, dt: float) -> void:
+	elapsed=t
 	if disabled.get("CORE",false):
 		scan = 0.0
 	elif not disabled.get("OPTICS",false):
@@ -263,7 +268,8 @@ func animate(t: float, dt: float) -> void:
 		bob_height = next_bob
 
 func disable(key: String) -> void:
-	disabled[key] = true
+	machine.failure(key,"range","DETACHED" if released.has(key) else "FAILED",elapsed)
+	disabled[key] = machine.factor(key)==0
 	for element in (pieces.keys() if key=="CORE" else [key]):
 		for item in pieces[element].get_children():
 			if item.is_in_group("instrument_lens"):

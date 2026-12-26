@@ -145,7 +145,7 @@ func update(obs: Dictionary,delta: float) -> void:
 		return
 	if i.gen!="STARTING":
 		silence("generator_start")
-	if i.gear in ["EXT","RET"]:
+	if i.gear in ["EXT","RET"] or (obs.has("mk2") and (obs.mk2.power.legs>0 or obs.mk2.power.brake>0)):
 		if not playing("gear_move"):
 			play_once("gear_move",0.48)
 	else:

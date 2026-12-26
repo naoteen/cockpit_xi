@@ -21,7 +21,8 @@ const SCENIC := {
 	"offshore":[Vector3(126,28,-152),Vector3(498,0,-311)]
 }
 var scenic_view := false
-const EYE := Vector3(0,0.42,-0.62)
+var mk2:=false
+var eye_point := Vector3(0,0.42,-0.62)
 const RIGHT_HOLD_US := 280_000
 const EXTERIOR_LAYER := 2
 @export var preview_scene := false
@@ -80,6 +81,10 @@ var pointer_pixel := Vector2.ZERO
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	test = "--test" in args
+	mk2=ship.has_method("build_shell")
+	if mk2:
+		eye_point=ship.machine.vec(ship.machine.spec.eye)
+		cockpit.position=eye_point-Vector3(0,0.42,-0.62)
 	art.industrial = "--art=legacy" not in args
 	if preview_scene:
 		visual_measure.configure(args)
@@ -93,7 +98,7 @@ func _ready() -> void:
 			if arg.begins_with("--fixture="):
 				ship.plant.fixture = arg.get_slice("=",1)
 		if not test:
-			book.open(ship.cfg,data_dir)
+			book.open(ship.cfg,data_dir.path_join("mk2") if mk2 else data_dir)
 			book.write("fixture",ship.plant.fixture,0)
 	add_child(art)
 	if art.field:
@@ -103,22 +108,25 @@ func _ready() -> void:
 	art.set_night(preview_night)
 	ship.add_child(shell)
 	ship.add_child(cockpit)
-	shell.add_child(Exterior.instantiate())
-	for p in ship.FEET:
-		var leg := Node3D.new()
-		leg.position = p
-		struts.append(leg)
-		shell.add_child(leg)
-		art.box(leg,Vector3(0,0.46,0),Vector3(0.14,0.98,0),"657784")
-		art.box(leg,Vector3.ZERO,Vector3(0.42,0.2,0.62),"192934")
-		art.box(leg,Vector3(0,0.24,0),Vector3(0.17,0.12,0.17),"ffa438")
-	for k in 4:
-		var nozzle: Vector3 = ship.drive.jets[k].pos
-		var glow := art.box(shell,nozzle+Vector3.DOWN*0.8,Vector3(0.28,1.0,0.28),art.AQUA)
-		glow.visible = false
-		plumes.append(glow)
-	art.box(shell,Vector3(0,-0.65,-1.45),Vector3(0.28,0.22,0.48),"253140")
-	art.box(shell,Vector3(0,-0.66,-1.79),Vector3(0.09,0.09,0.40),"4b5d71")
+	if mk2:
+		ship.build_shell(shell)
+	else:
+		shell.add_child(Exterior.instantiate())
+		for p in ship.FEET:
+			var leg := Node3D.new()
+			leg.position = p
+			struts.append(leg)
+			shell.add_child(leg)
+			art.box(leg,Vector3(0,0.46,0),Vector3(0.14,0.98,0),"657784")
+			art.box(leg,Vector3.ZERO,Vector3(0.42,0.2,0.62),"192934")
+			art.box(leg,Vector3(0,0.24,0),Vector3(0.17,0.12,0.17),"ffa438")
+		for k in 4:
+			var nozzle: Vector3 = ship.drive.jets[k].pos
+			var glow := art.box(shell,nozzle+Vector3.DOWN*0.8,Vector3(0.28,1.0,0.28),art.AQUA)
+			glow.visible = false
+			plumes.append(glow)
+		art.box(shell,Vector3(0,-0.65,-1.45),Vector3(0.28,0.22,0.48),"253140")
+		art.box(shell,Vector3(0,-0.66,-1.79),Vector3(0.09,0.09,0.40),"4b5d71")
 	for mesh in shell.find_children("*","GeometryInstance3D",true,false):
 		mesh.layers = EXTERIOR_LAYER
 	var layout := Layout.instantiate()
@@ -184,6 +192,12 @@ func _ready() -> void:
 			aim.y = deg_to_rad(70.0)
 		if preview in ["landing","facility"]:
 			panel.mode = 1
+		apply_preferences()
+	if mk2:
+		ir_selected="--ir" in args
+		if "--dusk" in args:
+			menu.values.world=1
+			menu.values.style=1
 		apply_preferences()
 	if preview=="beam":
 		panel.world_grid = false
@@ -262,6 +276,7 @@ func display_observation() -> Dictionary:
 
 func route(event: Dictionary) -> void:
 	panel.present(event)
+	if mk2: book.write("committed",event,ship.sim_time)
 	if not preview_scene or preview_sound:
 		audio.present(event)
 
@@ -343,7 +358,7 @@ func pose_camera() -> void:
 	elif chasing or SCENIC.has(preview):
 		camera.fov = 63.0
 	camera.rotation = Vector3(aim.y - (0.23 if chasing else 0.0),aim.x,0)
-	camera.position = Vector3.UP*0.56 + camera.basis.z * 9.2 if chasing else EYE
+	camera.position = Vector3.UP*0.56 + camera.basis.z * (float(ship.machine.spec.chase_m) if mk2 else 9.2) if chasing else eye_point
 	panel.console = check_console or aim.y < -0.37
 	panel.looking = looking and not console_pointer
 	refresh_cursor()
@@ -401,6 +416,13 @@ func right_button(pressed: bool, now: int) -> void:
 		else:
 			look(not looking)
 
+func switch_label(index: int) -> String:
+	if index<0:
+		return "MANUAL ASSIST"
+	if mk2 and index in [5,6,7]:
+		return ["CROUCH","BRAKE","ASSIST"][index-5]
+	return keys.PANEL[index]
+
 func operate(index: int) -> void:
 	if index in [25,26,27]:
 		var live: bool = display_observation().indications.live
@@ -433,7 +455,7 @@ func operate(index: int) -> void:
 		preview_obs.indications.audible = 0
 		sync_notices(display_observation())
 		return
-	var key: String = keys.PANEL[index] if index >= 0 else "MANUAL ASSIST"
+	var key := switch_label(index)
 	var why: String = "プレビュー専用" if preview_scene else ship.command(key)
 	panel.notice(key,why)
 	if index >= 0:
@@ -575,7 +597,7 @@ func _input(event: InputEvent) -> void:
 		operate(-1)
 	if event.is_action_pressed("mk_prev") or event.is_action_pressed("mk_next"):
 		panel.cursor = posmod(panel.cursor + (1 if event.is_action_pressed("mk_next") else -1), keys.PANEL.size())
-		panel.cursor_label = "%s  /  A で操作" % keys.PANEL[panel.cursor]
+		panel.cursor_label = "%s  /  A で操作" % switch_label(panel.cursor)
 		panel.feedback_t = 2.8
 	if event.is_action_pressed("mk_activate") and panel.cursor>=0:
 		operate(panel.cursor)
@@ -631,10 +653,10 @@ func _physics_process(_dt: float) -> void:
 		if live and not training.enabled:
 			training.interval = 6.0
 			training.command(20)
-		training.tick(_dt,ship,ship.to_global(EYE),live)
+		training.tick(_dt,ship,ship.to_global(eye_point),live)
 		sync_notices(display_observation())
 	elif not preview_scene:
-		var eye: Vector3 = ship.to_global(EYE)
+		var eye: Vector3 = ship.to_global(eye_point)
 		training.tick(_dt,ship,eye,ship.plant.instruments)
 		if beam.enabled and not ship.plant.instruments:
 			beam.select_weapon(false)
@@ -652,7 +674,7 @@ func _physics_process(_dt: float) -> void:
 	panel.enemy_clear = false
 	if obs.indications.live and not chasing and is_instance_valid(beam.drone) and not beam.drone.exploded and not beam.drone.landed:
 		var target: Vector3 = beam.drone.global_position
-		var sensor: Vector3 = ship.to_global(EYE)
+		var sensor: Vector3 = ship.to_global(eye_point)
 		panel.enemy_clear = sensor.distance_squared_to(target)<=525.0*525.0 and training.occlusion(sensor,target,ship.get_rid()).is_empty()
 	# Physics occlusion is cached per navigation fix. HUD projection still follows every frame.
 	if obs.sim_time_s != nav_time or destination != nav_goal:
@@ -663,7 +685,7 @@ func _physics_process(_dt: float) -> void:
 		if not fix.is_empty():
 			if nav_time-panel.nav_scan_time>=0.50:
 				panel.nav_scan_time = nav_time
-			var ray := PhysicsRayQueryParameters3D.create(ship.to_global(EYE),fix.position,1,[ship.get_rid()])
+			var ray := PhysicsRayQueryParameters3D.create(ship.to_global(eye_point),fix.position,1,[ship.get_rid()])
 			panel.beacon_clear = get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 func _process(delta: float) -> void:

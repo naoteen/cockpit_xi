@@ -193,15 +193,32 @@ func projected_symbols() -> void:
 
 func tape(x: float, y: float, key: String,label: String, sign: float, signed := false) -> void:
 	var ok := valid(key)
-	txt(Vector2(x,y-105),label,V.LABEL,WHITE)
-	txt(Vector2(x,y+10),"%.1f" % v(key) if ok else "---",V.READOUT,WHITE)
-	if not ok:
-		return
-	for step in range(-5,6):
-		var base := floorf(v(key)/5.0)*5+step*5
-		var top := y+(v(key)-base)*5.5
-		if (signed or base >= 0) and absf(top-y)<87.0 and absf(top-y)>20.0:
-			stroke(Vector2(x+sign*42,top),Vector2(x+sign*(56 if step%2==0 else 50),top),BLUE)
+	var at := Vector2(x,y)
+	var ink := PackedVector2Array()
+	var stops := PackedVector2Array()
+	for side in [-1,1]:
+		var a := at+Vector2(-sign*41,side*17)
+		var b := at+Vector2(sign*28,side*17)
+		var c := at+Vector2(sign*49,side*6)
+		stops.append_array(PackedVector2Array([a+Vector2(0,-side*6),a,a,b,b,c]))
+		var cap := at+Vector2(sign*31,side*136)
+		stops.append_array(PackedVector2Array([cap,cap+Vector2(sign*23,0)]))
+		for n in 16:
+			var h := 26.0+6.8*n
+			var p := at+Vector2(sign*(45.0-h*h*0.00078),side*h)
+			ink.append_array(PackedVector2Array([p,p+Vector2(sign*4,0)]))
+	txt(at+Vector2(0,-33),label,V.LABEL,WHITE)
+	txt(at+Vector2(-sign*4,8),"%.1f" % v(key) if ok else "---",V.READOUT,WHITE)
+	strokes(stops,WHITE,1.3,0.82)
+	if ok:
+		var reading := v(key)
+		for step in range(-13,14):
+			var base := floori(reading/2.0)*2+step*2
+			var dy := (reading-base)*5.5
+			if (signed or base>=0) and absf(dy)<132 and absf(dy)>22:
+				var p := at+Vector2(sign*(54.0-dy*dy*0.00078),dy)
+				ink.append_array(PackedVector2Array([p,p+Vector2(sign*(21 if base%10==0 else 11),0)]))
+	strokes(ink,WHITE,1.25,0.72)
 
 func enemy_marker() -> Vector2:
 	if not enemy_clear or chase or not i.get("live",false) or beam==null or not is_instance_valid(beam.drone):
@@ -227,11 +244,15 @@ func draw_enemy() -> void:
 		var a := p-Vector2(corner.x*leg,0)
 		var b := p-Vector2(0,corner.y*leg)
 		if visible_point(p) and visible_point(a) and visible_point(b):
-			marks.append_array(PackedVector2Array([a,p,p,b]))
-	strokes(marks,AMBER,2.1,1.0)
-	var tip := at-Vector2(0,extent+2)
-	if visible_point(tip,10):
-		strokes(PackedVector2Array([tip+Vector2(-7,-6),tip,tip,tip+Vector2(7,-6)]),AMBER,2.25,1.0)
+			var cut: Vector2 = corner*leg*0.42
+			var u := p-Vector2(cut.x,0)
+			var t := p-Vector2(0,cut.y)
+			marks.append_array(PackedVector2Array([a,u,u,t,t,b]))
+	strokes(marks,AMBER,1.85,1.0)
+	for offset in [2,7]:
+		var tip := at-Vector2(0,extent+offset)
+		if visible_point(tip,10):
+			strokes(PackedVector2Array([tip+Vector2(-8,-6),tip,tip,tip+Vector2(8,-6)]),AMBER,1.8,1.0)
 	var label := at+Vector2(extent+10,5)
 	if label.x+100>size.x:
 		label.x = at.x-extent-105
@@ -252,15 +273,20 @@ func projected_tracks() -> void:
 
 func horizontal_position_tape(center: Vector2, key: String, label: String, sign: float) -> void:
 	var ok := valid(key)
-	txt(center+Vector2(0,-34),label,V.LABEL,WHITE)
-	txt(center+Vector2(0,4),"%.1f" % v(key) if ok else "---",22,WHITE)
+	txt(center+Vector2(0,-20),label,V.LABEL,WHITE)
+	txt(center+Vector2(0,4),"%.1f" % v(key) if ok else "---",19,WHITE)
 	if not ok:
 		return
-	for step in range(-5,6):
-		var base := floorf(v(key)/5.0)*5.0+step*5.0
-		var x := center.x+(base-v(key))*5.5*sign
-		if absf(x-center.x)<110.0 and absf(x-center.x)>53.0:
-			stroke(Vector2(x,center.y+12),Vector2(x,center.y+(26 if step%2==0 else 21)),BLUE)
+	var marks := PackedVector2Array()
+	var reading := v(key)
+	for step in range(-12,13):
+		var base := floori(reading/2.0)*2+step*2
+		var dx := (base-reading)*5.5*sign
+		if absf(dx)<120.0 and absf(dx)>42.0:
+			var p := center+Vector2(dx,-4)
+			marks.append_array(PackedVector2Array([p,p+Vector2(0,14 if base%10==0 else 6)]))
+	strokes(marks,WHITE,1.2,0.70)
+	stroke(center+Vector2(0,11),center+Vector2(0,23),AMBER,1.7)
 
 func lock_anchors() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -389,13 +415,16 @@ func _draw() -> void:
 				var tape_pos := sphere.anchor(self,side*rad_to_deg(atan(tan(deg_to_rad(34.0))*spread)),4)
 				if visible_point(tape_pos,87):
 					tape(tape_pos.x,tape_pos.y,"speed" if side<0 else "altitude_agl","SPD  m/s" if side<0 else "AGL  m",-side)
-			var readout_az := rad_to_deg(atan(tan(deg_to_rad(24.0))*spread))
-			var left := sphere.anchor(self,-readout_az,-17)
-			var right := sphere.anchor(self,readout_az,-17)
+			var readout_az := rad_to_deg(atan(tan(deg_to_rad(25.5))*spread))
+			var left := sphere.anchor(self,-readout_az,-19)
+			var right := sphere.anchor(self,readout_az,-19)
 			if visible_point(left,37):
-				txt(left,"V/S %+.1f m/s  ·  LIFT %.1f kN" % [v("climb"),v("lift")/1000.0],16,WHITE)
+				txt(left,"V/S %+.1f m/s  ·  LIFT %.1f kN" % [v("climb"),v("lift")/1000.0],14,WHITE)
 			if visible_point(right,37):
-				txt(right,"GEAR %s  ·  %d/3" % [i.gear,i.support],16,WHITE)
+				if obs.has("mk2"):
+					txt(right,"LEG %d/2  ·  BRAKE %d%%" % [i.support,obs.mk2.drive.brake*100],14,WHITE)
+				else:
+					txt(right,"GEAR %s  ·  %d/3" % [i.gear,i.support],14,WHITE)
 		projected_symbols()
 		draw_enemy()
 		projected_tracks()
@@ -413,7 +442,10 @@ func _draw() -> void:
 			var appear := clampf((1.6-popup_time)/V.TRANSITION,0,1)
 			txt(Vector2(mid,55),popup,15,Color(CYAN,0.5+appear*0.5))
 			stroke(Vector2(mid-64*appear,62),Vector2(mid+64*appear,62),CYAN)
-		txt(Vector2(mid,27),"HUD  "+MODES[mode]+("  /  IR" if infrared_active else ""),14,BLUE)
+		var badge: String="HUD  "+MODES[mode]
+		if obs.has("mk2"):
+			badge="MK II    "+obs.mk2.motion+("   /   NEG WORK" if obs.mk2.drive.get("negative_active",false) else "")
+		txt(Vector2(mid,27),badge+("  /  IR" if infrared_active else ""),14,BLUE)
 		var heading := "%03d°" % posmod(roundi(v("heading")),360) if valid("heading") else "---"
 		for tag in [Vector2(0,heading_height),Vector2(90,heading_height),Vector2(180,heading_height),Vector2(270,heading_height),Vector2(0,60),Vector2(0,-58)]:
 			var label := sphere.anchor(self,tag.x,tag.y)
@@ -426,7 +458,7 @@ func _draw() -> void:
 	projected_cursor()
 	if training!=null and training.duel and i.live and not console:
 		var combat: String = "D-07   /   "+training.opponent.action
-		draw_rect(Rect2(size.x-248,89,232,33 if beam.enabled else 55),Color("081621df"))
+		plaque(Vector2(size.x-248,89),Vector2(232,33 if beam.enabled else 55))
 		txt(Vector2(size.x-26,113),combat,17,AMBER if training.phase=="LOCK" else CYAN,2)
 		if not beam.enabled:
 			txt(Vector2(size.x-26,135),"GUN   /   B · LT  ビーム",14,WHITE,2)
@@ -456,21 +488,34 @@ func _draw() -> void:
 			txt(Vector2(mid,size.y-19),"右短押し  見回し切替    右長押し  MFD    F1  正面    F2  手元    F3  機外    F4  HUD",15,BLUE)
 
 
+func plaque(pos: Vector2, span: Vector2) -> void:
+	var points := PackedVector2Array([pos+Vector2(9,0),pos+Vector2(span.x,0),
+		pos+span-Vector2(0,11),pos+span-Vector2(11,0),pos+Vector2(0,span.y),pos+Vector2(0,9)])
+	draw_colored_polygon(points,Color("100f23bf"))
+	points.append(points[0])
+	draw_polyline(points,Color(scaled(BLUE),0.62),1,true)
+
 func draw_beam() -> void:
 	var mid := size.x*0.5
-	var ready: bool = beam.cooldown<0.0001
-	var accent := Color("67f3c9") if ready else AMBER
+	var battery_mode: bool = not beam.replay and beam.world.get("mk2")==true
+	var ready: bool = beam.world.ship.plant.beam_ready() if battery_mode else beam.cooldown<0.0001
+	var charge: float = 1.0-beam.cooldown/beam.CHARGE
+	var accent := CYAN if ready else AMBER
 	var badge := "READY" if ready else "%.1f s" % beam.cooldown
-	if beam.status=="CHARGING":
+	if battery_mode:
+		var supply = beam.world.ship.plant
+		charge = supply.free_energy()/supply.cfg.battery_j
+		badge = "BATT %d%%" % roundi(100*charge) if ready else "BATT LOW"
+	elif beam.status=="CHARGING":
 		badge = "CHARGING"
 	var pos := Vector2(22,21)
 	if not beam.replay:
 		pos.y = 83
-	draw_rect(Rect2(pos,Vector2(218,43)),Color("081621df"))
-	draw_rect(Rect2(pos,Vector2(3,43)),accent)
+	plaque(pos,Vector2(218,43))
 	txt(pos+Vector2(14,20),"BEAM   /   "+badge,15,accent,0)
-	stroke(pos+Vector2(15,32),pos+Vector2(201,32),BLUE,2)
-	stroke(pos+Vector2(15,32),pos+Vector2(15+186*(1.0-beam.cooldown/beam.CHARGE),32),accent,3)
+	for n in 24:
+		var tick := pos+Vector2(15+n*8,32)
+		draw_line(tick,tick+Vector2(6,0),scaled(accent) if n<charge*24 else V.GRID,4 if n%6==0 else 2,true)
 	if not beam.replay:
 		txt(pos+Vector2(0,63),"B / LT  機銃" if training.duel else "B / LT  機銃    R  標的再配置",14,WHITE,0)
 		if beam.contact_key!="":
@@ -481,11 +526,11 @@ func draw_beam() -> void:
 	var target: String = beam.POINTS[beam.scenario]
 	var state: String = beam.status
 	var x := size.x-286.0
-	draw_rect(Rect2(x,21,264,43),Color("081621df"))
+	plaque(Vector2(x,21),Vector2(264,43))
 	txt(Vector2(x+12,40),nameplate+"    /    "+rate,15,CYAN,0)
 	txt(Vector2(x+12,57),"D-07    "+target+"    "+state,13,AMBER,0)
 	var bottom := size.y-65
-	draw_rect(Rect2(0,bottom,size.x,65),Color("06101be9"))
+	draw_rect(Rect2(0,bottom,size.x,65),Color("100f23df"))
 	stroke(Vector2(23,bottom),Vector2(size.x-23,bottom),BLUE,2)
 	stroke(Vector2(23,bottom),Vector2(23+(size.x-46)*beam.frame/beam.duration_frames(),bottom),CYAN,3)
 	for time in [0.8,1.04,1.29,2.0]:

@@ -37,7 +37,7 @@ func configure(host, dir: String, testing: bool, hd: bool) -> void:
 	var guide := VBoxContainer.new()
 	row.add_child(guide)
 	_label(guide, "TERN    /    操縦早見表", 24)
-	_label(guide, """
+	var help_text := """
 1  バッテリー     2  発電機（2.6 秒待機）
 3  主母線            4  冷却 AUTO      5  推進 ARM
 
@@ -54,7 +54,12 @@ X    脚       Y    視点       B    支援解除
 RT    射撃       LT    武器切替       F5    対機訓練
 
 接地・停止後  5 → 3 → 2 → 1 で電源 OFF
-橙の標柱の間を抜け、北の B パッドへ。""".replace("\r",""),16)
+橙の標柱の間を抜け、北の B パッドへ。""".replace("\r","")
+	if host.get("mk2")==true:
+		help_text=help_text.replace("G    脚       H    高度保持       T    姿勢保持","G 屈伸   自動着地緩衝   H 制動板   T 姿勢補助")
+		help_text=help_text.replace("X    支援解除","X    姿勢補助ON").replace("B    支援解除","B    姿勢補助ON")
+		help_text=help_text.replace("橙の標柱の間を抜け、北の B パッドへ。","Mk.II   Space で離陸。離すと滞空、C で着陸。横移動は微調整用。")
+	_label(guide,help_text,16)
 	var box := VBoxContainer.new()
 	box.custom_minimum_size.x = 285
 	row.add_child(box)

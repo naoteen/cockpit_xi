@@ -23,7 +23,15 @@ func capture(label: String) -> void:
 	var err := root.get_texture().get_image().save_png(root_path+"-"+label+".png")
 	check(err==OK,"capture "+label)
 
+# A hidden GPU capture can lose desktop focus between frames. Simulate the
+# pilot returning to this test window before injecting the next input.
+func focus_capture() -> void:
+	if not root_path.is_empty() and not world.active:
+		print("Restoring simulated input focus for capture")
+		world.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN)
+
 func key(code: int) -> void:
+	focus_capture()
 	var e := InputEventKey.new()
 	e.physical_keycode = code
 	e.pressed = true
@@ -31,7 +39,11 @@ func key(code: int) -> void:
 
 func seek(t: int) -> void:
 	while drill.frame<t:
+		var previous: int = drill.frame
 		drill.step(drill.DT)
+		if drill.frame<=previous:
+			check(false,"replay stopped before frame %d" % t)
+			break
 	drill.sync_view()
 
 func run() -> void:
@@ -228,6 +240,7 @@ func live_check() -> void:
 	await process_frame
 
 func trigger(axis: JoyAxis, value: float) -> void:
+	focus_capture()
 	var event := InputEventJoypadMotion.new()
 	event.axis = axis
 	event.axis_value = value

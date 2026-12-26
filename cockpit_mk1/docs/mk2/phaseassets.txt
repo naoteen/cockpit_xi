@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+shapes 16 meshes 20 body origin above soles 7.03999948501587
+PASS CORE 
+PASS SENSOR_HEAD 
+PASS PELVIS 
+PASS RADIATOR 
+PASS SHOULDER_L 
+PASS ARM_L 
+PASS THR_L 
+PASS AIRBRAKE_L 
+PASS HIP_L 
+PASS KNEE_L 
+PASS ANKLE_L 
+PASS FOOT_L 
+PASS SHOULDER_R 
+PASS ARM_R 
+PASS THR_R 
+PASS AIRBRAKE_R 
+PASS HIP_R 
+PASS KNEE_R 
+PASS ANKLE_R 
+PASS FOOT_R 
+PASS sole pivot L [P: (-1.16, 0.0, -1.71), S: (2.32, 0.495, 3.42)]
+PASS sole pivot R [P: (-1.16, 0.0, -1.71), S: (2.32, 0.495, 3.42)]
+MK2 FAILURES 0

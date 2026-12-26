@@ -12,7 +12,7 @@ var panel := Instruments.new()
 var tick := 0
 var jammed := false
 var pilot := Pilot.new()
-var drive := Drive.new(cfg)
+var drive = Drive.new(cfg)
 var feet: Array[CollisionShape3D] = []
 var terrain_height: Callable
 var ground := false

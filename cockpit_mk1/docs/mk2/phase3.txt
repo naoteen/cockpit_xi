@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS L0 passive { "L": { "sole": (-1.26, -7.039999, -0.24), "normal": (0.00001, 1.0, 0.000004), "estimated": true, "valid": true, "load": 52885.7088119942, "contact": true }, "R": { "sole": (1.26, -7.039999, -0.24), "normal": (0.00001, 1.0, 0.000004), "estimated": true, "valid": true, "load": 52885.7111880057, "contact": true }, "inside": true, "phase": "IDLE", "stroke": (0.0, 0.0), "shock_n": (0.0, 0.0, 0.0), "absorbed_j": 0.0, "assist": 0.0 }
+PASS L1 crouch [6.67999839782715, 108793.657428496]
+PASS L1 extension (-0.00013, 7.020285, 0.000132)
+PASS L3 passive drop 0 [(0.340408, 0.340408), 286732.075520833, 58228.23984375, (0.0, -0.0, -0.0), 1.0]
+PASS L3 passive drop 1 [(0.227392, 0.227395), 270134.504166667, 53718.2236979167, (0.000008, -0.000003, 0.00001), 0.9998477101326]
+PASS L3 passive drop 2 [(0.340402, 0.340405), 286732.075520833, 58228.23984375, (-0.000025, -0.000002, 0.000054), 1.0]
+PASS L3 passive drop 3 [(0.332132, 0.332135), 285834.4875, 60599.75234375, (-0.0, -0.0, 0.0), 0.9998477101326]
+PASS L3 passive drop 4 [(0.340408, 0.340408), 286732.075520833, 58228.23984375, (-0.0, -0.0, 0.0), 1.0]
+PASS L3 passive drop 5 [(0.332141, 0.33214), 285834.493229167, 60599.7546875, (-0.0, 0.0, 0.0), 0.99984765052795]
+PASS L3 passive drop 6 [(0.340408, 0.340408), 286732.075520833, 58228.23984375, (-0.0, 0.0, 0.0), 1.0]
+PASS L3 passive drop 7 [(0.227392, 0.227395), 270134.496354167, 53718.2223958333, (-0.000092, 0.000012, -0.000087), 0.99984765052795]
+PASS L1 isolated jam [{ "L": { "sole": (-1.26, -7.039999, -0.24), "normal": (0.0, 1.0, 0.0), "estimated": true, "valid": true, "load": 105771.42, "contact": true }, "R": { "sole": (1.26, -6.848, -0.24), "normal": (0.0, 0.0, 0.0), "estimated": true, "valid": true, "load": 0.0, "contact": false }, "inside": false, "phase": "IDLE", "stroke": (0.0, 0.192), "shock_n": (0.0, 0.0, 0.0), "absorbed_j": 0.0, "assist": 0.0 }, ["KNEE_L JAMMED"]]
+PASS L2 hover [AGL, speed, drain W] [1.54857110977173, (-0.0, 0.000318, 0.0), 517064.72128205]
+PASS L2 landing [1.56474447250366, (-0.000259, 7.020244, 0.000094), { "L": { "sole": (-1.26, -7.039999, -0.24), "normal": (0.000098, 1.0, -0.000082), "estimated": true, "valid": true, "load": 52885.7088119909, "contact": true }, "R": { "sole": (1.26, -7.039999, -0.24), "normal": (0.000098, 1.0, -0.000082), "estimated": true, "valid": true, "load": 52885.7111880024, "contact": true }, "inside": true, "phase": "IDLE", "stroke": (0.0, 0.0), "shock_n": (0.0, 0.0, 0.0), "absorbed_j": 36140.265625, "assist": 0.00000000000006 }]
+PASS L2 landing shares load with residual thrust 
+PASS L2 repeat (0.000038, 7.602274, -0.000091)
+PASS L2 insufficient supply 43663.3552745667
+PASS detach [10357.0, (-0.084943, -1.654445, 0.218256)]
+PASS asymmetric thrust failure [0.0, 83393.953125, (-0.000006, -0.002115, 0.004113)]
+MK2 FAILURES 0

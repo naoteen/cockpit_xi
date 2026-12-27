@@ -1,20 +1,7 @@
-extends RefCounted
-const Machine=preload("res://scripts/machines/assembly.gd")
-var power
-var cfg: Dictionary
+extends "res://scripts/physics/propulsion.gd"
+
 var spool:=Vector3.ZERO
-var steering:=Vector3.ZERO
-var moment:=Vector3.ZERO
 var arms: Array[Vector3]=[]
-var opening:=0.0
-var left:=0.0
-var right:=0.0
-var lift:=0.0
-var requested_lift:=0.0
-var rated_lift: float
-var last: Dictionary={}
-var brake_angles:=[0.0,0.0]
-var ledger:={}
 # Heavy MS flight envelope, expressed in body coordinates. Unrestricted by default.
 var ground_lock:=false
 var recovery_force:=Vector3.ZERO
@@ -29,23 +16,10 @@ static func settings() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://config/systems/thruster_drive.json"))
 
 func _init(plant) -> void:
-	power=plant
-	cfg=power.cfg
-	rated_lift=cfg.lift_n if cfg.has("lift_n") else cfg.force_n[1]
+	super(plant)
 	for id in ["THR_L","THR_R"]:
 		# Equivalent resultant of a ducted bank, at its lateral station in the COM plane.
 		arms.append(Vector3(power.machine.definitions[id].pose.origin.x,0,0))
-
-func jet(force: Vector3, lever: Vector3, v: Vector3, omega: Vector3, torque:=Vector3.ZERO) -> Dictionary:
-	var work:=force.dot(v+omega.cross(lever))+torque.dot(omega)
-	var fixed: float=cfg.overhead*force.length()+torque.length()*cfg.overhead/4.0
-	var watts: float=fixed+maxf(0,work)/cfg.conversion
-	var heat:=0.28*fixed+0.42*(watts-fixed-maxf(0,work))+0.16*maxf(0,-work)
-	return {"force":force,"torque":lever.cross(force)+torque,"w":watts,"work":work,"heat":heat,"env":watts-work-heat}
-
-static func apply(body: RigidBody3D, port: Dictionary) -> void:
-	body.apply_central_force(body.global_basis*port.force)
-	body.apply_torque(body.global_basis*port.torque)
 
 func step(dt: float,v: Vector3,omega: Vector3,move: Vector3,turn: Vector3,brake: bool,legs: Variant=Vector2.ZERO,wind:=Vector3.ZERO, own_aero:=true) -> Dictionary:
 	var a=power.machine
@@ -149,6 +123,8 @@ func step(dt: float,v: Vector3,omega: Vector3,move: Vector3,turn: Vector3,brake:
 	if legs is Vector4:
 		heat.KNEE_RL=legs.z*power.ratio("legs")*0.30
 		heat.KNEE_RR=legs.w*power.ratio("legs")*0.30
+	# MS has no lifting surfaces. The body and brake plates oppose the
+	# full relative wind, including sideways motion during a jump.
 	var drag: Vector3=-(k+opening*cfg.brake)*relative.length()*relative
 	var lost: float=(k+opening*cfg.brake)*pow(relative.length(),3)
 	heat.RADIATOR+=lost*0.012

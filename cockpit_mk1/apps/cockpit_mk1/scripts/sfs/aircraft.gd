@@ -36,11 +36,7 @@ func _ready() -> void:
 	if "--loaded" in OS.get_cmdline_user_args(): install_load()
 	cfg.mass_kg=mass
 	cfg.inertia_kg_m2=[inertia.x,inertia.y,inertia.z]
-	gravity_scale=cfg.gravity/ProjectSettings.get_setting("physics/3d/default_gravity")
-	linear_damp_mode=DAMP_MODE_REPLACE
-	angular_damp_mode=DAMP_MODE_REPLACE
-	can_sleep=false
-	max_contacts_reported=32
+	WorldDynamics.configure(self,cfg.gravity,32)
 	physics_material_override=PhysicsMaterial.new()
 	physics_material_override.friction=0.0
 	stance_m=machine.spec.stance_m
@@ -171,14 +167,14 @@ func translate_request() -> void:
 	request.y=0
 	translation_request=request.limit_length(cfg.translation_n)
 
-func begin_level() -> void:
-	super.begin_level()
-	if leveling:
-		throttle=0
-		trim_pitch=0
-		hover=true
-		stopping=true
+func prepare_level() -> void:
+	throttle=0
+	trim_pitch=0
+	hover=true
+	stopping=true
 
+# Select a speed or thrust request, then solve attitude and lift in
+# that order. The fan compensates for the previous sample of wing lift.
 func controls(dt: float,inv: Basis,v: Vector3,w: Vector3) -> void:
 	if not online():
 		stopping=false
@@ -196,33 +192,16 @@ func controls(dt: float,inv: Basis,v: Vector3,w: Vector3) -> void:
 	if not is_zero_approx(pilot.throttle_axis) and not airbrake:
 		stopping=speed_mode and pilot.throttle_axis<0
 		throttle=clampf(maxf(0,throttle)+pilot.throttle_axis*dt*cfg.throttle_rate,0,1)
+	# v is ground-relative in body axes. Subtract the world wind once
+	# in the same frame; ground-speed control remains separate.
 	var relative:=v-inv*wind
 	speed_control(relative)
 	translate_request()
 	var axial:=maxf(0,-relative.z)
 	var blend: float=drive.aero_blend(axial)
-	var desired:=Vector3(trim_pitch+pilot.turn.x*0.32,pilot.turn.y*0.42,pilot.turn.z*0.50)
-	var speed:=relative.length()
-	var moving:=smoothstep(3.5,10.0,speed)
-	var yaw_limit: float=(cfg.translation_n/mass+cfg.gravity*0.16+blend*20.0)/maxf(1,speed)
-	yaw_limit*=lerpf(0.62,1.0,smoothstep(22.0,42.0,speed))
-	desired.y=clampf(desired.y,-lerpf(0.42,yaw_limit,moving),lerpf(0.42,yaw_limit,moving))
-	var accel:=desired*2.0-w*1.6
-	if not assist and moving>0 and not contact:
-		accel.y=(desired.y-w.y)*2.8
-	if assist:
-		var up:=inv*Vector3.UP
-		var error:=Vector3.UP.cross(up)
-		# In a bank the lift itself turns the velocity vector. Track that
-		# turn about world vertical, preserving pitch and roll control.
-		var rate: float=blend*cfg.gravity*up.x/(maxf(25,axial)*maxf(0.55,up.y))
-		var bank:=clampf(desired.z+pilot.turn.y*moving*0.32,-0.76,0.76)
-		var heading_rate:=blend*w.y/maxf(0.55,up.y)
-		accel=(error+Vector3(desired.x,0,bank))*5.0-(w-up*heading_rate)*3.6
-		accel.y=(desired.y*(1.0-0.42*blend)+up.y*rate-w.y)*2.8
-	if leveling: accel=level_error(inv)*6.0-w*4.0
-	var limit:=Machine.vec(cfg.torque_nm)
-	turn_request=(accel*inertia).clamp(-limit,limit)
+	# The controller works in body axes. The actuator still divides this
+	# torque request between the jets and the aerodynamic surfaces.
+	turn_request=flight_control.sfs_torque(cfg,inv,w,relative,axial,blend,pilot.turn,trim_pitch,assist,contact,mass,inertia)
 	var weight: float=mass*cfg.gravity
 	# Schedule incidence against dynamic pressure. Physical travel uses bus power.
 	var trim: float=lerpf(0.91,0.78,smoothstep(65.0,140.0,axial))*weight/(cfg.wing_k*maxf(1,axial*axial))
@@ -303,7 +282,7 @@ func _physics_process(dt: float) -> void:
 	monitor_mount(dt)
 	if skin: skin.update(self)
 	previous_speed=linear_velocity
-	Motion.apply(self,port)
+	WorldDynamics.apply(self,port)
 	tick+=1
 	if tick%6==0:
 		var ack:=plant.acknowledged.duplicate()

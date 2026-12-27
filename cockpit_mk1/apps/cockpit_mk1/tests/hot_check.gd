@@ -71,8 +71,13 @@ func run() -> void:
 		if scene=="heavy":
 			button(world,JOY_BUTTON_LEFT_STICK)
 			check(not ship.leveling and not ship.ground,"level canceled in flight")
-			ship.pilot.turn=Vector3.UP
-			check(ship.pilot.turn==Vector3.UP,"control available after cancel")
+			world.read_controls=true
+			Input.action_press("mk_yaw_l")
+			await physics_frame
+			await physics_frame
+			check(ship.pilot.turn.y>0 and not ship.leveling,"control available after cancel")
+			Input.action_release("mk_yaw_l")
+			world.read_controls=false
 			button(world,JOY_BUTTON_LEFT_STICK,false)
 			button(world,JOY_BUTTON_LEFT_STICK)
 			button(world,JOY_BUTTON_LEFT_STICK,false)

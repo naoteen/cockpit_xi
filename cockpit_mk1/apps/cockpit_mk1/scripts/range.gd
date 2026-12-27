@@ -25,7 +25,7 @@ var mk2:=false
 var sfs:=false
 var link
 var partner: RigidBody3D
-var level_button:=false
+
 var eye_point := Vector3(0,0.42,-0.62)
 const RIGHT_HOLD_US := 280_000
 const EXTERIOR_LAYER := 2
@@ -560,8 +560,8 @@ func _input(event: InputEvent) -> void:
 		if event.axis==JOY_AXIS_TRIGGER_LEFT: fire_pad_held=false
 		if trigger_down.has(event.device): trigger_down[event.device].erase(event.axis)
 		return
-	if event.is_action_released("mk_level"):
-		level_button=false
+	if mk2 and event.is_action_released("mk_level"):
+		ship.flight_control.release_level()
 	if not is_node_ready() or menu.visible or not active:
 		return
 	if event is InputEventJoypadButton and event.pressed:
@@ -575,9 +575,10 @@ func _input(event: InputEvent) -> void:
 		console_pointer=false
 		preset_view(false)
 		return
-	if event.is_action_pressed("mk_level") and mk2 and ship.get("flare")!=null and ship.leveling:
-		ship.leveling=false
-		level_button=false
+	# Translate the button edge into a request before filtering manual commands.
+	if event.is_action_pressed("mk_level") and mk2 and not preview_scene:
+		if not ship.leveling: clear_fire()
+		ship.flight_control.request_level(ship)
 		return
 	if mk2 and ship.leveling and not event.is_action_pressed("mk_menu"):
 		return
@@ -586,11 +587,6 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("mk_station") and partner:
 		switch_station()
-		return
-	if event.is_action_pressed("mk_level") and mk2 and not preview_scene:
-		level_button=true
-		ship.begin_level()
-		clear_fire()
 		return
 	if event is InputEventJoypadMotion and not preview_scene:
 		if sfs: return # SFS triggers are continuous axes, sampled at the physics rate.
@@ -743,7 +739,7 @@ func capture() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not visual_measure.active() and not (test and mk2):
 		active = false
-		level_button=false
+		if mk2: ship.flight_control.release_level()
 		look(false)
 		ship.pilot.clear_input()
 		if not test and not menu.visible:
@@ -795,6 +791,8 @@ func _physics_process(_dt: float) -> void:
 		link.step(_dt)
 		if link.released and ship!=link.ms: bind_station()
 	if read_controls and active:
+		# Sample manual axes before the controller checks completion. A landing
+		# that completes here must not replay a suppressed command this tick.
 		if not mk2 or not ship.leveling: keys.read(ship.pilot,menu.values.gain)
 		if not menu.visible and not console_pointer and right_started_usec<0:
 			var stick:=Vector2(keys.axis("look_l","look_r",1.0),keys.axis("look_up","look_down",1.0))
@@ -805,9 +803,7 @@ func _physics_process(_dt: float) -> void:
 				pose_camera()
 		if sfs and ship.has_method("classify"):
 			ship.pilot.throttle_axis=keys.axis("throttle_down","throttle_up",1.0)
-	if mk2 and ship.leveling:
-		ship.pilot.clear_input()
-		if not level_button and ship.level_complete(): ship.leveling=false
+	if mk2: ship.flight_control.finish_input(ship)
 	panel.leveling=mk2 and ship.leveling
 	panel.enemy_clear = false
 	if ship.plant.instruments and is_instance_valid(beam.drone) and not beam.drone.exploded and not beam.drone.landed:
@@ -956,8 +952,7 @@ func dock_control(key: int) -> void:
 func switch_station() -> void:
 	clear_fire()
 	ship.pilot.clear_input()
-	ship.leveling=false
-	level_button=false
+	ship.flight_control.reset()
 	if sfs:
 		ship.throttle=0
 		if ship.online() and ship.sensor_ok(): ship.hover=true

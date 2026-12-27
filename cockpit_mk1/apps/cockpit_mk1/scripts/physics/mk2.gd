@@ -2,27 +2,16 @@ extends "res://scripts/physics/ship.gd"
 
 const Machine=preload("res://scripts/machines/assembly.gd")
 const EnginePlant=preload("res://scripts/systems/mk2_power.gd")
+const WorldDynamics=preload("res://scripts/physics/world_dynamics.gd")
 const Motion=preload("res://scripts/physics/thrust.gd")
 var machine:=Machine.new()
 var airbrake:=false
 var assist:=true
-var leveling:=false
+# The controller owns the mode. Expose it read-only for instruments and tests.
+var flight_control:=preload("res://scripts/control/flight_control.gd").new()
+var leveling: bool:
+	get: return flight_control.leveling
 
-func begin_level() -> void:
-	if not online() or not sensor_ok(): return
-	leveling=true
-	pilot.clear_input()
-	assist=true
-
-func level_complete() -> bool:
-	return ground or not online() or not sensor_ok() or (global_basis.y.y>0.999 and angular_velocity.length()<0.06)
-
-func level_error(inv: Basis) -> Vector3:
-	var up:=inv*Vector3.UP
-	var axis:=Vector3.UP.cross(up)
-	if axis.length_squared()<0.000001:
-		return Vector3.RIGHT*PI if up.y<0 else Vector3.ZERO
-	return axis.normalized()*acos(clampf(up.y,-1,1))
 var applied_fixture:="none"
 var support: Dictionary={}
 var ledger: Dictionary={}
@@ -36,6 +25,16 @@ var poses: Dictionary={}
 var visuals: Dictionary={}
 var stance_m:=0.0
 var airborne:=false
+
+# Aircraft hooks describe the available assistance, independently of the input device.
+func can_cancel_level() -> bool:
+	return false
+
+func prepare_level() -> void:
+	pass
+
+func level_complete() -> bool:
+	return ground or not online() or not sensor_ok() or (global_basis.y.y>0.999 and angular_velocity.length()<0.06)
 
 func configure_frame() -> void:
 	machine.load_frame()
@@ -52,16 +51,14 @@ func _ready() -> void:
 	set_properties()
 	cfg.mass_kg=mass
 	cfg.inertia_kg_m2=[inertia.x,inertia.y,inertia.z]
-	gravity_scale=cfg.gravity/ProjectSettings.get_setting("physics/3d/default_gravity")
-	linear_damp_mode=DAMP_MODE_REPLACE
-	angular_damp_mode=DAMP_MODE_REPLACE
-	can_sleep=false
-	max_contacts_reported=48
+	WorldDynamics.configure(self,cfg.gravity,48)
 	stance_m=-machine.definitions.FOOT_L.pose.origin.y
 	position.y=stance_m+0.03
 	setup_shapes()
 	snapshot()
 
+# The structure owns mass and inertia. Recompute after a part detaches;
+# the solver uses the diagonal approximation in the airframe axes.
 func set_properties() -> void:
 	var props:=machine.properties()
 	mass=props.mass
@@ -237,6 +234,8 @@ func snapshot() -> void:
 	obs.indications.alert=plant.severity()
 	obs.indications.audible=plant.severity(true)
 
+# Close the preceding tick's work balance before sampling new commands.
+# This preserves the timing of the motor and battery energy ledgers.
 func settle(dt: float, v: Vector3, omega: Vector3) -> void:
 	var ke:=0.5*(mass*v.length_squared()+omega.dot(inertia*omega))
 	var pe: float=mass*cfg.gravity*to_global(center_of_mass).y
@@ -287,18 +286,14 @@ func _physics_process(dt: float) -> void:
 	if cfg.has("stroke_m"):
 		jammed=jammed or machine.factor("KNEE_RL")==0 or machine.factor("KNEE_RR")==0
 	var move:=flight_input(inv)
-	var turn:=pilot.turn
-	if leveling and sensor_ok() and not ground:
-		turn=level_error(inv)*3.2-omega*1.65
-	elif assist and sensor_ok() and not ground:
-		var up:=inv*Vector3.UP
-		turn+=Vector3.UP.cross(up)*1.6-omega*0.85
+	# Same physics tick: command, leg demand, power allocation, force application.
+	var turn:=flight_control.attitude(pilot.turn,inv,omega,assist,sensor_ok() and not ground)
 	var leg_w=legs.plan(self,dt)
 	var port: Dictionary=drive.step(dt,v,omega,move,turn.clamp(-Vector3.ONE,Vector3.ONE),airbrake,leg_w,inv*wind)
 	legs.deliver(self,dt)
 	sync_shell()
 	previous_speed=linear_velocity
-	Motion.apply(self,port)
+	WorldDynamics.apply(self,port)
 	if sensor_ok() and absf(port.negative)>500:
 		port.negative_active=true
 	tick+=1

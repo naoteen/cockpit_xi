@@ -1,4 +1,5 @@
 extends RefCounted
+const WorldDynamics=preload("res://scripts/physics/world_dynamics.gd")
 const SIDES:=["L","R","RL","RR"]
 var sole: Array[Vector3]=[]
 var rest: Array[Vector3]=[]
@@ -88,7 +89,7 @@ func passive(body,dt: float) -> void:
 		body.set_pose("KNEE_"+SIDES[i],Transform3D(Basis.IDENTITY,knee+Vector3.UP*stroke[i]*0.5))
 		var force:=minf(body.cfg.foot_limit_n,speed*body.cfg.damper_ns_m)
 		var impulse:=Vector3.UP*force
-		body.apply_force(impulse,point-body.global_position)
+		WorldDynamics.at_point(body,impulse,point)
 		shock_n+=impulse
 		absorbed_j+=force*speed*dt
 
@@ -219,7 +220,7 @@ func deliver(body,dt: float) -> void:
 		var force: float=maxf(bottom_stop[i],lerpf(damper[i],desired[i],ratio))
 		var shear:=(-Vector3(speed.x,0,speed.z)*46000).limit_length(force*0.85)
 		var applied:=Vector3.UP*force+shear
-		body.apply_force(applied,hits[i]-body.global_position)
+		WorldDynamics.at_point(body,applied,hits[i])
 		load_n[i]=force
 		shock_n+=applied
 		absorbed_j+=maxf(0,-applied.dot(speed))*dt

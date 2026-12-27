@@ -1,4 +1,5 @@
 extends "res://scripts/physics/mk2.gd"
+const Landing=preload("res://scripts/control/ms_landing.gd")
 var flare:=false
 var firing:=false
 var docked:=false
@@ -78,17 +79,20 @@ func snapshot() -> void:
 func ready_to_jump() -> bool:
 	return online() and not docked and not launching and not jammed and not legs.crouch and ground and supported_s>=cfg.support_s and legs.landing_s>=0.25
 
-func begin_level() -> void:
-	super.begin_level()
-	if leveling:
-		queued=false
-		launching=false
-		flare=true
-		drive.spool=Vector3.ZERO
+func can_cancel_level() -> bool:
+	return true
+
+func prepare_level() -> void:
+	queued=false
+	launching=false
+	flare=true
+	drive.spool=Vector3.ZERO
 
 func level_complete() -> bool:
 	return ground or not online() or not sensor_ok()
 
+# The jump state machine owns ignition and burnout. A grounded body
+# cannot use a lateral command to slide or rotate against the feet.
 func flight_input(inv: Basis) -> Vector3:
 	drive.recovery_force=Vector3.ZERO
 	firing=false
@@ -137,17 +141,14 @@ func flight_input(inv: Basis) -> Vector3:
 	var air:=linear_velocity-wind
 	var drag_up: float=-(cfg.drag+drive.opening*cfg.brake)*air.length()*air.y
 	drive.upward_limit_n=maxf(0.0,mass*up_accel-maxf(0,drag_up))
-	if flare and sensor_ok() and sink>cfg.impact_mps:
-		var stop: float=(sink*sink-cfg.impact_mps*cfg.impact_mps)/(2*cfg.landing_g*g)
-		firing=height()<stop+sink*cfg.thrust_tau_s*1.75+1.2
+	# The controller requests forces. The drive still limits and meters them.
+	# Evaluate the same trigger before either the automatic or manual
+	# branch. Holding LEVEL early only requests horizontal braking.
+	firing=Landing.flare_due(cfg,sink,height()) if flare and sensor_ok() else false
 	if leveling and sensor_ok():
 		var lift:=minf(drive.upward_limit_n,drive.rated_lift) if firing else 0.0
-		var horizontal:=Vector3(linear_velocity.x,0,linear_velocity.z)
-		var available:=sqrt(maxf(0,drive.rated_lift**2-lift**2))
-		var braking:=(-horizontal*mass*3.0).limit_length(minf(available,cfg.recovery_n))
-		drive.recovery_force=inv*(Vector3.UP*lift+braking)
+		drive.recovery_force=Landing.recovery(inv,linear_velocity,mass,lift,drive.rated_lift,cfg.recovery_n)
 		return Vector3.ZERO
-	input.y=minf(0,input.y)
 	if firing or (rising and sink>0):
 		input.y=clampf(drive.upward_limit_n/(cfg.force_n[1]*maxf(0.35,global_basis.y.y)),0,1)
 	return input

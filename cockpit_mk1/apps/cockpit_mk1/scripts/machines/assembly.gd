@@ -72,6 +72,9 @@ func observe(time: float, live: bool) -> Dictionary:
 		result[id]=row
 	return result
 
+# Only attached parts contribute to the composite mass. First find the
+# common COM, then rotate each local tensor and shift it to that COM.
+# Keep the full tensor for diagnostics and the diagonal for the solver.
 func properties() -> Dictionary:
 	var mass := 0.0
 	var com := Vector3.ZERO

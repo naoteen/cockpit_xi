@@ -1,6 +1,7 @@
 extends RefCounted
 const Machine=preload("res://scripts/machines/assembly.gd")
 const Power=preload("res://scripts/systems/mk2_power.gd")
+const WorldDynamics=preload("res://scripts/physics/world_dynamics.gd")
 const Motion=preload("res://scripts/physics/thrust.gd")
 var cfg: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://config/systems/sfs_test.json"))
 var ports: Dictionary={}
@@ -81,4 +82,4 @@ func step(body: RigidBody3D,dt: float,throttle: float,aero: bool,brake:=false) -
 	for foot in ports.values():
 		foot.estimated_n=estimated_per_foot_n
 		foot.valid=absf(estimated_per_foot_n)<=foot.limit_n
-	Motion.apply(body,{"force":force,"torque":arm.cross(thrust)+local.cross(lift+drag)})
+	WorldDynamics.apply(body,{"force":force,"torque":arm.cross(thrust)+local.cross(lift+drag)})

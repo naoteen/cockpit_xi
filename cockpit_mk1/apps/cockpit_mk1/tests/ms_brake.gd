@@ -28,6 +28,7 @@ func run() -> void:
 	world._input(event)
 	event.pressed=false
 	world._input(event)
+	var trace:=FileAccess.open(OS.get_environment("SFS_REPORT")+"/ms.csv",FileAccess.WRITE) if OS.has_environment("SFS_REPORT") else null
 	var brake_limited:=0
 	var saw_coast:=false
 	var saw_flare:=false
@@ -37,6 +38,10 @@ func run() -> void:
 	var rise:=false
 	for n in 420:
 		await physics_frame
+		if trace:
+			var v: Vector3=ship.linear_velocity
+			var r: Vector3=ship.rotation
+			trace.store_csv_line([n,ship.height(),v.x,v.y,v.z,r.x,r.y,r.z,ship.firing,ship.contact,ship.drive.lift,ship.plant.load_w,ship.plant.energy])
 		if ship.plant.starved!="": brake_limited+=1
 		if n>12 and not ship.firing and ship.drive.recovery_force.dot(ship.drive.local_up)<1.0: saw_coast=true
 		if ship.firing and ship.drive.recovery_force.dot(ship.drive.local_up)>1000: saw_flare=true
@@ -53,6 +58,7 @@ func run() -> void:
 	print("brake limited frames ",brake_limited," coast before flare ",saw_coast," flare fired ",saw_flare)
 	print("end ",ship.mode()," feet ",ship.foot_count," tilt ",ship.global_basis.y.y)
 	var ok: bool=landed and not rise and speed<1 and sink<6.5 and saw_coast and saw_flare and ship.ground and ship.foot_count==4
+	if trace: trace.close()
 	world.audio.stop_all()
 	world.queue_free()
 	await process_frame

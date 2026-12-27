@@ -1,4 +1,4 @@
-extends "res://scripts/physics/thrust.gd"
+extends "res://scripts/physics/propulsion.gd"
 
 var lift_spool:=0.0
 var cruise_spool:=0.0
@@ -11,34 +11,16 @@ var surface_nm:=Vector3.ZERO
 var ports: Array=[]
 var aero: Dictionary={}
 
-func aero_blend(speed: float) -> float:
-	return smoothstep(cfg.fin_start_mps,cfg.fin_full_mps,speed)
+const Aerodynamics=preload("res://scripts/sfs/aerodynamics.gd")
 
+func aero_blend(speed: float) -> float:
+	return Aerodynamics.blend(cfg,speed)
+
+# Keep the public query used by the flight tests. Only pass the current
+# geometry and actuator state into the aerodynamic calculation.
 func air(relative: Vector3,gear: float,omega:=Vector3.ZERO) -> Dictionary:
-	var speed:=relative.length()
-	var axis:=relative.normalized()
-	var angle:=atan2(-relative.y,maxf(0.01,-relative.z))
-	var q:=pow(maxf(0,-relative.z),2)
-	var stall: float=1.0/(1+pow(angle/cfg.stall_rad,4))
-	var coefficient:=clampf(incidence+angle*3.0,-1.25,1.25)*stall
-	var wing: Vector3=(Vector3.UP-axis*axis.y)*q*cfg.wing_k*coefficient
-	var profile: float=q*cfg.wing_k*(0.09*coefficient*coefficient+0.15*(1.0-stall))
-	var body: Vector3=-axis*((cfg.drag+gear*cfg.gear_drag)*speed*speed+cfg.induced*wing.length()+profile)
-	var drag: Vector3=-axis*cfg.brake*opening*speed*speed
-	# Side area at the COM and a passive empennage aft. Use the wind at
-	# the tail, including body rates, so the force + moment dissipate energy.
-	var tail_arm: Vector3=Vector3.BACK*cfg.tail_arm_m
-	var flow:=relative+omega.cross(tail_arm)
-	var response:=speed*aero_blend(speed)
-	var cap:=maxf(0.01,speed*cfg.crossflow_limit)
-	var side: Vector3=-Vector3.RIGHT*cfg.side_k*response*cap*tanh(relative.x/cap)
-	var tail:=Vector3(-cfg.fin_yaw_k*tanh(flow.x/cap),-cfg.fin_pitch_k*tanh(flow.y/cap),0)*response*cap
-	var tail_moment:=tail_arm.cross(tail)
-	# Symmetric centre of pressure. Differential spoilers create a yaw moment.
 	var lever: float=power.machine.definitions.AIRBRAKE_R.pose.origin.x
-	var yaw: Vector3=Vector3.RIGHT.cross(-axis)*lever*(brake_angles[1]-brake_angles[0])*0.5*cfg.brake*speed*speed
-	return {"wing":wing,"body":body,"brake":drag,"side":side+tail,"moment":yaw+tail_moment,"tail_moment":tail_moment,
-		"stall":stall,"beta":asin(clampf(axis.x,-1,1)),"alpha":angle,"speed":speed}
+	return Aerodynamics.air(cfg,relative,gear,omega,incidence,opening,brake_angles,lever)
 
 func main_request(lever: float) -> float:
 	if lever<0: return lever*cfg.reverse_n
@@ -68,6 +50,8 @@ func advance(body,dt: float,v: Vector3,w: Vector3,wind_local: Vector3) -> void:
 	var q:=pow(maxf(0,-relative.z),2)
 	var effectiveness: float=q/(1+pow(atan2(-relative.y,maxf(0.01,-relative.z))/cfg.stall_rad,4))
 	var capacity:=Machine.vec(cfg.surface_nm_per_mps2)*effectiveness
+	# Only forward airspeed transfers control authority from jets to fins.
+	# A fast sideways slide cannot provide the same surface authority.
 	var share:=aero_blend(maxf(0,-relative.z))
 	var command: Vector3=body.turn_request if enabled else Vector3.ZERO
 	var deflection:=((command*share)/(capacity+Vector3.ONE)).clamp(-Vector3.ONE,Vector3.ONE)

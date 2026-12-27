@@ -1,120 +1,197 @@
 extends Node
 
-const CUES := ["switch","denied","start","idle","jet","servo","contact","caution","warning"]
+const DATA := "res://config/audio_profile.json"
+var profile: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 var players := {}
+var channels := {}
+var shots: Array[AudioStreamPlayer] = []
+var shot_index := 0
+const SHOT_PITCH := [1.0,0.972,1.025,0.949,1.012,0.987,1.036]
+var played := {}
+var last_event := {}
+var last_alert_id := -1
+var selected := ""
+var remaining := 0.0
+var info_delay := 0.0
+var duck_db := 0.0
 var last_gen := "--"
-var touching := true
-var prior_level := 0
-var drill_players := {}
 var drill_phase := "OFF"
-var drill_repeat := 0.0
-var timer := 0.0
-var machine := 0.68
-var alerts := 0.68
+var rated_power := 255000.0
+var high_water := 0
+var mix_peak := -200.0
 
 func _ready() -> void:
-	for cue in CUES:
-		var player := AudioStreamPlayer.new()
-		var wav: AudioStreamWAV = load("res://assets/%s.wav" % cue)
-		if cue in ["idle","jet","servo"]:
-			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			wav.loop_end = int(wav.get_length()*wav.mix_rate)
-		player.stream = wav
-		players[cue] = player
-		add_child(player)
-	for cue in ["LOCK","LAUNCH","SHOT"]:
-		var player := AudioStreamPlayer.new()
-		player.stream = drill_cue(cue)
-		if cue=="SHOT":
-			player.max_polyphony = 4
-		drill_players[cue] = player
-		add_child(player)
+	for group in profile.bus_db:
+		var bus_name: String = "Cockpit"+group
+		if AudioServer.get_bus_index(bus_name)<0:
+			AudioServer.add_bus()
+			var index := AudioServer.bus_count-1
+			AudioServer.set_bus_name(index,bus_name)
+			AudioServer.set_bus_send(index,"Master")
+	mix(1,0.68,0.68,0.68)
+	for key in profile.cues:
+		var cue: Dictionary = profile.cues[key]
+		var stream: AudioStreamWAV = load("res://assets/audio/%s.wav" % key)
+		if cue.get("loop",false):
+			stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			stream.loop_end = stream.data.size()/2
+		var output := AudioStreamPlayer.new()
+		output.stream = stream
+		output.bus = "Cockpit"+cue.bus
+		players[key] = output
+		add_child(output)
 
-func drill_cue(cue: String) -> AudioStreamWAV:
-	var sound := AudioStreamWAV.new()
-	sound.format = AudioStreamWAV.FORMAT_16_BITS
-	sound.mix_rate = 24000
-	var duration := 0.96 if cue=="LAUNCH" else (0.20 if cue=="LOCK" else 0.085)
-	var pcm := PackedByteArray()
-	pcm.resize(roundi(sound.mix_rate*duration)*2)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 517
-	var phase := 0.0
-	for sample in pcm.size()/2:
-		var t := float(sample)/sound.mix_rate
-		var amplitude := minf(minf(1,t*160.0),(duration-t)*43.0)
-		var signal_value := sin(TAU*t*530.0)*0.47
-		if cue=="LAUNCH":
-			var alarm_pitch := 930.0+520.0*(0.5+0.5*sin(TAU*t*3.7))
-			phase += TAU*alarm_pitch/sound.mix_rate
-			var accents := 0.56+0.44*sin(TAU*t*9.0)**2
-			signal_value = (0.76*sin(phase)+0.18*sin(2.0*phase)+0.09*sin(3.0*phase))*accents
-		elif cue=="SHOT":
-			var noise := rng.randf_range(-1,1)
-			var attack := exp(-t*55.0)
-			var thump := sin(TAU*(145.0*t+610.0*t*t))*exp(-t*40.0)
-			signal_value = 0.69*noise*attack+0.53*thump
-		pcm.encode_s16(sample*2,roundi(clampf(signal_value*amplitude,-1.0,1.0)*28000.0))
-	sound.data = pcm
-	return sound
+	# The tail lasts just under three firing intervals. Keep each pitch independent.
+	shots.append(players.shot)
+	for n in 2:
+		var voice := AudioStreamPlayer.new()
+		voice.stream = players.shot.stream
+		voice.bus = players.shot.bus
+		add_child(voice)
+		shots.append(voice)
 
-func play_drill(cue: String) -> void:
-	var output: AudioStreamPlayer = drill_players[cue]
-	var gain := machine*0.59 if cue=="SHOT" else alerts*(0.90 if cue=="LAUNCH" else 0.50)
-	output.volume_db = linear_to_db(maxf(0.0001,gain))
-	output.play()
+func mix(master: float,machine: float,ui: float,alert: float) -> void:
+	for group in profile.bus_db:
+		var index := AudioServer.get_bus_index("Cockpit"+group)
+		var gain := master*(alert if group=="Alert" else ui if group in ["UI","Info"] else machine)
+		AudioServer.set_bus_mute(index,gain<=0)
+		AudioServer.set_bus_volume_db(index,profile.bus_db[group]+linear_to_db(maxf(gain,0.0001)))
 
-func set_drill_phase(phase: String) -> void:
-	drill_phase = phase
-	drill_players.LOCK.stop()
-	drill_players.LAUNCH.stop()
-	drill_repeat = 1.06 if phase=="LAUNCH" else 0.62
-	if phase in ["LOCK","LAUNCH"]:
-		play_drill(phase)
+func silence(channel: String) -> void:
+	if channels.has(channel):
+		players[channels[channel]].stop()
+		channels.erase(channel)
 
-func update_drill(delta: float) -> void:
-	if drill_phase in ["LOCK","LAUNCH"]:
-		drill_repeat -= delta
-		if drill_repeat<=0.0:
-			play_drill(drill_phase)
-			drill_repeat = 1.06 if drill_phase=="LAUNCH" else 0.62
-
-func play(cue: String, volume := 0.5) -> void:
-	var scale := alerts if cue in ["caution","warning"] else machine
-	players[cue].volume_db = linear_to_db(maxf(0.0001,volume*scale))
-	players[cue].play()
-
-func motor(cue: String, on: bool, amplitude: float, pitch: float) -> void:
-	var player: AudioStreamPlayer = players[cue]
-	if not on:
-		player.stop()
+func play_once(key: String,gain := 0.65) -> void:
+	if key=="shot":
+		var voice := shots[shot_index%shots.size()]
+		voice.pitch_scale = SHOT_PITCH[shot_index%SHOT_PITCH.size()]
+		voice.volume_db = linear_to_db(gain)
+		voice.play()
+		shot_index += 1
+		played.shot = played.get("shot",0)+1
 		return
-	player.pitch_scale = pitch
-	player.volume_db = linear_to_db(maxf(0.0001,amplitude*machine))
-	if not player.playing:
-		player.play()
+	var channel: String = profile.cues[key].bus
+	if key.begins_with("beam_") or key in ["gear_move","generator_start"]:
+		channel = key
+	silence(channel)
+	channels[channel] = key
+	var out: AudioStreamPlayer = players[key]
+	out.volume_db = linear_to_db(gain)
+	out.play()
+	played[key] = played.get(key,0)+1
 
-func update(obs: Dictionary, delta: float) -> void:
+func present(event: Dictionary) -> void:
+	if event.kind in ["system_warning","urgent_notice","caution"]:
+		if last_alert_id==event.id:
+			return
+		last_alert_id = event.id
+	last_event = event
+	var cue: String = event.kind
+	if cue=="clear":
+		selected = ""
+		last_alert_id = -1
+		silence("Alert")
+		return
+	match profile.cues[cue].bus:
+		"Alert":
+			silence("Info")
+			silence("UI")
+			selected = cue
+			remaining = profile.repeat.get(cue,INF)
+			play_once(cue,0.86)
+		"Info":
+			if not playing("Alert") and selected not in ["urgent_notice","system_warning"] and info_delay<=0 and not playing("Info"):
+				play_once(cue,0.47)
+				info_delay = 0.5
+		"UI":
+			if not playing("Alert") and selected not in ["urgent_notice","system_warning"] and not playing("Info"):
+				play_once(cue)
+		_:
+			play_once(cue)
+
+func playing(channel: String) -> bool:
+	return channels.has(channel) and players[channels[channel]].playing
+
+func stop_all() -> void:
+	for player in players.values():
+		player.stop()
+	for voice in shots:
+		voice.stop()
+	shot_index = 0
+	channels.clear()
+	last_alert_id = -1
+	selected = ""
+	duck_db = 0
+	info_delay = 0
+
+func continuous(key: String,gain: float,pitch: float,dt: float) -> void:
+	var out: AudioStreamPlayer = players[key]
+	var smoothing := 1.0-exp(-dt/0.12)
+	var amp := lerpf(db_to_linear(out.volume_db) if out.playing else 0.0,gain*db_to_linear(duck_db),smoothing)
+	if amp<0.0001:
+		out.stop()
+		return
+	out.volume_db = linear_to_db(amp)
+	out.pitch_scale = lerpf(out.pitch_scale,pitch,smoothing)
+	if not out.playing:
+		out.play()
+
+func update(obs: Dictionary,delta: float) -> void:
 	var i: Dictionary = obs.indications
-	if i.gen == "STARTING" and last_gen != i.gen:
-		play("start")
-	elif i.gen != "STARTING" and players.start.playing:
-		players.start.stop()
 	last_gen = i.gen
-	var power: float = obs.sensors.drive.value / 255000.0 if i.live else 0.0
-	var load_ratio: float = obs.sensors.load.value / 255000.0 if i.live else 0.0
-	motor("idle", i.gen=="ONLINE", 0.19+load_ratio*0.08, 0.93+load_ratio*0.3)
-	motor("jet", power>0.001, 0.55*power, 0.74+power*0.82)
-	motor("servo", i.gear in ["RET","EXT"],0.35,1.0 if i.gear=="EXT" else 0.8)
-	if not touching and i.contact and obs.sim_time_s > 0.75:
-		play("contact",0.7)
-	touching = i.contact or not i.live
-	timer -= delta
-	if i.audible != prior_level:
-		timer = 0
-		players.warning.stop()
-		players.caution.stop()
-	if i.audible and timer <= 0:
-		play("warning" if i.audible == 2 else "caution",0.42)
-		timer = 1.2 if i.audible == 2 else 3.0
-	prior_level = i.audible
+	if not i.live:
+		stop_all()
+		return
+	if i.gen!="STARTING":
+		silence("generator_start")
+	if i.gear in ["EXT","RET"] or (obs.has("sfs") and obs.sfs.power.brake>3000) or (obs.has("mk2") and (obs.mk2.power.legs>0 or obs.mk2.power.brake>0)):
+		if not playing("gear_move"):
+			play_once("gear_move",0.48)
+	else:
+		silence("gear_move")
+	info_delay -= delta
+	if selected!="":
+		remaining -= delta
+		if remaining<=0:
+			play_once(selected,0.86)
+			remaining = profile.repeat[selected]
+	var duck := playing("Alert") or selected in ["urgent_notice","system_warning"]
+	duck_db = move_toward(duck_db,-4.5 if duck else 0.0,delta*(90 if duck else 18))
+	var s: Dictionary = obs.sensors
+	var thrust := clampf(s.drive.value/rated_power,0,1)
+	var gen := clampf(s.generator.value/rated_power,0,1)
+	continuous("cabin_electric_loop",0.41,1,delta)
+	var slip:=clampf(obs.sfs.tas/85.0,0,1) if obs.has("sfs") else 0.0
+	continuous("cabin_fan_loop",0.48*s.pump.value+0.32*slip,0.90+0.16*s.pump.value+0.38*slip,delta)
+	if obs.has("sfs"):
+		thrust=clampf(0.55*thrust+0.45*(s.lift.value/180000.0+absf(obs.sfs.fwd_n)/60000.0),0,1)
+	continuous("generator_loop",0.42+gen*0.26 if i.gen=="ONLINE" else 0.0,0.93+gen*0.17,delta)
+	continuous("propulsion_loop",0.86*pow(thrust,0.6),0.85+0.33*thrust,delta)
+	measure()
+
+func measure() -> void:
+	var count := 0
+	for output in players.values():
+		if output.playing:
+			count += 1
+	for n in range(1,shots.size()):
+		if shots[n].playing:
+			count += 1
+	high_water = maxi(high_water,count)
+	mix_peak = maxf(mix_peak,maxf(AudioServer.get_bus_peak_volume_left_db(0,0),AudioServer.get_bus_peak_volume_right_db(0,0)))
+
+func beam_transport(paused: bool, speed: float, outside: bool) -> void:
+	for key in players:
+		if key.begins_with("beam_"):
+			var voice: AudioStreamPlayer = players[key]
+			voice.stream_paused = paused
+			voice.pitch_scale = speed
+			voice.volume_db = -2.8 if outside else (-4.2 if key in ["beam_pulse","beam_charge"] else -8.2)
+
+func stop_beam() -> void:
+	for key in players:
+		if key.begins_with("beam_"):
+			silence(key)
+			players[key].stream_paused = false
+			players[key].pitch_scale = 1.0

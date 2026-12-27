@@ -1,0 +1,16 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+cold GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.199998, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+PASS stick strafe (3.38702, 0.000047, 0.0)
+PASS W forward translation (0.249822, 0.002973, -3.236273)
+PASS RT partial, latch, no mode toggle 0.29571425437927
+PASS LT decreases, idle floor 
+PASS I throttle up 0.23
+PASS K throttle down 
+PASS B toggles V/S 
+MK2 FAILURES 0

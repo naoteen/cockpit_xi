@@ -22,5 +22,7 @@ Thumbs.db
 Desktop.ini
 
 # App
+/software
 /Godot_v4.8-stable_win64
+/blender-5.3.1-windows-x64
 *.exe

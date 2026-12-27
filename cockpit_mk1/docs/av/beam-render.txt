@@ -1,0 +1,125 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS beam preview ready
+struck { "CORE": false } point (248.0927, 99.45806, -356.4443)
+PASS core pulse
+PASS pause holds the shot
+PASS 0.1 time scale
+PASS one tenth stepping
+PASS single frame advance
+PASS normal speed
+PASS quarter speed
+PASS capture cockpit
+PASS external same instant
+PASS capture beam
+PASS return to cockpit holds point of impact
+state OFFLINE
+PASS disabled after white heat
+PASS capture melt
+PASS capture breach
+PASS detonation delayed
+PASS separate major sections and fragments
+PASS capture blast
+PASS capture cloud
+PASS capture debris
+PASS single beam cue pulse
+PASS single beam cue cut
+PASS single beam cue vent
+PASS single beam cue break
+PASS single beam cue blast
+PASS preview does not touch flight
+Section ARM_R { "ARM_R": false, "DRIVE_R": false }
+PASS ARM_R local hit
+PASS one impulse across multiple parts
+Disabled sections { "ARM_R": true, "DRIVE_R": false }
+PASS ARM_R offline only
+PASS arm loss keeps both engines running
+PASS arm hit pushes the target back
+PASS ARM_R detached
+PASS capture arm
+PASS ARM_R nonfatal
+Section DRIVE_L { "ARM_L": false, "DRIVE_L": false }
+PASS DRIVE_L local hit
+Disabled sections { "ARM_L": false, "DRIVE_L": true }
+PASS DRIVE_L offline only
+PASS DRIVE_L detached
+PASS DRIVE_L nonfatal
+PASS drive loss causes a crash
+Section OPTICS { "CORE": false, "OPTICS": false }
+PASS OPTICS local hit
+Disabled sections { "CORE": false, "OPTICS": true }
+PASS OPTICS offline only
+PASS OPTICS nonfatal
+Section LEG_L { "PLATE": false, "LEG_L": false }
+PASS LEG_L local hit
+Disabled sections { "PLATE": false, "LEG_L": true }
+PASS LEG_L offline only
+PASS LEG_L detached
+PASS LEG_L nonfatal
+Section PLATE { "CORE": false, "PLATE": false, "LEG_L": false, "LEG_R": false }
+PASS PLATE local hit
+Disabled sections { "CORE": false, "PLATE": true, "LEG_L": false, "LEG_R": false }
+PASS PLATE offline only
+PASS PLATE nonfatal
+PASS armour cools with visible scar
+Section ROLL_R { "ARM_R": false, "ROLL_R": false }
+PASS ROLL_R local hit
+Disabled sections { "ARM_R": false, "ROLL_R": true }
+PASS ROLL_R offline only
+PASS ROLL_R detached
+PASS ROLL_R nonfatal
+PASS replay paused
+Impact kg 6000.0 speed 4.5 spin 2.0 distance after 1s 1.94549453258514
+Impact kg 12000.0 speed 2.25 spin 1.0 distance after 1s 0.97274726629257
+PASS fixed impulse scales with inverse mass
+PASS off-center impact rotates by inverse inertia
+PASS hover response retains displacement
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS one stage enemy before weapon selection
+PASS cold range interlock
+PASS powered manual beam
+PASS weapon selection keeps the stage enemy
+PASS enemy acquisition before TRAIN
+PASS panoramic cockpit FOV
+PASS MFD leaves the forward panorama clear
+PASS enemy marker follows gaze projection
+PASS no enemy marker behind eye
+PASS capture stage
+PASS live aim from pilot camera
+PASS charging interlock
+PASS weapon change preserves recharge
+PASS weapon change preserves hit state
+PASS detonation continues across weapon changes
+PASS destroyed enemy loses marker
+PASS explicit reset restores stage enemy
+PASS enemy hidden by solid cover
+PASS solid cover blocks beam and impulse
+PASS enemy reacquired when cover clears
+PASS TRAIN starts D-07 exercise
+PASS capture combat-console
+PASS LT toggles once until released
+PASS RT held fires repeated rounds
+PASS RT release ends burst
+PASS marker follows D-07 to new post
+PASS enemy hovers and locks at first post
+PASS capture combat-lock
+PASS small missile from hovering D-07
+PASS capture combat-missile
+PASS enemy changes post before beam
+PASS capture combat-beam
+PASS alternating airborne weapons
+PASS enemy beam intersects player hull
+PASS F5 stops combat and clears threats
+PASS LT selects beam and RT fires
+PASS RT does not repeat beam while held
+PASS F5 restarts D-07
+PASS surviving weapon takes over when missile arm is lost
+PASS sensor loss cancels pending attack
+PASS repeated gun hits destroy the core
+PASS blackout stops air combat
+PASS power off disarms beam and keeps stage enemy
+BEAM FAILURES 0

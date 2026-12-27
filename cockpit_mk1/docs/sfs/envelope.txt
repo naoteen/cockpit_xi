@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS ground lock drift m/rad/W [0.00013068693806, 0.0, 0.0]
+PASS held launch cuts off [48.4803519248962, 21.3515357971191]
+PASS second press ascending 
+PASS held descent, re-press, no bounce launch [70.9357008934021, 3.50000500679016, 1160, "STAND", "RELEASE JUMP"]
+PASS short tap after release 1.45461511611938
+PASS tilted jets share world-up limit 31000.001953125
+MK2 FAILURES 0

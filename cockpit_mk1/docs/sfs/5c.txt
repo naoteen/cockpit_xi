@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cold GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+ascent LOW SPEED xyz (0.0, 27.74344, 0.0) v (0.0, 5.985312, 0.0) deg (0.0, 0.0, 0.0) fan 95167 wing 0 W 2492311 K 303.3
+sustain HOVER xyz (0.0, 31.26935, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1811147 K 327.0
+PASS S04 cooling endurance 327.004148482596
+sensor HOVER xyz (0.0, 31.26935, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1811147 K 327.0
+PASS S03 invalid AGL 
+jam HOVER xyz (0.0, 31.26935, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1811148 K 327.0
+PASS S04 asymmetric spoilers 
+ack HOVER xyz (0.0, 31.26935, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1811148 K 327.0
+PASS S03 ACK persists 
+coolant loss DEGRADED xyz (-0.04627, 7.210136, -0.000008) v (-0.047827, -14.02661, -0.000021) deg (-0.000873, 0.00024, 1.776274) fan 52212 wing 0 W 1197517 K 378.4
+PASS S04 thermal loss [52212.2578125, 2, 378.364110640092]
+cold GROUND xyz (0.0, 2.2, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 378.4
+battery GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 378.4
+start GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 378.4
+idle GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 378.4
+derate DEGRADED xyz (0.0, 2.837241, 0.0) v (0.0, 1.861968, 0.0) deg (0.0, 0.0, 0.0) fan 118106 wing 0 W 2506250 K 378.4
+PASS S04 limited supply 
+fan fail DEGRADED xyz (-0.061595, 3.495798, 0.0) v (-0.235022, 0.538866, -0.0) deg (-0.000001, -0.000001, 12.9151) fan 57857 wing 0 W 2506250 K 378.4
+PASS S04 roll response (-0.0, -0.0, 0.67712)
+MK2 FAILURES 0

@@ -9,6 +9,7 @@ const Pages = preload("res://scripts/ui/mfd_pages.gd")
 var target := SubViewport.new()
 var page := Pages.new()
 var screen: MeshInstance3D
+var material := StandardMaterial3D.new()
 var rendering := true
 const SURFACE := 0.022
 
@@ -23,7 +24,7 @@ func _ready() -> void:
 	page.changed.connect(refresh)
 	page.switch_pressed.connect(func(index): switch_pressed.emit(index))
 	
-	var material := StandardMaterial3D.new()
+	material.disable_fog = true
 	material.albedo_texture = target.get_texture()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR

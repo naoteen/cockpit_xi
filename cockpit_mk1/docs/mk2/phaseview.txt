@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS coast two feet (-0.000038, 7.039997, -0.000008)
+PASS cold start and bus 
+PASS airbrake MFD 
+PASS crouch 
+PASS two battery shots 
+PASS beam battery drain 1715277.77777782
+PASS airborne 0.48109769821167
+PASS hover 1.53093194961548
+PASS leg FCS 
+PASS landed (0.393403, 7.020927, 0.000078)
+PASS detached shell 
+PASS fault annunciation 
+MK2 FAILURES 0

@@ -1,0 +1,33 @@
+{
+  "rate":48000, "seed":4271,
+  "bus_db":{"Ambience":-12,"Propulsion":-10,"Mechanical":-9,"UI":-12,"Info":-8,"Alert":-3},
+  "repeat":{"urgent_notice":1.2,"system_warning":2.0},
+  "cues":{
+    "info_popup":{"bus":"Info","hz":[668,668,668],"step":0.22,"duration":0.115,"harmonics":[1,0,0.18,0,0.04],"peak":-12,"body":0.26,"roughness":0.08},
+    "contact_acquired":{"bus":"Info","hz":[306],"duration":0.56,"harmonics":[1,0,0.25,0,0.08],"am":5.5,"peak":-13,"body":0.44,"roughness":0.17},
+    "system_warning":{"bus":"Alert","hz":[594,416,594,491,594,416,491,594],"duration":0.093,"harmonics":[1,0.03,0.2,0,0.07],"peak":-11,"body":0.55,"roughness":0.3,"drive":1.12},
+    "urgent_notice":{"bus":"Alert","hz":[513,513,513,513],"duration":0.106,"step":0.202,"harmonics":[1,0,0.12,0.07,0.05],"peak":-10,"body":0.66,"roughness":0.38,"drive":1.1},
+    "caution":{"bus":"Alert","hz":[442],"duration":0.155,"harmonics":[1,0,0.09],"peak":-13,"body":0.38,"roughness":0.2},
+    "cabin_electric_loop":{"bus":"Ambience","partials":[[59,0.75],[60.625,0.24],[119,0.33],[174.5,0.1]],"noise":[35,158,0.73],"am":0.375,"duration":8,"loop":true,"peak":-9,"drive":1.1},
+    "cabin_fan_loop":{"bus":"Ambience","partials":[[164,0.056],[168.25,0.036],[402,0.014]],"noise":[80,650,1],"am":0.25,"duration":8,"loop":true,"peak":-9},
+    "generator_loop":{"bus":"Ambience","partials":[[46,0.5],[73,0.61],[75.375,0.32],[143,0.26],[223,0.13],[293,0.06]],"noise":[35,250,1.09],"am":0.625,"duration":8,"loop":true,"peak":-8,"drive":1.22},
+    "propulsion_loop":{"bus":"Propulsion","partials":[[48,0.67],[51.5,0.22],[82,0.39],[118,0.33],[165,0.18],[241,0.1]],"noise":[32,155,1.45],"am":0.5,"duration":8,"loop":true,"peak":-6.8,"air":[135,710,0.41],"drive":1.36},
+    "system_transition":{"bus":"UI","hz":[348],"end":487,"duration":0.26,"peak":-16,"body":0.3,"roughness":0.12},
+    "ui_click":{"bus":"UI","partials":[[661,0.2],[172,0.5]],"noise":[240,1900,1],"duration":0.035,"decay":86,"peak":-12},
+    "ui_accept":{"bus":"UI","hz":[515],"duration":0.08,"peak":-12,"body":0.24,"roughness":0.06},
+    "ui_reject":{"bus":"UI","hz":[296],"end":143,"duration":0.145,"peak":-12,"body":0.4,"roughness":0.19},
+    "mode_change":{"bus":"UI","hz":[383,532],"duration":0.078,"step":0.108,"peak":-14,"body":0.26,"roughness":0.08},
+    "generator_start":{"bus":"Mechanical","partials":[[38,0.48],[40,0.17],[77,0.2]],"noise":[43,420,0.8],"sweep":65,"duration":1.5,"peak":-8},
+    "gear_move":{"bus":"Mechanical","partials":[[87,0.46],[92,0.18],[175,0.22],[371,0.13]],"noise":[78,525,0.9],"duration":1,"loop":true,"peak":-11},
+    "gear_stop":{"bus":"Mechanical","partials":[[132,0.4]],"noise":[80,920,1],"duration":0.12,"decay":30,"peak":-9},
+    "contact":{"bus":"Mechanical","partials":[[85,0.68]],"noise":[70,1200,1],"duration":0.195,"decay":19,"peak":-8},
+    "impact":{"bus":"Mechanical","partials":[[61,0.54],[131,0.45]],"noise":[65,1800,1],"duration":0.37,"decay":13,"peak":-7},
+    "shot":{"bus":"Mechanical","duration":0.186,"peak":-7.3,"layers":[{"delay":0,"noise":[570,7400,2.1],"decay":225},{"delay":0.001,"noise":[85,1650,1.55],"decay":54},{"delay":0.002,"noise":[40,260,0.95],"partials":[[141,0.88],[82,0.94],[223,0.26]],"sweep":-530,"decay":32},{"delay":0.019,"noise":[420,3900,0.84],"partials":[[743,0.14],[1287,0.08]],"decay":164},{"delay":0.041,"noise":[170,2100,0.56],"partials":[[318,0.18],[632,0.075]],"decay":110},{"delay":0.029,"noise":[52,770,0.59],"partials":[[61,0.23],[93,0.16]],"decay":22}],"drive":1.46},
+    "beam_charge":{"bus":"Mechanical","duration":0.66,"peak":-14,"layers":[{"delay":0,"noise":[43,570,0.35],"partials":[[59,0.38],[62,0.22],[104,0.26]],"sweep":188,"decay":0},{"delay":0.41,"noise":[120,1550,0.29],"partials":[[217,0.08]],"sweep":350,"decay":0}],"drive":1.52},
+    "beam_pulse":{"bus":"Mechanical","duration":0.82,"peak":-7,"layers":[{"delay":0,"noise":[1700,8200,1.6],"partials":[],"sweep":0,"decay":54},{"delay":0,"noise":[68,930,1.26],"partials":[[97,0.74],[133,0.22]],"sweep":-250,"decay":7},{"delay":0.063,"noise":[50,7100,1.18],"partials":[[530,0.17],[565,0.08]],"sweep":-875,"decay":7.7},{"delay":0.114,"noise":[27,164,0.9],"partials":[[56,0.36]],"sweep":-27,"decay":5.2}],"drive":1.52},
+    "beam_cut":{"bus":"Mechanical","duration":0.61,"peak":-10,"layers":[{"delay":0,"noise":[410,7900,1.6],"partials":[[820,0.15],[1143,0.18]],"sweep":-1140,"decay":9},{"delay":0.032,"noise":[130,1300,0.8],"partials":[],"sweep":0,"decay":5},{"delay":0.15,"noise":[2780,9400,1.32],"partials":[],"sweep":0,"decay":21},{"delay":0.22,"noise":[260,3800,0.82],"partials":[],"sweep":0,"decay":15}],"drive":1.52},
+    "beam_break":{"bus":"Mechanical","duration":0.53,"peak":-9,"layers":[{"delay":0,"noise":[100,1700,1.2],"partials":[[122,0.6]],"sweep":-133,"decay":13},{"delay":0.037,"noise":[830,5800,1.34],"partials":[[335,0.3],[931,0.11]],"sweep":-222,"decay":20},{"delay":0.114,"noise":[45,320,1.1],"partials":[],"sweep":0,"decay":8}],"drive":1.52},
+    "beam_vent":{"bus":"Mechanical","duration":1.06,"peak":-14,"layers":[{"delay":0,"noise":[140,2650,1.12],"partials":[[411,0.11]],"sweep":-315,"decay":3.6},{"delay":0.075,"noise":[51,570,0.64],"partials":[[109,0.23]],"sweep":-92,"decay":2.8}],"drive":1.52},
+    "beam_blast":{"bus":"Mechanical","duration":2.1,"peak":-6.65,"layers":[{"delay":0,"noise":[520,4200,1.5],"partials":[],"sweep":0,"decay":17},{"delay":0.01,"noise":[42,660,1.93],"partials":[[85,0.75]],"sweep":-124,"decay":6},{"delay":0.051,"noise":[22,136,1.46],"partials":[[47,0.26]],"sweep":-18,"decay":2.8},{"delay":0.22,"noise":[70,1070,1.72],"partials":[],"sweep":0,"decay":5},{"delay":0.37,"noise":[38,220,1.54],"partials":[],"sweep":0,"decay":3.1},{"delay":0.61,"noise":[26,451,0.72],"partials":[],"sweep":0,"decay":2.3}],"drive":1.52}
+  }
+}

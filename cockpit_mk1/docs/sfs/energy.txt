@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS C06 coast { "type": "coast", "seconds": 29.083333333333, "end_speed": 19.997371673584, "m": 807.940307617188, "dh": -1.08702850341797, "bus_j": 37428774.7521305, "actuator_j": 2573.40693581358, "heat_j": 11210328.054154, "env_j": 32717319.9469805 }
+PASS C06 spoiler { "type": "spoiler", "seconds": 4.88333333333332, "end_speed": 19.9792766571045, "m": 140.01953125, "dh": -0.90673828125, "bus_j": 6104456.1858174, "actuator_j": 14745.5376644882, "heat_j": 1860343.12146469, "env_j": 10240911.981523 }
+PASS C06 reverse { "type": "reverse", "seconds": 5.51666666666665, "end_speed": 19.9574451446533, "m": 165.425155639648, "dh": -0.95016479492188, "bus_j": 9512600.36944325, "actuator_j": 2891484.74684027, "heat_j": 3525435.27028969, "env_j": 12003633.3586966 }
+PASS active cost 
+MK2 FAILURES 0

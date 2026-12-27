@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cold GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+rise LOW SPEED xyz (0.0, 27.74344, 0.0) v (0.0, 5.985312, 0.0) deg (0.0, 0.0, 0.0) fan 95167 wing 0 W 2492311 K 303.3
+level HOVER xyz (0.0, 31.26957, 0.0) v (0.0, 0.000074, 0.0) deg (0.0, 0.0, 0.0) fan 94930 wing 0 W 1809719 K 308.0
+translate HOVER xyz (0.0, 31.27527, -10.71959) v (0.0, 0.000107, -3.489424) deg (0.0, 0.0, 0.0) fan 94510 wing 419 W 1805909 K 311.8
+PASS slow vector (0.0, 0.000107, -3.489424)
+damp HOVER xyz (0.0, 31.26956, -13.95048) v (0.0, -0.00005, -0.028926) deg (0.0, 0.0, 0.0) fan 94934 wing 0 W 1820446 K 314.3
+PASS settle to hover (0.0, -0.00005, -0.028926)
+translate HOVER xyz (0.0, 31.26956, -3.262808) v (0.0, -0.0, 3.49252) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1812800 K 317.3
+PASS slow vector (0.0, -0.0, 3.49252)
+damp HOVER xyz (0.0, 31.26956, -0.023883) v (0.0, -0.0, 0.029077) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1820447 K 319.2
+PASS settle to hover (0.0, -0.0, 0.029077)
+translate HOVER xyz (-10.72679, 31.26956, -0.001346) v (-3.492604, -0.0, 0.000027) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1813037 K 321.4
+PASS slow vector (-3.492604, -0.0, 0.000027)
+damp HOVER xyz (-13.96582, 31.26956, -0.001325) v (-0.029078, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1820976 K 322.7
+PASS settle to hover (-0.029078, -0.0, 0.0)
+translate HOVER xyz (-3.278356, 31.26956, -0.001325) v (3.492519, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1813588 K 323.9
+PASS slow vector (3.492519, -0.0, 0.0)
+damp HOVER xyz (-0.039432, 31.26956, -0.001325) v (0.029077, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1821380 K 324.7
+PASS settle to hover (0.029077, -0.0, 0.0)
+translate HOVER xyz (7.573773, 31.2724, -7.592078) v (2.468574, 0.000052, -2.468547) deg (0.0, 0.0, 0.0) fan 94721 wing 210 W 1810384 K 325.4
+PASS slow vector (2.468574, 0.000052, -2.468547)
+damp HOVER xyz (9.861287, 31.26955, -9.879578) v (0.020509, -0.000025, -0.020508) deg (0.0, 0.0, 0.0) fan 94933 wing 0 W 1821606 K 325.8
+PASS settle to hover (0.020509, -0.000025, -0.020508)
+PASS partial RT 0.50588232278824
+RT TRANSITION xyz (9.879829, 31.49055, -38.53743) v (0.000058, 0.364096, -32.93535) deg (0.001834, -0.000002, -0.0) fan 63157 wing 35174 W 12739810 K 326.0
+PASS full and latch 1.0
+acceleration CRUISE xyz (9.879848, 32.34508, -428.3838) v (0.000015, -0.047655, -118.3342) deg (-0.007184, -0.000007, 0.0) fan 17936 wing 77056 W 32267497 K 328.3
+PASS full forward acceleration m/s^2 17.0797737121582
+cruise [(0.000026, -0.000195, -214.9798), 30.0616767883301, "CRUISE", 55336678.0664272, 340.908548169419, 73960.2422064219, 199789.421875]
+PASS sustained cruise drift m 1.07471466064453
+PASS BATT J, discharge W, peak K, error W [85000000.0, 0.0, 340.91013749917, 0.00000001303852]
+LT GLIDE xyz (9.879848, 32.26178, -13206.57) v (0.000022, 0.000186, -176.9579) deg (-0.000943, -0.000007, 0.0) fan 20954 wing 73980 W 955038 K 340.9
+PASS LT stops at idle 
+spoilers LOW SPEED xyz (9.879848, 31.47928, -13615.52) v (0.000002, -0.085249, -15.72297) deg (-0.002132, -0.000007, -0.0) fan 86502 wing 8746 W 2210096 K 340.9
+PASS return from cruise (0.000002, -0.085249, -15.72297)
+MK2 FAILURES 0

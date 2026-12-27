@@ -1,0 +1,38 @@
+[
+  {
+    "capture_loss_j": 0.0000112905384138193,
+    "cause": "GROUND CLAMP",
+    "event_id": 1,
+    "part_id": "DECK",
+    "sim_time": 1.98333333333333,
+    "transition": "MS LOCK"
+  },
+  {
+    "cause": "MS CONTROL",
+    "event_id": 2,
+    "part_id": "DECK",
+    "sim_time": 1.98333333333333,
+    "transition": "MS LOCK"
+  },
+  {
+    "cause": "SFS CONTROL",
+    "event_id": 3,
+    "part_id": "DECK",
+    "sim_time": 5.41666666666665,
+    "transition": "MS LOCK"
+  },
+  {
+    "cause": "SEPARATE",
+    "error": {
+      "de": 0.0000284869456663728,
+      "dl": 0.225449204444885,
+      "dp": 0.0000363815743185114,
+      "rate": "(0.000003, 0.068733, -0.000004)",
+      "speed": "(0.000012, -0.000417, -0.000015)"
+    },
+    "event_id": 4,
+    "part_id": "DECK",
+    "sim_time": 18.0666666666669,
+    "transition": "RELEASED"
+  }
+]

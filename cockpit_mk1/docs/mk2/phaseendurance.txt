@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 250s hold 0.00014114379883
+PASS hover to sag [s,J,K,W] [277.916666666667, 642819.370061669, 356.471637665389, 1026997.71875]
+PASS generator alone descends [(0.0, -6.561054, 0.0), 0.0]
+PASS lateral trim [m/s,N,W] [0.78126335144043, (4499.998, 0.0, 0.0), 125749.269031059]
+PASS forward vs lateral (0.083892, -0.000001, -16.27426)
+PASS attitude under braking (-0.0, 0.364891, -0.0)
+MK2 FAILURES 0

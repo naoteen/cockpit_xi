@@ -1,0 +1,42 @@
+{
+  "id": "TERN-MK2",
+  "gravity": 9.81,
+  "generator_w": 2370000,
+  "max_charge_w": 2350000,
+  "max_discharge_w": 3800000,
+  "battery_j": 145000000,
+  "eta": 0.96,
+  "ambient_k": 295,
+  "buffer_j": 2500000,
+  "thrust_tau_s": 0.135,
+  "force_n": [
+    4500,
+    171000,
+    95000
+  ],
+  "down_n": 12000,
+  "torque_nm": [
+    74000,
+    60000,
+    74000
+  ],
+  "overhead": 27,
+  "conversion": 0.82,
+  "drag": 15,
+  "brake": 72,
+  "priority": [
+    "avionics",
+    "starter",
+    "pump",
+    "attitude",
+    "legs",
+    "brake",
+    "dummy",
+    "thrust"
+  ],
+  "shot_j": 950000,
+  "reverse_n": 18000,
+  "fcs_n": 23000,
+  "radiator_w_k": 39000,
+  "jet_cooling_w_k": 9800
+}

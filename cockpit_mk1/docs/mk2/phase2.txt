@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS E01 full 
+PASS E01 empty 
+PASS onboard recovery [W] [2350000.0, 2362650.0]
+PASS two shots, third rejected 
+PASS pulse and propulsion share output [W] [3800000.0, 0.00000000139698, 0.0]
+PASS E02 jet { "force": (1500.0, 0.0, 0.0), "torque": (0.0, 0.0, 0.0), "w": 40500.0, "work": 0.0, "heat": 11340.0, "env": 29160.0 }
+PASS E02 jet { "force": (1500.0, 0.0, 0.0), "torque": (0.0, 0.0, 0.0), "w": 77085.3658536585, "work": 30000.0, "heat": 14105.8536585366, "env": 32979.5121951219 }
+PASS E02 jet { "force": (1500.0, 0.0, 0.0), "torque": (0.0, 0.0, 0.0), "w": 40500.0, "work": -30000.0, "heat": 16140.0, "env": 54360.0 }
+PASS E02 off 
+PASS E04 stationary opening 
+PASS E04 negative drag 0.0
+free fall 60 Hz dE J -17295.8688967898
+free fall 120 Hz dE J -8748.92541790009
+PASS E03 E11 gravity convergence [0.00826553701725, 0.00416353886042]
+PASS E06 20 to 10 { "mode": "COAST", "time": 35.9284464188037, "distance": 498.067515337643, "actuator_j": 0.0, "heat_j": 1561405.94846299, "env_j": 1598180.67082791, "peak_k": 295.518693124608, "potential_j": 0, "source_j": 27641994.8471961, "residual_j": 0.00000000001761 }
+PASS E06 20 to 10 { "mode": "BRAKE", "time": 6.55094261069429, "distance": 92.9238856119091, "actuator_j": 6800.0, "heat_j": 724876.877021139, "env_j": 1599427.71829189, "peak_k": 295.240636336378, "potential_j": 0, "source_j": 15484199.5591569, "residual_j": 0.00000000002037 }
+PASS E06 20 to 10 { "mode": "REVERSE", "time": 5.12705267416548, "distance": 76.4921102408803, "actuator_j": 2430103.66245609, "heat_j": 1348261.41570666, "env_j": 3152009.49615198, "peak_k": 309.160446616592, "potential_j": 0, "source_j": 12151114.8377722, "residual_j": 0.00000000009773 }
+PASS E05 E06 coast / brake / reverse 
+PASS E07 supply and trip [43420.3703703704, 166787.90625, 0.0]
+PASS E12 competing load 128050.0
+PASS E05 E13 no hidden lift 
+PASS E01 E07 finite static thrust [seconds above weight, final N, battery J, max bus error W] [47.1666666666667, 87309.2592592593, 0.0, 0.00000027893111]
+PASS E08 pump and heat [343.778444660805, 399.59724316617, -0.00000026024645]
+PASS E08 recovery below hysteresis 295.677318079628
+PASS E09 SFS aero { "lift": (0.0, 97200.0, 0.0), "drag": (0.0, 0.0, 24462.0) }
+PASS E10 reserved mounts { "FOOT_L": { "mount": (-1.26, -7.039999, -0.24), "valid": true, "limit_n": 140000.0, "event": "FIXED_SETUP", "estimated_n": 0.0 }, "FOOT_R": { "mount": (1.26, -7.039999, -0.24), "valid": true, "limit_n": 140000.0, "event": "FIXED_SETUP", "estimated_n": 0.0 } }
+PASS E09 lift decreases at lower speed 
+PASS E09 brake reduces subsequent lift [(0.0, 0.0, -28.42935), (0.0, 0.0, -38.42125)]
+PASS E10 fixed no aero { "mass": 15882.0, "com": (0.0, -3.548299, 0.132696), "tensor": [X: (262457.9, -0.000854, 0.000031), Y: (-0.000854, 157335.9, -10905.98), Z: (0.000031, -10905.98, 283099.4)], "diag": (262457.9, 157335.9, 283099.4), "off_diag": (-0.000854, 0.000031, -10905.98), "error_ratio": 0.03697240034239 }
+PASS E10 Jolt acceleration and drag (0.0, -11.93581, -6.458995)
+flight Hz 60 position (0.0, 136.5506, -23.62749) velocity (0.0, -10.89079, -10.62366) error J 2798.27137212193 fraction 0.00039694185424
+PASS E05 E11 unpowered coast and free descent 
+MK2 FAILURES 0

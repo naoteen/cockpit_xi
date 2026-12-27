@@ -1,0 +1,153 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS F05 stable tripod (0.00001, 1.649997, 0.000031) feet=3
+PASS F05 gear lock
+PASS F01 cold and dark
+PASS F02 invalid order
+PASS F01 starter delay
+PASS F02 no main bus
+PASS F02 pump off
+PASS F01 ready
+PASS F03 lift 7.79m
+PASS F05 retract command
+PASS F03 forward (0.00069, 11.09779, -16.5977), gear up
+PASS F03 yaw -59.33 deg
+PASS F09 ALT HOLD available
+PASS F09 hover 9.39m
+PASS F03 touchdown (-0.251547, 1.649992, -33.31817) feet=3
+PASS F09 manual and disarm
+PASS F03 take off again 5.19m
+PASS F02 airborne interlock
+PASS F04 rated lift and charged watts
+PASS F09 coordinate roundtrip
+PASS F09 attitude hold
+PASS F09 pitch overrides hold
+PASS F08 invalid AGL
+PASS F08 gear jam
+PASS F04/F08 supply derate 8872.4 N, vy=-0.56
+PASS F08 ACK does not repair
+PASS F05 low gear warning before impact
+PASS F05 belly contact is damage
+PASS F01 shutdown
+PASS F07 balance 0.000000 W / 0.000000 J
+PASS F06/F08 pump delta at 40s 15.98 K
+PASS F06 hot / derate / trip / hysteresis
+PASS F06 cooled, remains disarmed
+PASS F07 depleted battery
+PASS F04 finite spool, nozzle fault
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS MK3 cockpit and audio
+PASS MK3 chase camera and GLB
+PASS HUD shell cull and three displays
+PASS HUD MFD targets are 2D only
+PASS INPUT reticle active on cold entry
+PASS INPUT aim click does not operate console
+PASS INPUT right hold exposes ordinary pointer
+PASS MK3 panel click / snapshot
+PASS MK3 key and generator sound state
+PASS HUD cross-screen release does not operate either switch
+PASS HUD POWER and STATUS clicks
+PASS HUD cold start through separate battery switch and MFDs
+PASS HUD MAIN page is independent
+PASS HUD existing hold interlock rejects at ground
+PASS HUD console toggles only the fixed coordinate grid
+PASS HUD console enables IR and white-hot training objects
+PASS HUD console restores visible imagery and toggleable coordinate ticks
+PASS INPUT releasing hold restores aim without toggling
+PASS INPUT right click toggles view on
+PASS INPUT hold restores captured view, ignoring console motion
+PASS INPUT second right click toggles view off
+PASS HUD rear view separates camera and nose
+PASS HUD camera input leaves flight controls untouched
+PASS MK3 pause suspends physics
+PASS MK3 resume
+PASS F09 reject holds on ground
+PASS MK3 joypad binding
+PASS MK3 input release and hover
+PASS F05 powered moving collider
+PASS MK3 approach B (0.001022, 11.02856, -153.4874)
+PASS MK3 B pad confirmed using contact
+PASS MK3 panel confirms landing gear
+PASS MK3 keyboard shutdown
+PASS HUD screens off after shutdown
+PASS HUD physical battery restores screens
+PASS MK3 last switch cue finished
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS HUD isolated preview data
+PASS HUD registered pad projected in front
+PASS HUD world ticks visibly translate at fixed map coordinates
+PASS HUD parallel movement preserves angular attitude reference
+PASS HUD reticle has three joined Y arms
+PASS HUD repeated ruler notches scroll and wrap with world travel
+PASS HUD pad outside field of view
+PASS AR rear hemisphere has fixed horizon geometry
+PASS HUD rear view hides pad and stops updating MFD targets
+PASS HUD horizon moves with gaze independently of measured pitch
+PASS HUD console occlusion
+PASS HUD hides a pad behind range collision geometry
+PASS HUD restores pad after obstruction is removed
+PASS HUD projects only registered pads
+PASS HUD expired observation hidden
+PASS HUD night preset is presentation only
+Coast / trees 169918 / grid 1025 / sea -6.0
+PASS ART both facility designs use the same collision positions and sizes
+PASS ART facility uses normal and baked AO maps and one shadow-casting light
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS TRAIN disabled on entry
+PASS TRAIN centre console page
+PASS TRAIN interval and speed console controls
+PASS TRAIN initial locked phase and cue
+PASS TRAIN lock is on loaded ground rail
+PASS TRAIN both launcher pairs fixed on ground
+PASS TRAIN warning anchors stay fixed on aircraft HUD in all views
+PASS TRAIN warnings point along the sphere toward offscreen missiles
+PASS TRAIN two targets launch after lock
+PASS TRAIN lock warning continues on the launched missiles
+PASS TRAIN interval schedules next wave
+PASS TRAIN lock and launch tones differ
+PASS TRAIN targets begin with gradual exhaust acceleration
+PASS TRAIN momentum and thrust produce a curved approach
+PASS TRAIN rises from launcher under thrust
+PASS TRAIN loft transitions to fast descent
+PASS TRAIN radar samples every 0.1 seconds
+PASS TRAIN display uses a fresh sensor sample every 0.1 seconds
+PASS TRAIN square holds the same world position between samples
+PASS TRAIN marker jumps at the next display interval
+PASS TRAIN aiming cursor follows sight ray offset=0.000 px
+PASS TRAIN launch alert intensifies
+PASS TRAIN discrete round travels before impact
+PASS TRAIN single warning remains after one intercept
+PASS TRAIN held trigger fires several visible rounds
+PASS TRAIN warnings clear after both targets are intercepted
+PASS TRAIN no propulsion arming or power mutation
+PASS TRAIN stop clears simulated targets and warnings
+PASS TRAIN missile blast strongly displaces and rotates ship
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS AV 26 PCM streams, loop samples and six routed buses
+PASS AV debug coordinates independent from grid
+PASS AV HUD DUSK independent of DAY
+PASS AV DUSK keeps fixed pose
+PASS AV coordinates selectable
+PASS AV same event ID on HUD, MFD and sound
+PASS AV duplicate event ID ignored
+PASS AV repeated observations do not replay
+PASS AV warning repeats on scheduler only
+PASS AV urgent preempts equipment
+PASS AV unacknowledged equipment returns
+PASS AV ACK silences but keeps fault
+PASS AV no repeat after ACK
+PASS AV new warning after ACK
+PASS AV recurrence gets fresh ID
+PASS AV ACK does not mute training
+PASS AV blackout silences and clears controls
+PASS AV restored preview isolated from plant and ACK retained
+PASS AV starter and gear active
+PASS AV failed start, gear stop and cooling stop
+PASS AV bus mute preserves warning
+TESTS PASSED: 139/139

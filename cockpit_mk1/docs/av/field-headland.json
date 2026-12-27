@@ -1,0 +1,194 @@
+{
+  "airframe": "[X: (0.991197, 0.0, -0.132398), Y: (-0.026905, 0.979135, -0.201424), Z: (0.129636, 0.203213, 0.970515), O: (222.0, 58.0, 116.0)]",
+  "engine": "4.8-stable (official)",
+  "eye": "[X: (0.991197, 0.0, -0.132398), Y: (-0.026905, 0.979135, -0.201424), Z: (0.129636, 0.203213, 0.970515), O: (221.9083, 58.28524, 115.3137)]",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "ir": false,
+  "preset": "headland",
+  "renderer": "gl_compatibility",
+  "revision": "26c15e2ff2333923d3c044da628ce12bd913ffb7 + worktree field",
+  "settings": {
+    "coordinates": false,
+    "deadzone": 0.16,
+    "fov": 60.0,
+    "fullscreen": false,
+    "gain": 1.0,
+    "guides": true,
+    "hd": false,
+    "hud_brightness": 1.0,
+    "master": 1.0,
+    "mfd_brightness": 1.0,
+    "seams": false,
+    "style": 0,
+    "ui": 0.68,
+    "volume": 0.68,
+    "warning": 0.68,
+    "world": 0
+  },
+  "size": "(1280, 720)",
+  "snapshot": {
+    "alarms": [],
+    "frame": "godot_y_up_body_minus_z_forward",
+    "indications": {
+      "alert": 0,
+      "audible": 0,
+      "contact": false,
+      "gear": "UP",
+      "gen": "ONLINE",
+      "ground": false,
+      "limit": "NORMAL",
+      "live": true,
+      "mode": "MANUAL ASSIST",
+      "support": 0
+    },
+    "observation_id": "preview-headland",
+    "sensors": {
+      "altitude_agl": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": true,
+        "value": 62.35
+      },
+      "altitude_ref": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": false,
+        "value": null
+      },
+      "battery_soc": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": true,
+        "value": 0.86
+      },
+      "charge": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": true,
+        "value": 3500.0
+      },
+      "climb": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": true,
+        "value": 0.1
+      },
+      "drive": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": true,
+        "value": 158500.0
+      },
+      "drive_temperature": {
+        "sample_time_s": 0.0,
+        "unit": "K",
+        "valid": true,
+        "value": 331.45
+      },
+      "east": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": true,
+        "value": 222.0
+      },
+      "forward": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": true,
+        "value": 15.6
+      },
+      "gear_extension": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": true,
+        "value": 0.0
+      },
+      "generator": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": true,
+        "value": 167600.0
+      },
+      "generator_rating": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": true,
+        "value": 255000.0
+      },
+      "heading": {
+        "sample_time_s": 0.0,
+        "unit": "deg",
+        "valid": true,
+        "value": 352.391807556152
+      },
+      "lateral": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": true,
+        "value": 0.3
+      },
+      "lift": {
+        "sample_time_s": 0.0,
+        "unit": "N",
+        "valid": true,
+        "value": 12100.0
+      },
+      "load": {
+        "sample_time_s": 0.0,
+        "unit": "W",
+        "valid": true,
+        "value": 164100.0
+      },
+      "north": {
+        "sample_time_s": 0.0,
+        "unit": "m",
+        "valid": true,
+        "value": -116.0
+      },
+      "pitch": {
+        "sample_time_s": 0.0,
+        "unit": "deg",
+        "valid": true,
+        "value": -11.7248802185059
+      },
+      "pump": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": true,
+        "value": 0.64
+      },
+      "requested_lift": {
+        "sample_time_s": 0.0,
+        "unit": "N",
+        "valid": true,
+        "value": 12340.0
+      },
+      "roll": {
+        "sample_time_s": 0.0,
+        "unit": "deg",
+        "valid": true,
+        "value": 0.0
+      },
+      "speed": {
+        "sample_time_s": 0.0,
+        "unit": "m/s",
+        "valid": true,
+        "value": 15.6
+      },
+      "startup": {
+        "sample_time_s": 0.0,
+        "unit": "1",
+        "valid": true,
+        "value": 1.0
+      }
+    },
+    "sim_time_s": 0.0,
+    "switches": {
+      "arm": true,
+      "battery": true,
+      "bus": true,
+      "cooling": "AUTO",
+      "gear_down": false
+    }
+  }
+}

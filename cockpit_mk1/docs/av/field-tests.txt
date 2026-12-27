@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+Surface (0.0, 0.0, 0.0) = 0.0 AGL 9.99999961853027
+Surface (0.0, 0.0, -160.0) = 0.0 AGL 9.99999961853027
+Surface (-400.0, 0.0, -220.0) = 146.2578125 AGL 9.99999389648437
+Surface (401.0, 0.0, 42.0) = -6.0 AGL 10.0000000953674
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+Scenic preview coast / restored readings true
+Coast samples 535 maximum error 0.00015759468079 PASS true

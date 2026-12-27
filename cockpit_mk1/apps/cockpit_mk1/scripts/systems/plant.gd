@@ -1,6 +1,7 @@
 extends RefCounted
 
 # All rates are watts. Storage is integrated in joules. Temperature is in K.
+const WARNINGS := ["IMPACT","GEN FAULT","HEAT TRIP","DERATE","PWR LIMIT","GEAR JAM"]
 const START_S := 2.6
 const INSTRUMENT_W := 650.0
 const STARTER_W := 12000.0
@@ -182,7 +183,7 @@ func severity(unconfirmed := false) -> int:
 	var level := 0
 	for code in alarms:
 		if not unconfirmed or code not in acknowledged:
-			if code in ["IMPACT","GEN FAULT","HEAT TRIP","DERATE","PWR LIMIT","GEAR JAM"]:
+			if code in WARNINGS:
 				return 2
 			level = 1
 	return level

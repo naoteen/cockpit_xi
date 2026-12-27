@@ -1,3 +1,21 @@
+# REV3　機体と接触形状
+
+[機外 SFS](sfs/deck.png) · [固定荷重](sfs/loaded-deck.png) · [MS搭載](sfs/carried.png) · [MS正面](sfs/heavy-front.png) · [側面](sfs/heavy-side.png) · [背面](sfs/heavy-rear.png) · [離地](sfs/heavy-lift.png) · [慣性飛翔](sfs/heavy-coast.png) · [着地](sfs/heavy-touchdown.png)
+
+- [SFS組立表](../apps/cockpit_mk1/config/airframes/sfs.json)。中央DECK 7.4×13 m、上面Y=0.66 m。WING左右端間の判定幅22.8 m、眼点(0,0.63,−7.6) m、地上原点高2.20 m。THR_L/R は前後のダクトを左右ごとに集約し、CRUISEは後部推進器の合力。左右AIRBRAKEは取付端まわりに開く。GEAR_L/R/N は脚移動1.32 m、全行程2.45秒。甲板上の固定点は x=−2.830287 / 2.869713、z=−2.606107 / 2.493893 m。表示帯は許容範囲の目印。質量9,677 kg、対角慣性近似の誤差ノルム比0.75%。
+- [MS組立表](../apps/cockpit_mk1/config/airframes/heavy.json)。13,108 kg、重心(−0.020,−0.837,0.269) m。慣性対角 (66688,72819,70225) kg m²、非対角省略比2.78%。立位原点高4.65 m、眼点(0,0.63,−1.4) m。胴体の上部に固定ビーム、回転銃身型の機銃、光学センサーを搭載。四脚の固定梁、伸縮支柱、傾斜追従する足裏を個別メッシュにした。足裏の寸法は各1.42×1.62 m、中心間隔は左右5.70 m・前後5.10 m。足裏の荷重は中心の接触点で近似。可動部の慣性変化は省略。
+- Blender 5.3.1 で以下を実行し、Godotで再インポート。外装は可視部品ID別のメッシュ。組立表の親子関係から取付原点を計算し、GLB内は個別操作用に平坦化している。制動面、脚、推力灯は実状態に追従。ダクト内のブレードは静止造形。
+
+~~~powershell
+$tools=Get-Content tools.local.json -Raw -Encoding UTF8 | ConvertFrom-Json
+& $tools.blender --background --factory-startup --python tools/mk2_airframe.py -- --sfs
+& $tools.blender --background --factory-startup --python tools/mk2_airframe.py -- --heavy
+& $tools.godot --headless --path apps/cockpit_mk1 --import
+~~~
+
+---
+以下は旧滞空型の構成。
+
 # Mk.II の外装と支持機構
 
 [立位](mk2/standing.png) · [側面](mk2/side.png) · [背面](mk2/rear.png) · [屈伸](mk2/crouch.png) · [脚噴射](mk2/trim.png) · [離地](mk2/airborne.png) · [分離](mk2/release.png)

@@ -145,7 +145,7 @@ func update(obs: Dictionary,delta: float) -> void:
 		return
 	if i.gen!="STARTING":
 		silence("generator_start")
-	if i.gear in ["EXT","RET"] or (obs.has("mk2") and (obs.mk2.power.legs>0 or obs.mk2.power.brake>0)):
+	if i.gear in ["EXT","RET"] or (obs.has("sfs") and obs.sfs.power.brake>3000) or (obs.has("mk2") and (obs.mk2.power.legs>0 or obs.mk2.power.brake>0)):
 		if not playing("gear_move"):
 			play_once("gear_move",0.48)
 	else:
@@ -162,7 +162,10 @@ func update(obs: Dictionary,delta: float) -> void:
 	var thrust := clampf(s.drive.value/rated_power,0,1)
 	var gen := clampf(s.generator.value/rated_power,0,1)
 	continuous("cabin_electric_loop",0.41,1,delta)
-	continuous("cabin_fan_loop",0.48*s.pump.value,0.90+0.16*s.pump.value,delta)
+	var slip:=clampf(obs.sfs.tas/85.0,0,1) if obs.has("sfs") else 0.0
+	continuous("cabin_fan_loop",0.48*s.pump.value+0.32*slip,0.90+0.16*s.pump.value+0.38*slip,delta)
+	if obs.has("sfs"):
+		thrust=clampf(0.55*thrust+0.45*(s.lift.value/180000.0+absf(obs.sfs.fwd_n)/60000.0),0,1)
 	continuous("generator_loop",0.42+gen*0.26 if i.gen=="ONLINE" else 0.0,0.93+gen*0.17,delta)
 	continuous("propulsion_loop",0.86*pow(thrust,0.6),0.85+0.33*thrust,delta)
 	measure()

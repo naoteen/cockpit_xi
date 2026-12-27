@@ -6,7 +6,7 @@ signal changed
 const Data = preload("res://scripts/ui/display_data.gd")
 const PAGES := [["ELEC","PROP"],["FLIGHT","SYSTEMS","LAND","TRAIN","DISPLAY"],["THERMAL","GEAR","ALERT"]]
 const TITLES := ["POWER","MAIN","STATUS"]
-const LABELS := {0:"BATT",1:"GEN",2:"MAIN BUS",3:"COOL",4:"ARM",5:"GEAR",6:"ALT HOLD",7:"ATT HOLD",8:"ACK",20:"START / STOP",21:"INTERVAL −",22:"INTERVAL +",23:"SPEED −",24:"SPEED +",25:"GRID",26:"IR",27:"COORD",28:"NEXT",29:"D-07"}
+const LABELS := {0:"BATT",1:"GEN",2:"MAIN BUS",3:"COOL",4:"ARM",5:"GEAR",6:"ALT HOLD",7:"ATT HOLD",8:"ACK",20:"START / STOP",21:"INTERVAL −",22:"INTERVAL +",23:"SPEED −",24:"SPEED +",25:"GRID",26:"IR",27:"COORD",35:"FLARE",30:"V/S ASSIST",31:"IDLE",32:"REVERSE",33:"TRIM −",34:"TRIM +",28:"NEXT",29:"D-07"}
 const ACTIONS := [[[0,1,2],[4]],[[6,7],[],[5,6],[20,21,22,23,24],[25,26,27]],[[3],[5],[8]]]
 const V = preload("res://scripts/ui/visual_profile.gd")
 const PAPER := V.TEXT
@@ -46,6 +46,7 @@ func _ready() -> void:
 	update_controls()
 
 func pages_for_station() -> Array:
+	if obs.has("sfs") and station==1: return ["FLIGHT","SYSTEMS","LAND","LIFT","DISPLAY","ENERGY"]
 	if obs.has("mk2"):
 		if station==1: return PAGES[1]+["ENERGY"]
 		if station==2: return ["THERMAL","LEG","ALERT"]
@@ -59,9 +60,13 @@ func update_controls() -> void:
 	var pages:=pages_for_station()
 	for i in pages.size():
 		controls["tab_%d" % i] = Rect2(26+i*(size.x-52)/pages.size(),68,(size.x-52)/pages.size()-4,56)
-	if station==1 and tab==3:
+	if station==1 and tab==3 and not obs.has("sfs"):
 		controls["29"] = Rect2(26,485,size.x-52,68)
 	var actions: Array = [] if tab==5 else ACTIONS[station][tab]
+	if obs.has("mk2") and obs.mk2.has("flare") and station==1 and tab==2: actions=[5,6,35]
+	if obs.has("sfs") and station==1:
+		if tab==0: actions=[30,6,7,31,32]
+		if tab==3: actions=[30,33,34,31,32]
 	if station==2 and tab==2 and obs.alarms.size()>5:
 		actions = [8,28]
 	for i in actions.size():
@@ -184,6 +189,8 @@ func _draw() -> void:
 		var title: String = pages_for_station()[int(key.get_slice("_",1))] if is_tab else LABELS[int(key)]
 		if obs.has("mk2") and key in ["5","6","7"]:
 			title={"5":"CROUCH","6":"AIRBRAKE","7":"ATT ASSIST"}[key]
+		if obs.has("sfs") and key in ["6","7"]: title="AIRBRAKE" if key=="6" else "ATT ASSIST"
+		if key=="35": title="FLARE"
 		if key=="20" and not drill.is_empty():
 			title = "STOP" if drill.enabled else "START"
 		if key=="29":
@@ -197,7 +204,9 @@ func _draw() -> void:
 			draw_line(rect.position+Vector2(18,rect.size.y-4),rect.end-Vector2(18,4),ROSE,4,true)
 	if stale():
 		return
-	if obs.has("mk2") and mk2_page():
+	if obs.has("sfs") and sfs_page():
+		pass
+	elif obs.has("mk2") and mk2_page():
 		if station==2: warning_banner()
 	elif station == 0:
 		power()
@@ -206,7 +215,7 @@ func _draw() -> void:
 	else:
 		status()
 		warning_banner()
-	if result != "" and not (obs.has("mk2") and station==2 and tab<2):
+	if result != "" and not (obs.has("sfs") and station==0 and tab==1) and not (obs.has("mk2") and station==2 and tab<2):
 		draw_rect(Rect2(26,size.y-133,size.x-52,33),BG)
 		text_at(28,size.y-108,result,20,RED if rejected else CYAN)
 
@@ -246,7 +255,7 @@ func airframe(center: Vector2,scale_factor: float,feet: bool) -> void:
 		var tint := RED if i.gear=="JAM" else (CYAN if i.gear=="DOWN" else AMBER if i.gear!="UP" else MUTED)
 		for pin in [Vector2(0,-93),Vector2(-85,67),Vector2(85,67)]:
 			draw_circle(pin,11,BG)
-			draw_circle(pin,10,tint,i.gear=="DOWN",3,true)
+			draw_circle(pin,10,tint,i.gear=="DOWN",-1 if i.gear=="DOWN" else 3,true)
 	draw_set_transform(Vector2.ZERO)
 
 func power() -> void:
@@ -299,11 +308,17 @@ func flight_page() -> void:
 	if obs.has("mk2"):
 		text_at(58,176,obs.mk2.motion+"    /    BRAKE %d%%" % (obs.mk2.drive.brake*100),23,CYAN)
 		text_at(961,176,"ATT ASSIST    "+("ON" if obs.mk2.assist else "OFF"),23,CYAN,true)
+	if obs.has("sfs"):
+		var f: Dictionary=obs.sfs
+		text_at(48,176,"TAS  %.1f m/s    %s" % [f.tas,"V/S" if f.hover else "MAN"],22,CYAN)
+		text_at(972,176,"WING %d%%    FAN %d%%" % [100*f.wing_n/f.weight_n,100*f.fan_n/f.weight_n],22,CYAN,true)
+		var setting: String="SPD SET %.0f m/s" % f.speed_set if f.speed_mode else "THR %+.0f%%" % (f.throttle*100)
+		center_text(Vector2(512,610),setting+"    BRK %.0f%%" % (f.opening*100),19,ROSE)
 	center_text(Vector2(512,580),"V/S   "+value("climb",1," m/s"),23)
 	dial(Vector2(161,460),94,obs.sensors.lift.value/maxf(1,rated_lift),"LIFT",value("lift",0.001," kN"),ROSE)
 	dial(Vector2(863,460),94,obs.sensors.gear_extension.value,"LEG" if obs.has("mk2") else "GEAR",i.gear,RED if i.gear=="JAM" else ROSE)
-	center_text(Vector2(161,611),i.mode if obs.has("mk2") else "HOLD   "+value("altitude_ref",1," m"),22)
-	center_text(Vector2(863,611),"%s    %d / %d" % ["CONTACT" if i.contact else "CLEAR",i.support,2 if obs.has("mk2") else 3],23)
+	center_text(Vector2(161,611),i.mode if obs.has("mk2") or obs.has("sfs") else "HOLD   "+value("altitude_ref",1," m"),22)
+	center_text(Vector2(863,611),"%s    %d / %d" % ["CONTACT" if i.contact else "CLEAR",i.support,obs.mk2.get("leg_count",2) if obs.has("mk2") else 3],23)
 	var fix := Data.navigation_fix(obs,goal,clock)
 	center_text(Vector2(512,642),fix.get("label","NAV")+"    "+("---" if fix.is_empty() else "%.1f m" % fix.distance),25,CYAN)
 
@@ -420,6 +435,21 @@ func mk2_page() -> bool:
 		metric(458,"HEAT  /  EXHAUST + AIR    kW","%.1f    /    %.1f" % [d.heat/1000,d.env/1000])
 		metric(526,"LEG  /  BRAKE    kW","%.1f    /    %.1f" % [m.power.legs/1000,m.power.brake/1000])
 		metric(594,"UNRESOLVED    J / TICK","%.2f" % m.ledger.unresolved_j)
+	elif station==1 and tab==1 and m.has("leg_count"):
+		for n in 4:
+			var side: String=["L","R","RL","RR"][n]
+			var label: String=["FRONT L","FRONT R","REAR L","REAR R"][n]
+			var x:=50+(n%2)*490
+			var y:=325+(n/2)*128
+			text_at(x,y,label,23,CYAN)
+			for j in 3:
+				var id: String=["HIP_","KNEE_","FOOT_"][j]+side
+				var part: Dictionary=obs.parts[id]
+				text_at(x,y+30+j*27,id+"    "+part.get("status","---"),18,PAPER if part.get("available",0)==1 else AMBER)
+		for j in 5:
+			var id: String=["BEAM","SENSOR_HEAD","GUN","THR_L","THR_R"][j]
+			var part: Dictionary=obs.parts[id]
+			text_at(50+(j%3)*330,190+(j/3)*48,id+"   "+part.get("status","---"),19,CYAN)
 	elif station==1 and tab==1:
 		for side in [-1,1]:
 			var suffix: String="_L" if side<0 else "_R"
@@ -441,8 +471,11 @@ func mk2_page() -> bool:
 		metric(190,"AGL",value("altitude_agl",1," m"))
 		metric(275,"DESCENT  /  CLIMB",value("climb",1," m/s"))
 		metric(360,"SUPPORT",obs.indications.mode)
-		metric(445,"CONTACT","%d / 2" % obs.indications.support)
+		metric(445,"CONTACT","%d / %d" % [obs.indications.support,m.get("leg_count",2)])
 		metric(530,"ASSIST   /   THRUST",value("lift",0.001," kN"))
+		if m.has("flare"):
+			var stroke: Vector4=m.support.get("stroke",Vector4.ZERO)
+			metric(594,"FLARE    /    FL FR RL RR    m","%s    %+.2f  %+.2f  %+.2f  %+.2f" % ["ARM" if m.flare else "OFF",stroke.x,stroke.y,stroke.z,stroke.w])
 	elif station==0 and tab==1:
 		metric(180,"CMD / BANK","%.1f kN" % (d.request_n/2000))
 		for n in 2:
@@ -460,6 +493,16 @@ func mk2_page() -> bool:
 				text_at(31+230*j,194+n*47,key,18,MUTED)
 				text_at(245+230*j,194+n*47,"%.0f K" % p.K if p.valid else "---",21,AMBER if p.get("available",0)<1 else CYAN,true)
 		text_at(32,382,"PUMP   "+value("pump",100," %")+"     "+obs.switches.cooling,22)
+	elif station==2 and tab==1 and m.has("leg_count"):
+		for n in 4:
+			var side: String=["L","R","RL","RR"][n]
+			var p: Dictionary=obs.parts["KNEE_"+side]
+			var foot: Dictionary=m.support.get(side,{})
+			var label: String=["FL","FR","RL","RR"][n]
+			text_at(32,192+n*46,label+"   "+p.get("status","---"),19)
+			if p.valid and not foot.is_empty():
+				text_at(480,192+n*46,"%+.2f m   %.1f kN   %s" % [p.angle,foot.load/1000,"ON" if foot.contact else "—"],19,CYAN,true)
+		text_at(32,383,obs.indications.mode+"   "+value("lift",0.001," kN"),21)
 	elif station==2 and tab==1:
 		for n in 2:
 			var side: String=["L","R"][n]
@@ -474,4 +517,55 @@ func mk2_page() -> bool:
 		text_at(32,373,"FCS  %+.1f  %+.1f  %+.1f kN   /   %.0f kW" % [vector.x,vector.y,vector.z,d.get("fcs_w",0)/1000],18,CYAN)
 	else:
 		return false
+	return true
+
+func sfs_page() -> bool:
+	var f: Dictionary=obs.sfs
+	if station==2 and tab==0:
+		for i in 4:
+			var pair: Array=[["THR_L","THR_R"],["CRUISE","ATT_ACT"],["BAT","GEN"],["RADIATOR","GEAR_N"]][i]
+			for j in 2:
+				var key: String=pair[j]
+				var part: Dictionary=obs.parts[key]
+				text_at(31+230*j,180+i*47,key,18,MUTED)
+				text_at(246+230*j,180+i*47,"%.0f K" % part.K if part.valid else "---",20,CYAN if part.get("available",0)==1 else AMBER,true)
+		text_at(32,381,"PUMP   "+value("pump",100," %")+"     "+obs.switches.cooling,22)
+		warning_banner()
+		return true
+	if station==0 and tab==1:
+		text_at(30,155,"KESTREL    /    COMMAND → OUTPUT",17,CYAN)
+		for n in 2:
+			var y:=182+n*71
+			var a: float=obs.sensors.requested_lift.value if n==0 else f.thrust_set
+			var b: float=obs.sensors.lift.value if n==0 else f.fwd_n
+			datum(32,y,"DUCTS    /    kN" if n==0 else "CRUISE    /    kN","%+.1f     →     %+.1f" % [a/1000,b/1000],PAPER,26)
+			bar(32,y+49,438,absf(b)/maxf(1,absf(a)),ROSE if n else CYAN)
+		datum(32,328,"LIFT   /   CRUISE    kW","%.0f    /    %.0f" % [f.power.lift/1000,f.power.thrust/1000])
+		text_at(32,386,"GEN MARGIN  %+.0f kW   %s" % [(obs.sensors.generator_rating.value-obs.sensors.load.value)/1000,f.reason.to_upper()],20,AMBER if f.reason!="" else CYAN)
+	elif station==1 and tab==3:
+		var weight: float=f.weight_n
+		text_at(36,177,"SUPPORT    /    "+f.cargo+("    %.1f kN EST" % (f.mount_n/1000) if f.mount_n else ""),24,CYAN)
+		text_at(980,177,"WEIGHT  %.1f kN" % (weight/1000),24,PAPER,true)
+		for n in 3:
+			var load_n: float=[f.fan_n,f.wing_n,f.ground_n][n]
+			var y:=234+n*72
+			text_at(36,y,["POWERED LIFT","WING","GROUND EST"][n],24)
+			bar(285,y-13,402,load_n/weight,ROSE if n==1 else CYAN)
+			text_at(976,y,"%+.1f kN    %d%%" % [load_n/1000,100*load_n/weight],26,PAPER,true)
+		if f.maneuver:
+			metric(462,"SLEW    /    FWD   RGT    kN","%+.1f    %+.1f" % [-f.vector_n.z/1000,f.vector_n.x/1000])
+		else:
+			metric(462,"PITCH TRIM    /    ATTITUDE","%+.2f°     %s" % [rad_to_deg(f.trim),"SAS" if f.assist else "RATE"])
+		metric(526,"FCS DEMAND   /   kN m","%.1f    %.1f    %.1f" % [f.torque.x/1000,f.torque.y/1000,f.torque.z/1000])
+		var ratio: Vector3=(f.torque/f.max_nm).abs()
+		var limited: bool=ratio[ratio.max_axis_index()]>0.995 or f.power.attitude+1<f.request.attitude
+		metric(590,"ACTUAL FCS  /  kW","%.1f   %s" % [f.power.attitude/1000,"SAT" if limited else "NORMAL"],AMBER if limited else CYAN)
+	elif station==1 and tab==5:
+		metric(192,"DEMAND    /    GEN     kW","%.1f   /   %.1f" % [obs.sensors.load.value/1000,obs.sensors.generator.value/1000])
+		metric(268,"GEN ENERGY   /   BUS   MJ","%.2f   /   %.2f" % [f.energy.source/1e6,f.energy.consumed/1e6])
+		metric(344,"HEAT   /   EXHAUST   MJ","%.2f   /   %.2f" % [f.energy.heat/1e6,f.energy.env/1e6])
+		metric(420,"NEGATIVE WORK   kW","%.1f" % (f.drive.negative/1000))
+		metric(496,"AIRBRAKE   /   BODY   kN","%.1f   /   %.1f" % [f.drive.spoiler.length()/1000,f.drive.drag.length()/1000])
+		metric(572,"PORT ERROR    W","%.5f" % f.drive.residual)
+	else: return false
 	return true

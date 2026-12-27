@@ -65,6 +65,13 @@ func observe(obs: Dictionary,acks: Array,training: String) -> void:
 			commit("system_transition","GEN ONLINE" if not obs.switches.bus else "MAIN BUS")
 		if powered and i.contact and not touching and time>0.75:
 			commit("contact","CONTACT",0)
+		if obs.has("sfs"):
+			var actual: Dictionary=obs.sfs
+			var units:={"fan":actual.drive.left+actual.drive.right>250,"cruise":absf(actual.fwd_n)>250,"spoiler":actual.opening>0.01}
+			for id in units:
+				if units[id]!=mechanisms.get(id,false):
+					commit("system_transition",id.to_upper()+(" ON" if units[id] else " OFF"),0)
+			mechanisms=units
 		if obs.has("mk2"):
 			var current:={"leg":obs.mk2.power.legs>0,"plate":obs.mk2.power.brake>0,
 				"jet":obs.mk2.drive.left+obs.mk2.drive.right>250}

@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS M02 coast 68.5715041160584
+landing 0 attitude (0.053733, 0.000001, 0.00371) sink -5.28892803192139
+contact to lift 0.30000000000001
+PASS rapid relaunch 0.30000000000001
+landing 1 attitude (6.287994, 0.000038, 0.008193) sink -4.71885299682617
+PASS tilted landing 6.28799390792847
+contact to lift 0.36666666666665
+PASS rapid relaunch 0.36666666666665
+landing 2 attitude (1.50194, -0.025488, 0.021699) sink -4.55768203735352
+PASS M03 ready 923282.668581752
+PASS two consecutive relaunches 2
+MK2 FAILURES 0

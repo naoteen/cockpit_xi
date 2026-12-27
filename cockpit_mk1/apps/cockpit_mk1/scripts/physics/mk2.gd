@@ -6,6 +6,23 @@ const Motion=preload("res://scripts/physics/thrust.gd")
 var machine:=Machine.new()
 var airbrake:=false
 var assist:=true
+var leveling:=false
+
+func begin_level() -> void:
+	if not online() or not sensor_ok(): return
+	leveling=true
+	pilot.clear_input()
+	assist=true
+
+func level_complete() -> bool:
+	return ground or not online() or not sensor_ok() or (global_basis.y.y>0.999 and angular_velocity.length()<0.06)
+
+func level_error(inv: Basis) -> Vector3:
+	var up:=inv*Vector3.UP
+	var axis:=Vector3.UP.cross(up)
+	if axis.length_squared()<0.000001:
+		return Vector3.RIGHT*PI if up.y<0 else Vector3.ZERO
+	return axis.normalized()*acos(clampf(up.y,-1,1))
 var applied_fixture:="none"
 var support: Dictionary={}
 var ledger: Dictionary={}
@@ -13,16 +30,22 @@ var previous: Dictionary={}
 var mount: Node3D
 var exhaust:=[]
 var verniers: Array[MeshInstance3D]=[]
-var legs:=preload("res://scripts/physics/support_legs.gd").new()
+var legs=preload("res://scripts/physics/support_legs.gd").new()
 var shapes: Dictionary={}
 var poses: Dictionary={}
 var visuals: Dictionary={}
 var stance_m:=0.0
 var airborne:=false
 
-func _ready() -> void:
+func configure_frame() -> void:
 	machine.load_frame()
 	cfg=Motion.settings()
+
+func airframe_mesh() -> Node3D:
+	return preload("res://assets/tern_mk2.glb").instantiate()
+
+func _ready() -> void:
+	configure_frame()
 	plant=EnginePlant.new(cfg)
 	plant.machine=machine
 	drive=Motion.new(plant)
@@ -91,7 +114,7 @@ func detach(id: String) -> void:
 
 func build_shell(root: Node3D) -> void:
 	mount=root
-	var model: Node3D=preload("res://assets/tern_mk2.glb").instantiate()
+	var model:=airframe_mesh()
 	mount.add_child(model)
 	for id in poses:
 		var node:=model.get_node_or_null(NodePath(id)) as MeshInstance3D
@@ -117,6 +140,7 @@ func build_shell(root: Node3D) -> void:
 				var nozzle:=Node3D.new()
 				visuals["KNEE_"+side].add_child(nozzle)
 				nozzle.position=Vector3(0,-1.63,0.24)+face*(1.06 if face.x else 1.12)+face.cross(Vector3.UP)*offset
+				if cfg.has("stroke_m"): nozzle.position=Vector3.DOWN*1.3+face*0.46+face.cross(Vector3.UP)*offset*0.57
 				nozzle.basis=Basis(Quaternion(Vector3.DOWN,face))
 				var flame:=MeshInstance3D.new()
 				nozzle.add_child(flame)
@@ -260,12 +284,16 @@ func _physics_process(dt: float) -> void:
 		if applied_fixture=="detach" and shapes.has("ARM_R"):
 			detach("ARM_R")
 	jammed=machine.factor("KNEE_L")==0 or machine.factor("KNEE_R")==0
+	if cfg.has("stroke_m"):
+		jammed=jammed or machine.factor("KNEE_RL")==0 or machine.factor("KNEE_RR")==0
 	var move:=flight_input(inv)
 	var turn:=pilot.turn
-	if assist and sensor_ok() and not ground:
+	if leveling and sensor_ok() and not ground:
+		turn=level_error(inv)*3.2-omega*1.65
+	elif assist and sensor_ok() and not ground:
 		var up:=inv*Vector3.UP
 		turn+=Vector3.UP.cross(up)*1.6-omega*0.85
-	var leg_w:=legs.plan(self,dt)
+	var leg_w=legs.plan(self,dt)
 	var port: Dictionary=drive.step(dt,v,omega,move,turn.clamp(-Vector3.ONE,Vector3.ONE),airbrake,leg_w,inv*wind)
 	legs.deliver(self,dt)
 	sync_shell()

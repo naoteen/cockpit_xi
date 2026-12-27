@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cold GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+lift LOW SPEED xyz (0.0, 21.75822, 0.0) v (0.0, 5.985398, 0.0) deg (0.0, 0.0, 0.0) fan 95148 wing 0 W 2491834 K 301.9
+hover HOVER xyz (0.0, 25.28617, 0.0) v (0.0, -0.008397, 0.0) deg (0.0, 0.0, 0.0) fan 95165 wing 0 W 1814192 K 304.7
+set HOVER xyz (0.0, 25.28411, -0.260924) v (0.0, -0.000248, -1.836738) deg (0.0, 0.0, 0.0) fan 94957 wing 96 W 3817938 K 305.3
+approach LOW SPEED xyz (0.0, 25.4715, -109.6279) v (0.0, 0.000352, -20.05556) deg (0.0, 0.0, 0.0) fan 81096 wing 13835 W 1695368 K 310.5
+PASS low speed held 20.1396902173656
+level LOW SPEED xyz (-51.37673, 24.78353, -214.7876) v (-12.56016, 0.000783, -15.62043) deg (0.004201, 38.81096, -0.028121) fan 81065 wing 13822 W 1698547 K 314.9
+PASS low speed turn 2.16022868105241
+LT LOW SPEED xyz (-59.36214, 24.77987, -224.7175) v (-11.84673, -0.017236, -14.73036) deg (0.000434, 38.80987, -0.003134) fan 82077 wing 12389 W 2014950 K 315.2
+stop HOVER xyz (-95.1526, 24.59542, -269.2166) v (-0.000223, -0.0, -0.000285) deg (-0.000056, 38.80969, -0.000042) fan 94931 wing 0 W 1810137 K 321.3
+PASS LT only (-0.000223, -0.0, -0.000285)
+PASS manual 
+PASS speed control 
+PASS stall 0.18494227069758
+MK2 FAILURES 0

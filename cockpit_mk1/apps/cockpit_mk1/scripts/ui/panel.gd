@@ -25,6 +25,10 @@ var cockpit
 var training
 var sphere := Sphere.new()
 var aim_world := Vector3.ZERO
+const CURSOR_RADIUS := 31.0
+var auto_lock := false
+var leveling := false
+var tracking := false
 var has_cursor := false
 var console_pointer := false
 var world_grid := true
@@ -54,6 +58,7 @@ var clock := 0.0
 var nav_scan_time := -1.0
 var beacon_clear := false
 var enemy_clear := false
+var enemy_position:=Vector3.ZERO
 var observed_basis := Basis.IDENTITY
 var velocity := Vector3.ZERO
 
@@ -225,39 +230,17 @@ func enemy_marker() -> Vector2:
 		return OUTSIDE
 	if beam.drone.exploded or beam.drone.landed:
 		return OUTSIDE
-	var at := project(beam.drone.global_position)
+	var at := project(enemy_position)
 	return at if visible_point(at,14.0) else OUTSIDE
 
 func draw_enemy() -> void:
 	var at := enemy_marker()
 	if at==OUTSIDE:
 		return
-	# Fit the brackets to the D-07 silhouette and leave the centre clear for aiming.
-	var target: Vector3 = beam.drone.global_position
-	var distance := camera.global_position.distance_to(target)
-	var right := project(target+camera.global_basis.x*5.3)
-	var extent := clampf(at.distance_to(right)+5.0,18.0,size.y*0.18)
-	var leg := clampf(extent*0.39,8.0,19.0)
-	var marks := PackedVector2Array()
-	for corner in [Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,1)]:
-		var p: Vector2 = at+corner*extent
-		var a := p-Vector2(corner.x*leg,0)
-		var b := p-Vector2(0,corner.y*leg)
-		if visible_point(p) and visible_point(a) and visible_point(b):
-			var cut: Vector2 = corner*leg*0.42
-			var u := p-Vector2(cut.x,0)
-			var t := p-Vector2(0,cut.y)
-			marks.append_array(PackedVector2Array([a,u,u,t,t,b]))
-	strokes(marks,AMBER,1.85,1.0)
-	for offset in [2,7]:
-		var tip := at-Vector2(0,extent+offset)
-		if visible_point(tip,10):
-			strokes(PackedVector2Array([tip+Vector2(-8,-6),tip,tip,tip+Vector2(8,-6)]),AMBER,1.8,1.0)
-	var label := at+Vector2(extent+10,5)
-	if label.x+100>size.x:
-		label.x = at.x-extent-105
-	if visible_point(label+Vector2(46,-5),15) and visible_point(label) and visible_point(label+Vector2(90,0)):
-		txt(label,"D-07   %.0f m" % distance,15,AMBER,0)
+	var a:=at+Vector2(-29,-19)
+	var b:=at+Vector2(29,-19)
+	var c:=at+Vector2(0,31)
+	strokes(PackedVector2Array([a,b,b,c,c,a]),BLUE,1.85,0.86)
 
 func projected_tracks() -> void:
 	if training == null or not training.enabled:
@@ -364,7 +347,7 @@ func reticle_lines(center: Vector2) -> PackedVector2Array:
 	var lines := PackedVector2Array()
 	for angle in [90.0,210.0,330.0]:
 		var radial := Vector2.from_angle(deg_to_rad(angle))
-		lines.append_array(PackedVector2Array([center,center+radial*31.0]))
+		lines.append_array(PackedVector2Array([center,center+radial*CURSOR_RADIUS]))
 	return lines
 
 func projected_cursor() -> void:
@@ -374,7 +357,12 @@ func projected_cursor() -> void:
 	if not visible_point(p,36):
 		return
 	var tint := AMBER if training != null and training.enabled else WHITE
+	if auto_lock:
+		tint=AMBER if tracking else WHITE
+		arc(p,CURSOR_RADIUS,0,TAU,tint)
 	strokes(reticle_lines(p),tint,2.0,1.0)
+	if preview=="" and i.get("live",false) and beam!=null and is_instance_valid(beam.drone):
+		txt(p+Vector2(0,49),("LOCK" if tracking else "AUTO") if auto_lock else "MAN",13,tint)
 
 func startup_hint() -> String:
 	if arrived:
@@ -414,7 +402,7 @@ func _draw() -> void:
 			for side in [-1,1]:
 				var tape_pos := sphere.anchor(self,side*rad_to_deg(atan(tan(deg_to_rad(34.0))*spread)),4)
 				if visible_point(tape_pos,87):
-					tape(tape_pos.x,tape_pos.y,"speed" if side<0 else "altitude_agl","SPD  m/s" if side<0 else "AGL  m",-side)
+					tape(tape_pos.x,tape_pos.y,("airspeed" if obs.has("sfs") else "speed") if side<0 else "altitude_agl",("TAS  m/s" if obs.has("sfs") else "SPD  m/s") if side<0 else "AGL  m",-side)
 			var readout_az := rad_to_deg(atan(tan(deg_to_rad(25.5))*spread))
 			var left := sphere.anchor(self,-readout_az,-19)
 			var right := sphere.anchor(self,readout_az,-19)
@@ -422,7 +410,7 @@ func _draw() -> void:
 				txt(left,"V/S %+.1f m/s  ·  LIFT %.1f kN" % [v("climb"),v("lift")/1000.0],14,WHITE)
 			if visible_point(right,37):
 				if obs.has("mk2"):
-					txt(right,"LEG %d/2  ·  BRAKE %d%%" % [i.support,obs.mk2.drive.brake*100],14,WHITE)
+					txt(right,"LEG %d/%d  ·  BRAKE %d%%" % [i.support,obs.mk2.get("leg_count",2),obs.mk2.drive.brake*100],14,WHITE)
 				else:
 					txt(right,"GEAR %s  ·  %d/3" % [i.gear,i.support],14,WHITE)
 		projected_symbols()
@@ -445,6 +433,28 @@ func _draw() -> void:
 		var badge: String="HUD  "+MODES[mode]
 		if obs.has("mk2"):
 			badge="MK II    "+obs.mk2.motion+("   /   NEG WORK" if obs.mk2.drive.get("negative_active",false) else "")
+			if obs.mk2.has("flare"):
+				badge+="   /   FLARE "+("ARM" if obs.mk2.flare else "OFF")
+				if obs.mk2.launching: badge+="   %.1f s" % obs.mk2.launch_s
+				elif obs.mk2.queued: badge+="   JUMP QUEUED"
+				elif obs.mk2.launch_ready: badge+="   JUMP READY"
+				elif obs.mk2.reason in ["RELEASE JUMP","LEG RECOVERY"]: badge+="   "+obs.mk2.reason
+		if obs.has("sfs"):
+			var f: Dictionary=obs.sfs
+			badge="SFS   /   "+i.mode+"    "+("V/S AUTO" if f.hover else "LIFT MAN")+"   THR %+.0f%%   FAN %.0f%%   WING %.0f%%   BRK %.0f%%" % [100*f.throttle,100*f.fan_n/f.weight_n,100*f.wing_n/f.weight_n,100*f.opening]
+			if f.speed_mode:
+				badge=badge.replace("THR %+.0f%%" % (100*f.throttle),"SPD SET %.0f" % f.speed_set)
+			if f.maneuver: badge+="   /   SLEW"
+			elif f.tas>=25:
+				badge+="   SLIP %+.1f°" % rad_to_deg(f.drive.beta)
+			if not console and f.body_velocity_mps.length()>1.5:
+				# Flight path uses all three components in the same frame.
+				var path: Vector3=f.body_velocity_mps.normalized()
+				var p:=project(camera.get_parent().to_global(path*150))
+				if visible_point(p,36) and not camera.is_position_behind(camera.get_parent().to_global(path*150)):
+					draw_arc(p,8,0,TAU,24,CYAN,1.6,true)
+					for axis in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP]: stroke(p+axis*8,p+axis*18,CYAN)
+		if leveling: badge+="   /   LEVEL"
 		txt(Vector2(mid,27),badge+("  /  IR" if infrared_active else ""),14,BLUE)
 		var heading := "%03d°" % posmod(roundi(v("heading")),360) if valid("heading") else "---"
 		for tag in [Vector2(0,heading_height),Vector2(90,heading_height),Vector2(180,heading_height),Vector2(270,heading_height),Vector2(0,60),Vector2(0,-58)]:

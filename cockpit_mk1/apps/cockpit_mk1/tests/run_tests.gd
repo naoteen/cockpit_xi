@@ -261,7 +261,9 @@ func cockpit() -> void:
 	var axis := InputEventJoypadMotion.new()
 	axis.axis = JOY_AXIS_LEFT_X
 	axis.axis_value = 0.8
-	var bound := InputMap.event_is_action(axis,"mk_right")
+	var pad:=InputEventJoypadButton.new()
+	pad.button_index=JOY_BUTTON_DPAD_RIGHT
+	var bound := InputMap.event_is_action(axis,"mk_yaw_r") and InputMap.event_is_action(pad,"mk_look_r")
 	axis.axis_value = 0.0
 	check(bound and InputMap.has_action("mk_activate"),"MK3 joypad binding")
 	key(KEY_SPACE,true)

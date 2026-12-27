@@ -1,5 +1,6 @@
 extends RefCounted
 
+var throttle_axis := 0.0
 var move := Vector3.ZERO
 var turn := Vector3.ZERO
 var target_alt := 0.0
@@ -8,6 +9,7 @@ var mode := "MANUAL ASSIST"
 var airborne_request := false
 
 func clear_input() -> void:
+	throttle_axis = 0.0
 	move = Vector3.ZERO
 	turn = Vector3.ZERO
 

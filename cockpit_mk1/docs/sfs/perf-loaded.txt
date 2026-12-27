@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+cold GROUND xyz (-0.000002, 2.199998, -0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (-0.000002, 2.199998, -0.0) v (-0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (-0.000002, 2.199998, -0.0) v (-0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (-0.000002, 2.199998, -0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 6050 K 295.0
+PASS S03 coastal pad 
+panels GROUND xyz (-0.000002, 2.199998, -0.0) v (-0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 6050 K 295.0
+lift LOW SPEED xyz (-0.000006, 43.6907, -0.000003) v (-0.0, 5.99347, 0.0) deg (0.0, 0.0, 0.0) fan 212885 wing 0 W 5570756 K 324.7
+hover HOVER xyz (-0.000007, 47.22554, -0.000003) v (-0.0, -0.008419, 0.0) deg (0.0, 0.0, 0.0) fan 213177 wing 0 W 4058245 K 329.2
+PASS retraction 
+accelerate HOVER xyz (-0.000008, 47.22382, -1.313354) v (-0.0, 0.000827, -2.01589) deg (0.0, 0.0, 0.0) fan 212526 wing 157 W 5031605 K 333.1
+speed TRANSITION xyz (-0.000014, 47.54948, -307.9555) v (-0.0, 0.038723, -37.96777) deg (0.0, 0.0, 0.0) fan 155316 wing 57377 W 6518140 K 345.4
+PASS coastal loaded (-0.0, 0.038723, -37.96777)
+brake TRANSITION xyz (-0.000015, 47.51088, -397.6722) v (-0.0, -0.045871, -32.48996) deg (0.0, 0.0, 0.0) fan 170218 wing 42518 W 3249067 K 345.8
+energy TRANSITION xyz (-0.000015, 47.49752, -407.296) v (-0.0, -0.043273, -31.71752) deg (0.0, 0.0, 0.0) fan 172265 wing 40512 W 3285886 K 345.9
+fault TRANSITION xyz (-0.000015, 47.47977, -419.7778) v (-0.0, -0.049532, -30.7426) deg (0.0, 0.0, 0.0) fan 173388 wing 38081 W 3306167 K 346.0
+PASS clear of terrain 8.2389358156193
+PASS S03 alert 2
+MK2 FAILURES 0

@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+stage GROUND xyz (-0.000002, 2.199985, 0.000016) v (-0.0, 0.000004, -0.000001) deg (-0.000226, 0.0, 0.000028) fan 0 wing 0 W 0 K 295.0
+feet 4 ground true at (0.019798, 7.509887, -0.056018) v (0.000056, -0.000023, 0.000011)
+PASS D01 mount [22785.0, (0.000051, 2.526667, 0.212724), (293579.8, 352315.8, 362878.3)]
+PASS mounted 
+PASS D01 MS selected 
+PASS D01 independent bus 
+PASS D01 SFS selected 
+cold GROUND xyz (-0.000002, 2.199985, 0.000016) v (-0.0, 0.000001, -0.0) deg (-0.000226, 0.0, 0.000028) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (-0.000002, 2.199985, 0.000016) v (-0.0, 0.000001, -0.0) deg (-0.000226, 0.0, 0.000028) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (-0.000002, 2.199985, 0.000016) v (-0.0, -0.0, -0.0) deg (-0.000226, 0.0, 0.000028) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (-0.000002, 2.199985, 0.000016) v (-0.0, -0.0, -0.0) deg (-0.000226, 0.0, 0.000028) fan 0 wing 0 W 13010 K 295.0
+carried LOW SPEED xyz (-0.000016, 15.76483, -0.000098) v (-0.000003, 5.869155, -0.000027) deg (-0.000226, 0.0, 0.000028) fan 234010 wing 0 W 6085275 K 313.7
+stabilize HOVER xyz (-0.000023, 19.27992, -0.000157) v (-0.000003, -0.008461, -0.000024) deg (-0.000226, 0.0, 0.000028) fan 224071 wing 0 W 4263475 K 320.0
+PASS D01 carried [17.0799205780029, (0.019776, 24.58982, -0.056191), 32229.1201143265]
+PASS carried 
+rotate HOVER xyz (-0.005847, 19.2777, -0.0001) v (0.000012, -0.000311, -0.000016) deg (-0.000047, 1.565626, -0.000271) fan 223591 wing 0 W 4316285 K 321.9
+PASS D02 release { "dp": 0.00003493740587, "dl": 0.22648115456104, "de": 0.00011986467871, "speed": (0.000012, -0.000311, -0.000016), "rate": (0.000003, 0.068171, -0.000005) }
+PASS D02 independent bodies [(-0.003871, 20.68841, -0.056914), (-0.027536, 8.145556, 0.001577), (0.00008, -3.394085, -0.000016), (-0.000079, -14.64402, -0.00001)]
+PASS released 
+PASS four point load 32158.0876541138
+MK2 FAILURES 0

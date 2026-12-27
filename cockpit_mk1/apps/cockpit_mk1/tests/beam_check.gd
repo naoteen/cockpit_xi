@@ -194,7 +194,70 @@ func live_check() -> void:
 	check(hud.enemy_marker()==hud.OUTSIDE,"no enemy marker behind eye")
 	key(KEY_F1)
 	await capture("stage")
-	world.pointer_pixel = world.camera.unproject_position(drill.drone.position)
+	world.pointer_pixel = Vector2(50,60)
+	var missile = world.training.targets[0]
+	world.training.enabled=true
+	missile.global_position=Vector3(0,9,-32)
+	missile.show()
+	var eye: Vector3=world.ship.to_global(world.eye_point)
+	world.update_target_lock(eye)
+	check(world.locked_target==null and not world.auto_lock,"manual by default")
+	var button:=InputEventJoypadButton.new()
+	button.button_index=JOY_BUTTON_B
+	button.pressed=true
+	world._input(button)
+	world.training.presented_targets[missile]=missile.global_position
+	world.update_target_lock(eye)
+	check(world.locked_target==missile,"closer missile takes priority")
+	missile.global_position=Vector3(0,11,-90)
+	world.training.presented_targets[missile]=missile.global_position
+	world.update_target_lock(eye)
+	check(world.locked_target==drill.drone,"closer aircraft takes priority")
+	missile.hide()
+	world.training.enabled=false
+	world.update_target_lock(eye)
+	check(world.locked_target==drill.drone,"aircraft reacquired")
+	var center: Vector2=world.get_viewport().get_visible_rect().size/2.0
+	world.aim.y=0.28
+	world.pose_camera()
+	var far_point: Vector3=world.camera.project_position(center,900)
+	hud.enemy_position=far_point
+	world.update_target_lock(eye)
+	check(world.locked_target==drill.drone,"beyond 525m")
+	world.aim=Vector2(PI,0)
+	world.pose_camera()
+	world.update_target_lock(eye)
+	check(world.locked_target==drill.drone,"rear view retains forward lock")
+	hud.enemy_position=world.camera.project_position(center,90)
+	world.update_target_lock(eye)
+	check(world.locked_target==null,"rear target excluded")
+	var original_basis: Basis=world.ship.global_basis
+	world.ship.global_basis=Basis.from_euler(Vector3(0.45,0.6,0.25))
+	eye=world.ship.to_global(world.eye_point)
+	for slope in [0.53,0.55]:
+		hud.enemy_position=eye+world.ship.global_basis*Vector3(slope,0,-1)*90.0
+		world.update_target_lock(eye)
+		check((world.locked_target==drill.drone)==(slope<0.54),"rotated hull ring "+str(slope))
+	world.ship.global_basis=original_basis
+	eye=world.ship.to_global(world.eye_point)
+	world.aim=Vector2(0,0.28)
+	world.pose_camera()
+	var varied:=false
+	for n in 64:
+		var sample: Vector3=world.spread_point(far_point)
+		var offset: float=world.camera.unproject_position(sample).distance_to(center)
+		check(offset<=31.01,"inside cursor")
+		varied=varied or offset>20
+	check(varied,"nonzero dispersion")
+	hud.enemy_position=world.camera.project_position(center+Vector2(480,0),90)
+	world.update_target_lock(eye)
+	check(world.locked_target==null and world.aiming_pixel()==center,"outside ring returns center")
+	world.aim.y=0.0
+	world.pose_camera()
+	hud.enemy_position=drill.drone.global_position
+	world._input(button)
+	check(not world.auto_lock and world.aiming_pixel()==center and hud.aim_world.is_equal_approx(-world.camera.global_basis.z),"B manual uses gaze with offset mouse")
+	world.camera.look_at(drill.drone.global_position)
 	key(KEY_F)
 	for n in 3:
 		await physics_frame
@@ -269,15 +332,13 @@ func combat_check() -> void:
 	key(KEY_F1)
 	trigger(JOY_AXIS_TRIGGER_LEFT,0.6)
 	trigger(JOY_AXIS_TRIGGER_LEFT,1.0)
-	check(not drill.enabled,"LT toggles once until released")
-	trigger(JOY_AXIS_TRIGGER_LEFT,0.0)
+	check(not drill.enabled,"LT selects gun once until released")
 	world.pointer_pixel = Vector2(450,140)
-	trigger(JOY_AXIS_TRIGGER_RIGHT,0.79)
 	for i in 12:
 		await physics_frame
-	check(train.rounds.filter(func(r): return r.mesh.visible).size()>=3,"RT held fires repeated rounds")
-	trigger(JOY_AXIS_TRIGGER_RIGHT,0.0)
-	check(not world.fire_pad_held,"RT release ends burst")
+	check(train.rounds.filter(func(r): return r.mesh.visible).size()>=3,"LT held fires repeated rounds")
+	trigger(JOY_AXIS_TRIGGER_LEFT,0.0)
+	check(not world.fire_pad_held,"LT release ends burst")
 	var seen_lock := false
 	var seen_missile := false
 	var seen_beam := false
@@ -307,11 +368,11 @@ func combat_check() -> void:
 	check(not train.enabled and train.active_targets()==0 and train.warning_sources().is_empty(),"F5 stops combat and clears threats")
 	trigger(JOY_AXIS_TRIGGER_LEFT,1.0)
 	trigger(JOY_AXIS_TRIGGER_LEFT,0.0)
-	world.pointer_pixel = world.camera.unproject_position(drill.drone.global_position)
+	world.camera.look_at(drill.drone.global_position)
 	trigger(JOY_AXIS_TRIGGER_RIGHT,0.9)
 	await physics_frame
 	await physics_frame
-	check(drill.enabled and drill.cooldown>3.8 and drill.contact_key=="CORE","LT selects beam and RT fires")
+	check(drill.enabled and drill.cooldown>3.8 and drill.contact_key=="CORE","RT selects beam and fires")
 	trigger(JOY_AXIS_TRIGGER_RIGHT,0.97)
 	check(not world.fire_requested,"RT does not repeat beam while held")
 	trigger(JOY_AXIS_TRIGGER_RIGHT,0.0)

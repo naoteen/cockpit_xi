@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+cold GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.199998, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+PASS S03 coastal pad 
+panels GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 6050 K 295.0
+lift LOW SPEED xyz (0.0, 51.68531, 0.0) v (0.0, 5.985416, 0.0) deg (0.0, 0.0, 0.0) fan 95164 wing 0 W 2492263 K 308.3
+hover HOVER xyz (0.0, 55.21349, 0.0) v (0.0, -0.008398, 0.0) deg (0.0, 0.0, 0.0) fan 95165 wing 0 W 1814192 K 310.4
+PASS retraction 
+accelerate HOVER xyz (0.0, 55.21169, -0.784216) v (0.0, 0.001404, -1.862672) deg (0.0, 0.0, 0.0) fan 94860 wing 112 W 2542701 K 311.7
+speed CRUISE xyz (-0.0, 56.27005, -238.1677) v (-0.0, 0.187969, -50.89508) deg (0.016261, 0.0, -0.0) fan 8111 wing 85311 W 5295999 K 315.1
+PASS coastal cruise (-0.0, 0.187969, -50.89508)
+brake TRANSITION xyz (0.0, 55.90357, -344.8027) v (0.0, -0.251612, -32.58318) deg (-0.013917, -0.0, 0.0) fan 57956 wing 37716 W 1111853 K 315.1
+energy TRANSITION xyz (0.0, 55.83403, -354.2937) v (0.0, -0.214598, -30.82015) deg (-0.012073, -0.0, 0.0) fan 62024 wing 33651 W 1186562 K 315.1
+fault TRANSITION xyz (0.0, 55.75281, -366.1799) v (0.0, -0.208722, -28.74541) deg (-0.008813, -0.0, 0.0) fan 64142 wing 29283 W 1225465 K 315.1
+PASS clear of terrain 39.8117830038081
+PASS S03 alert 2
+MK2 FAILURES 0

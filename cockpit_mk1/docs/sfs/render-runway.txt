@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+cold GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.199998, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+roll GROUND xyz (0.0, 2.199998, -2.284624) v (0.0, 0.0, -7.947396) deg (0.0, 0.0, 0.0) fan 0 wing 751 W 4723373 K 298.0
+run GROUND xyz (0.0, 2.199998, -18.43065) v (0.0, 0.0, -26.08525) deg (0.0, 0.0, 0.0) fan 0 wing 8491 W 9815589 K 304.3
+PASS roll on wheels (0.0, 0.0, -26.08525)
+PASS runway-roll 
+rotate CRUISE xyz (-0.004885, 6.535132, -119.5657) v (-0.00503, 6.188501, -53.25225) deg (16.81017, 0.007225, 0.003956) fan 0 wing 124244 W 4418630 K 311.4
+PASS wing takeoff 4.33513193130493
+PASS runway-lift 
+climb CRUISE xyz (-0.013706, 20.25979, -197.0548) v (-0.006463, 11.81543, -51.12685) deg (18.20205, 0.007744, 0.000027) fan 0 wing 112189 W 3806584 K 311.4
+climbing turn CRUISE xyz (6.724809, 41.04579, -288.1637) v (11.1465, 9.335446, -49.7941) deg (8.239621, -24.88276, -37.60148) fan 0 wing 92095 W 4067734 K 311.4
+turn TRANSITION xyz (66.34596, 52.62384, -393.3897) v (36.67082, -0.309839, -35.11543) deg (-2.208854, -78.44598, -39.82973) fan 104767 wing 27150 W 6171931 K 311.4
+cruise CRUISE xyz (284.9339, 53.57279, -462.098) v (53.99616, 0.001137, -3.003535) deg (0.001458, -89.9222, 0.005093) fan 8500 wing 86387 W 2447537 K 311.4
+PASS cruise and turn (53.99616, 0.001137, -3.003535)
+PASS runway-turn 
+LT GLIDE xyz (354.6043, 53.57228, -464.5546) v (49.40048, -0.012877, -1.127261) deg (-0.000072, -89.31549, -0.001329) fan 9029 wing 84326 W 734106 K 311.4
+stop HOVER xyz (659.6786, 52.41182, -469.1523) v (0.000249, -0.0, -0.000004) deg (-0.002321, -89.19243, 0.0) fan 94931 wing 0 W 1809819 K 316.8
+PASS hover stop (659.6786, 52.41182, -469.1523)
+PASS runway-stop 
+MK2 FAILURES 0

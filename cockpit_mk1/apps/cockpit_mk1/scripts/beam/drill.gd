@@ -31,6 +31,7 @@ var shock_time := -1.0
 var center := Vector3.ZERO
 var impact_at := Vector3.ZERO
 var hits := 0
+var gun_hits := {}
 var zoom := 1.0
 var angle := 0.0
 var auto_again := false
@@ -62,6 +63,7 @@ func stop() -> void:
 	fx = null
 
 func reset() -> void:
+	gun_hits.clear()
 	stop()
 	enabled = true
 	frame = 0
@@ -196,7 +198,11 @@ func step(dt: float) -> void:
 	if request and enabled:
 		request = false
 		var pixel: Vector2 = world.aiming_pixel()
-		if not world.chasing and world.right_started_usec<0 and world.get_viewport().get_visible_rect().has_point(pixel) and not world.cockpit.screen_covered(world.camera,pixel,5):
+		if not world.chasing and world.right_started_usec<0 and is_instance_valid(world.locked_target):
+			fire(world.spread_point(world.lock_point),true)
+		elif not world.chasing and world.right_started_usec<0 and world.auto_lock:
+			fire(world.ship.to_global(world.eye_point)-world.ship.global_basis.z*525.0)
+		elif not world.chasing and world.right_started_usec<0 and world.get_viewport().get_visible_rect().has_point(pixel) and not world.cockpit.screen_covered(world.camera,pixel,5):
 			var eye: Vector3 = world.camera.project_ray_origin(pixel)
 			var ray: Vector3 = world.camera.project_ray_normal(pixel)
 			var distance := 525.0
@@ -226,14 +232,15 @@ func step(dt: float) -> void:
 		if delay_sound<0:
 			cue("blast")
 
-func fire(point: Vector3) -> bool:
+func fire(point: Vector3, locked:=false) -> bool:
 	if not enabled or cooldown>0.0001:
 		return false
 	var muzzle: Vector3 = world.ship.to_global(Vector3(1.77,-0.71,-2.29))
+	if world.ship.has_method("muzzle"): muzzle=world.ship.muzzle("BEAM")
 	var axis := muzzle.direction_to(point)
 	if axis.length_squared()<0.5:
 		return false
-	var end := muzzle+axis*525.0
+	var end := muzzle+axis*(maxf(525.0,muzzle.distance_to(point)+20.0) if locked else 525.0)
 	var wall: Dictionary = world.training.occlusion(muzzle,end,world.ship.get_rid())
 	end = wall.get("position",end)
 	if muzzle.distance_to(end)<0.1:
@@ -277,6 +284,25 @@ func fire(point: Vector3) -> bool:
 	status = "MELT"
 	cue("cut")
 	fx.impact(impact_at,axis)
+	return true
+
+func gun_contact(a: Vector3, b: Vector3) -> bool:
+	if drone.exploded or a.is_equal_approx(b) or Geometry3D.get_closest_point_to_segment(drone.position,a,b).distance_to(drone.position)>7.0:
+		return false
+	var hits: Dictionary = drone.trace(a,b,0.08)
+	if hits.is_empty():
+		return false
+	var key: String = hits.find_key(hits.values().min())
+	var point: Vector3 = a+a.direction_to(b)*hits[key]
+	fx.sparks(point,14,5.0,0.25)
+	gun_hits[key] = gun_hits.get(key,0)+1
+	if gun_hits[key] >= (14 if key=="CORE" else 6):
+		if key=="CORE":
+			explode()
+		elif key in ["OPTICS","PLATE"]:
+			drone.disable(key)
+		else:
+			separate(key,false)
 	return true
 
 func update_damage(dt: float) -> void:

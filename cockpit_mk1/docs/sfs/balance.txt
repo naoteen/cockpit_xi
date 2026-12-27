@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS passive recovery [-16.0, 0.0, 0.0, 16.0, 0.87491601705551, 4, false]
+PASS passive recovery [-9.0, -2.0, -0.18, 11.0626497268677, 0.79670202732086, 4, false]
+PASS passive recovery [0.0, -6.0, 0.0, 9.3627758026123, 0.87430882453918, 4, false]
+PASS passive recovery [16.0, 0.0, 0.0, 16.0, -0.87416505813599, 4, false]
+PASS passive recovery [9.0, 2.0, 0.18, 11.2345390319824, -0.56763172149658, 4, false]
+PASS passive recovery [0.0, 6.0, 0.0, 13.7849407196045, 0.87624835968018, 4, false]
+MK2 FAILURES 0

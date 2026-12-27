@@ -1,0 +1,24 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cold GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.2, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+takeoff LOW SPEED xyz (0.0, 21.75822, 0.0) v (0.0, 5.985398, 0.0) deg (0.0, 0.0, 0.0) fan 95148 wing 0 W 2491834 K 301.9
+hover HOVER xyz (0.0, 25.28418, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1809746 K 309.9
+PASS S02 paid hover 1803696.125
+throttle LOW SPEED xyz (0.0, 25.2869, -2.089586) v (0.0, 0.017813, -7.519665) deg (0.0, 0.0, 0.0) fan 94033 wing 1787 W 6340048 K 310.8
+accelerate CRUISE xyz (-0.0, 26.44572, -1280.49) v (-0.0, 0.000013, -51.06112) deg (0.000618, 0.0, 0.0) fan 8540 wing 86391 W 1855851 K 312.0
+PASS S02 wing takeover 162263.469726563
+turn CRUISE xyz (-3.941103, 26.35416, -1382.336) v (-5.595633, -0.070081, -50.65711) deg (-0.268975, 8.589576, 16.27591) fan 15204 wing 85294 W 2104068 K 312.0
+PASS S02 turn 
+airbrake TRANSITION xyz (-36.61493, 25.55467, -1549.83) v (-4.782337, -0.069217, -21.61221) deg (-0.002347, 12.47734, 0.00091) fan 78008 wing 17108 W 1488259 K 312.0
+approach HOVER xyz (-49.79076, 25.29456, -1609.372) v (-0.000096, -0.000001, -0.000015) deg (-0.002187, 12.47734, 0.000847) fan 94931 wing 0 W 1809780 K 315.9
+land GROUND xyz (-49.79317, 2.190862, -1609.372) v (0.0, -0.0, -0.0) deg (-0.002187, 12.47734, 0.000847) fan 0 wing 0 W 6167 K 323.1
+settle GROUND xyz (-49.79317, 2.190862, -1609.372) v (0.0, -0.0, -0.0) deg (-0.002187, 12.47734, 0.000847) fan 0 wing 0 W 6167 K 323.1
+PASS S02 landed [(-49.79317, 2.190862, -1609.372), (0.0, -0.0, -0.0)]
+off GROUND xyz (-49.79317, 2.190862, -1609.372) v (0.0, 0.0, -0.0) deg (-0.002187, 12.47734, 0.000847) fan 0 wing 0 W 0 K 323.1
+PASS shutdown 
+modes { "DEGRADED": 0.03333333333333, "GROUND": 0.08333333333333, "HOVER": 4.23333333333332, "LOW SPEED": 5.08333333333332, "TRANSITION": 17.7666666666669, "CRUISE": 19.0666666666669 } free residual J, source J, contact J, peak K [96585.2667427972, 166615294.157659, -20792.196239269, 323.068392368077]
+PASS C04 energy error 0.00057969028132
+MK2 FAILURES 0

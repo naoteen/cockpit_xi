@@ -32,7 +32,7 @@ func footprint(body,n: int) -> PackedVector2Array:
 	var foot: Dictionary=body.machine.definitions["FOOT_"+SIDES[n]]
 	for x in [-1,1]:
 		for z in [-1,1]:
-			var p: Vector3=body.to_global(sole[n]+Vector3(x*(foot.box.x/2-0.025),0,z*(foot.box.z/2-0.025)))
+			var p: Vector3=body.to_global(sole[n]+Vector3(x*(foot.box.x/2-0.025),0,foot.com.z+z*(foot.box.z/2-0.025)))
 			result.append(Vector2(p.x,p.z))
 	return result
 
@@ -83,7 +83,9 @@ func absorb(body,dt: float) -> void:
 		for n in 2:
 			var side: String=SIDES[n]
 			var authority: float=minf(body.machine.factor("KNEE_"+side),body.machine.factor("FOOT_"+side))
-			var origin: Vector3=body.to_global(sole[n])
+			# The ankle pivot may sit ahead of the contact patch centre.
+			var foot: Dictionary=body.machine.definitions["FOOT_"+side]
+			var origin: Vector3=body.to_global(sole[n]+Vector3.BACK*foot.com.z)
 			var q:=PhysicsRayQueryParameters3D.create(origin+Vector3.UP,origin+Vector3.DOWN*(0.08+absf(v.y)*dt),body.collision_mask,[body.get_rid()])
 			var hit: Dictionary=body.get_world_3d().direct_space_state.intersect_ray(q)
 			if hit.is_empty() or authority<=0: continue

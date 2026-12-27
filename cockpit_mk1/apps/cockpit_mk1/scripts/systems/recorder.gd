@@ -39,8 +39,10 @@ func frame(obs: Dictionary, delta: float) -> void:
 		return
 	var now := Time.get_ticks_msec()
 	history.append(1000.0*delta)
-	if obs.has("mk2"):
-		var signature: String=obs.indications.mode+"/"+obs.mk2.motion+"/"+obs.mk2.support.get("phase","")
+	if obs.has("mk2") or obs.has("sfs"):
+		var signature: String=obs.indications.mode
+		if obs.has("mk2"): signature+="/"+obs.mk2.motion+"/"+obs.mk2.support.get("phase","")
+		else: signature+="/"+obs.sfs.cargo
 		if previous_mode!=signature:
 			write("motion",signature,obs.sim_time_s)
 			previous_mode=signature

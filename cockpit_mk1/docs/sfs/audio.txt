@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Scenario ["PAD B", "CONTACT", "GEAR JAM", "SIM  /  LAUNCH", "GEAR JAM", "", "RESTORED"]
+Mix rate 44100.0 frames 110592 dropped 0 shots 15 voices 11 peak dBFS -7.60089446637952
+AUDIO CHECK PASS

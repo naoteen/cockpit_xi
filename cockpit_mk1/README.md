@@ -1,14 +1,20 @@
 # TERN　｜　COCKPIT Mk.I
 
-## TERN Mk.II　Phase 1〜3
+## TERN Mk.II　SFS先行 / REV3
 
-既定は Mk.I。Mk.II は [Start-Mk2.cmd](Start-Mk2.cmd) で起動。自動デモは `.\Start-Mk2.cmd demo`。Godotでは scenes/mk2.tscn を選択する。
+[正規仕様](../TERN_MK2_SFS_FIRST_SPEC_REV3.md) は旧版を置き換える。既定シーンは引き続きMk.I。
 
-[操縦ガイド](docs/MK2_FLIGHT_MANUAL.md) · [試験結果・画像・性能](docs/MK2_VERIFICATION.md) · [共通機械モデル](docs/MK2_MACHINE_ARCHITECTURE.md) · [エネルギー](docs/MK2_ENERGY_MODEL.md) · [外装と脚](docs/MK2_ASSETS.md)
+- [SFSの起動](Start-SFS.cmd)　冷間始動から操縦。自動見本は `.\Start-SFS.cmd trip` でパッド移動、`.\Start-SFS.cmd demo` で滞空・巡航・故障。`.\Start-SFS.cmd runway` は滑走離陸、`.\Start-SFS.cmd vtol` は垂直離陸。どちらも巡航・旋回・ホバー停止まで自動実行。`.\Start-SFS.cmd fast` は海側で全開加速から制動、再ホバーまで。V で昇降率補助、WASD / 左スティック上下で低速移動、I・K / RT・LT で速度指令を増減。Pで手動推力に切替。
+- [重機動MSの起動](Start-Mk2.cmd)　`.\Start-Mk2.cmd demo` は四脚機の連続跳躍、`.\Start-Mk2.cmd legacy` は旧滞空型。現行MSは四脚支持で Space / RB を押して跳躍。降下時は同じ入力で制動。
+- `.\Start-SFS.cmd loaded` は12 t荷重、`.\Start-SFS.cmd dock` はMSとの接続試験。 `.\Start-SFS.cmd dock-demo` は四点固定・離陸・空中離脱の自動デモ。PowerShell実行ポリシー変更は不要。
+
+[SFS操縦ガイド](docs/SFS_FLIGHT_MANUAL.md) · [SFS検証](docs/SFS_VERIFICATION.md) · [MS操縦ガイド](docs/MK2_FLIGHT_MANUAL.md) · [MS検証](docs/MK2_VERIFICATION.md) · [共通契約](docs/MK2_MACHINE_ARCHITECTURE.md) · [動力](docs/MK2_ENERGY_MODEL.md) · [外装](docs/MK2_ASSETS.md) · [手動評価票](docs/SFS_TO_MS_FEEDBACK.md)
 
 ## D-07 対機訓練
 
-通常起動後、1 で給電して F5 を押すと、敵機が基地上空を移動しながら小型ミサイルとビームを撃ちます。Xbox では RT で射撃、LT で武器切替。中央 MFD の TRAIN からも開始できます。[操作と画面](docs/AR_TRAINING.md)
+通常起動ではMSとSFSが同じ基地に並び、Xbox Xで操縦席を切り替えます。ESCメニューの「ホットスタート」を2回押すと、両機が推進準備済みの状態で再開します。冷間状態からは各機で1〜5を順に操作します。
+
+MSで給電して F5 を押すと、敵機が基地上空を移動しながら小型ミサイルとビームを撃ちます。MSでは RT でビーム、LT で機銃、B で自動照準切替。中央 MFD の TRAIN からも開始できます。[操作と画面](docs/AR_TRAINING.md)
 
 ## ビームの部位破壊プレビュー
 

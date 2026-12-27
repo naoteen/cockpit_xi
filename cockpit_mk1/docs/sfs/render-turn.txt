@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+cold GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+battery GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+idle GROUND xyz (0.0, 2.199998, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+climb LOW SPEED xyz (0.0, 15.76923, 0.0) v (0.0, 5.997604, 0.0) deg (0.0, 0.0, 0.0) fan 94862 wing 0 W 2485806 K 300.5
+turn east LOW SPEED xyz (1.629682, 38.23782, 0.80734) v (0.413382, 6.052771, 0.48154) deg (-1.73299, -79.80343, -5.875598) fan 94637 wing 0 W 2676070 K 305.6
+clearance LOW SPEED xyz (2.025681, 56.28956, 1.508718) v (0.004295, 5.990143, 0.008429) deg (0.001413, -88.31455, 0.004076) fan 95087 wing 0 W 2494751 K 309.1
+hover HOVER xyz (2.027741, 59.8216, 1.512747) v (-0.000019, -0.00841, -0.000039) deg (0.000277, -88.31455, 0.000596) fan 95166 wing 0 W 1814209 K 311.1
+PASS east hover 
+RT TRANSITION xyz (30.65389, 60.04055, 0.670278) v (32.91589, 0.364097, -0.968593) deg (0.001953, -88.31455, 0.000371) fan 63167 wing 35163 W 12737624 K 313.0
+accelerate CRUISE xyz (222.3585, 60.97667, -4.970673) v (89.03099, -0.017582, -2.619738) deg (0.00693, -88.31455, -0.000001) fan 10571 wing 83748 W 25149035 K 323.1
+bank CRUISE xyz (616.3229, 59.98802, 56.55686) v (128.3036, -0.130152, 49.68668) deg (-0.426997, -112.8402, -31.236) fan 68900 wing 81952 W 37817936 K 330.8
+PASS banked turn -1.62822781734713
+PASS sea-turn 
+level CRUISE xyz (864.1981, 60.48421, 171.3684) v (141.1571, 0.177464, 68.83733) deg (0.089352, -116.0427, -0.909863) fan 15543 wing 75370 W 41483582 K 333.4
+PASS aligned after turn [0.05201084332291, -0.49246597290039]
+LT GLIDE xyz (1182.16, 60.52324, 326.723) v (127.2612, -0.001369, 62.16802) deg (-0.001212, -116.0348, 0.021918) fan 20982 wing 74018 W 944013 K 333.8
+emergency LOW SPEED xyz (1522.798, 59.62001, 493.1187) v (6.173401, -0.031746, 3.015565) deg (-0.002132, -116.0344, -0.0) fan 93374 wing 1680 W 2416544 K 333.8
+recover HOVER xyz (1530.376, 59.58031, 496.8199) v (0.003766, 0.00001, 0.00184) deg (-0.002132, -116.0344, -0.0) fan 94931 wing 0 W 1811270 K 333.8
+PASS recover in bounds [(1530.376, 59.58031, 496.8199), 85000000.0]
+MK2 FAILURES 0

@@ -84,3 +84,21 @@
 ## 2026-12-26　TERN Mk.II / Phase 1〜3
 
 [改訂2](../TERN_MK2_PHASE1_3_SPEC_REV2.md) を採用。既定のMk.Iと別に [Mk.II](docs/MK2_FLIGHT_MANUAL.md) を選択可能。共通部品・有限推力・電力収支・固定SFS試験・二脚支持の限定L3まで実装。Mk.Iの139件、ビーム88件、沿岸535地点を再確認。[検証書](docs/MK2_VERIFICATION.md)に実測値、画像、未評価範囲を記載。以降のPhaseは未着手。
+
+## TERN Mk.II　SFS先行 REV3
+
+[REV3](../TERN_MK2_SFS_FIRST_SPEC_REV3.md) を正規仕様として旧版を置換。SFS単体、12 t固定荷重、実MSとの地上固定・操作権限・空中離脱を試験。旧MSを残し、跳躍型を別シーンで追加。[検証記録](docs/SFS_VERIFICATION.md)。G6の手動評価と調整は未完了。Phase 4保留、Phase 6削除。FIELD、外部API、ローカルLLM連携は今回の範囲外。
+
+### REV3　跳躍とホバーの操縦調整
+
+- [MS](docs/MK2_FLIGHT_MANUAL.md) は地上の姿勢噴射と平行移動を禁止。両足で支持してから1回の跳躍を許可し、降下中は推力上限を共有して再上昇を抑止。
+- [SFS](docs/SFS_FLIGHT_MANUAL.md) は低速並進と巡航スロットルを分離。RT / LT は増減。正常時のホバーと全開水平巡航を発電で維持。沿岸で全開からホバーに復帰する fast を追加。[入力・機械・描画の検証](docs/SFS_VERIFICATION.md) を参照。
+
+### REV3　高速飛行の横滑りと前後の着地安定性
+
+- [SFS](docs/SFS_VERIFICATION.md) は対気速度依存の横力、尾部モーメント、バンク旋回補助を追加。V/Sの役割と手動揚力を区別し、HUDの速度記号を機体座標で統一。Start-SFS.cmd turn で海上旋回を確認できる。
+- [MS](docs/MK2_VERIFICATION.md) はつま先と踵を延長し、足裏・重心・支持面・甲板上の固定点を再調整。前後6条件で動力なしの両足支持を確認。歩行と完全転倒からの起立は含まない。
+
+### MS 四脚化・STAND・連続跳躍
+
+MSを四脚に再設計し、脚ごとの着地予測と荷重分配を実装。Start-Mk2.cmd demo で連続跳躍、Start-SFS.cmd dock-demo で四点固定から空中離脱まで再生。[試験と設定](docs/MK2_VERIFICATION.md)・[操縦ガイド](docs/MK2_FLIGHT_MANUAL.md)。

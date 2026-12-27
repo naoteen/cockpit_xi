@@ -34,7 +34,8 @@ var next_shot := 0.0
 var hits := 0
 var misses := 0
 var revision := 0
-var observed_positions: Array[Vector3] = []
+var observed_positions: Dictionary = {}
+var presented_targets: Dictionary = {}
 var presented_positions: Array[Vector3] = []
 var next_display := 0.0
 var last_display := -1.0
@@ -227,6 +228,7 @@ func command(index: int) -> void:
 				opponent.begin(self)
 			observed_positions.clear()
 			presented_positions.clear()
+			presented_targets.clear()
 			lock_sources.clear()
 			for k in launchers.size():
 				launchers[k].visible = enabled and not duel
@@ -279,6 +281,11 @@ func summary() -> Dictionary:
 func tick(dt: float, ship: RigidBody3D, eye: Vector3, powered: bool) -> void:
 	time += dt
 	if not enabled:
+		if powered:
+			update_rounds(dt,ship.get_rid())
+		else:
+			for round in rounds: round.mesh.hide()
+		if time>=flash_until: muzzle_flash.hide()
 		return
 	if not powered:
 		command(20)
@@ -310,7 +317,8 @@ func tick(dt: float, ship: RigidBody3D, eye: Vector3, powered: bool) -> void:
 	if time>=next_display-0.0001:
 		next_display += DISPLAY_STEP
 		last_display = time
-		presented_positions.assign(observed_positions)
+		presented_targets=observed_positions.duplicate()
+		presented_positions.assign(presented_targets.values())
 
 func air_launch(muzzle: Vector3, destination: Vector3) -> void:
 	var axis := muzzle.direction_to(destination)
@@ -455,19 +463,19 @@ func observe(eye: Vector3, self_rid: RID) -> void:
 	observed_positions.clear()
 	for target in targets:
 		var position := target.global_position
-		if target.visible and eye.distance_to(position)<=525.0 and occlusion(eye,position,self_rid).is_empty():
-			observed_positions.append(position)
+		if target.visible and occlusion(eye,position,self_rid).is_empty():
+			observed_positions[target]=position
 
-func fire(origin: Vector3, direction: Vector3, muzzle: Vector3) -> bool:
-	if not enabled or time < next_shot-0.0001:
+func fire(origin: Vector3, direction: Vector3, muzzle: Vector3, locked:=false, distance:=0.0) -> bool:
+	if time < next_shot-0.0001:
 		return false
 	for round in rounds:
 		if round.mesh.visible:
 			continue
 		next_shot = time+SHOT_STEP
-		var ray := (origin+direction.normalized()*105.0-muzzle).normalized()
+		var ray := direction.normalized() if locked else (origin+direction.normalized()*105.0-muzzle).normalized()
 		round.velocity = ray*260.0
-		round.expires = time+1.28
+		round.expires = time+maxf(1.28,distance/260.0+0.1)
 		round.mesh.global_position = muzzle
 		round.mesh.look_at(muzzle+ray,Vector3.UP if absf(ray.y)<0.985 else Vector3.RIGHT)
 		round.mesh.show()
@@ -520,7 +528,7 @@ func update_rounds(dt: float, self_rid: RID) -> void:
 		var limit := end
 		if duel and nearest>=0:
 			limit = from+from.direction_to(end)*sqrt(nearest_distance)
-		if duel and opponent.gun_contact(from,limit):
+		if beam!=null and is_instance_valid(beam.drone) and beam.gun_contact(from,limit):
 			round.mesh.hide()
 		elif nearest>=0:
 			targets[nearest].hide()

@@ -22,6 +22,10 @@ const SCENIC := {
 }
 var scenic_view := false
 var mk2:=false
+var sfs:=false
+var link
+var partner: RigidBody3D
+var level_button:=false
 var eye_point := Vector3(0,0.42,-0.62)
 const RIGHT_HOLD_US := 280_000
 const EXTERIOR_LAYER := 2
@@ -69,6 +73,12 @@ var visual_measure := VisualMeasure.new()
 var training := Training.new()
 var beam := preload("res://scripts/beam/drill.gd").new()
 var fire_requested := false
+var locked_target: Node3D
+var lock_point := Vector3.ZERO
+var auto_lock := false
+var pad_aim := false
+var next_enemy_sample:=0.0
+var sampled_enemy: Node3D
 var fire_mouse_held := false
 var fire_key_held := false
 var fire_pad_held := false
@@ -81,6 +91,7 @@ var pointer_pixel := Vector2.ZERO
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	test = "--test" in args
+	sfs=ship.has_method("classify")
 	mk2=ship.has_method("build_shell")
 	if mk2:
 		eye_point=ship.machine.vec(ship.machine.spec.eye)
@@ -98,7 +109,7 @@ func _ready() -> void:
 			if arg.begins_with("--fixture="):
 				ship.plant.fixture = arg.get_slice("=",1)
 		if not test:
-			book.open(ship.cfg,data_dir.path_join("mk2") if mk2 else data_dir)
+			book.open(ship.cfg,data_dir.path_join("sfs" if sfs else "mk2") if mk2 else data_dir)
 			book.write("fixture",ship.plant.fixture,0)
 	add_child(art)
 	if art.field:
@@ -129,6 +140,12 @@ func _ready() -> void:
 		art.box(shell,Vector3(0,-0.66,-1.79),Vector3(0.09,0.09,0.40),"4b5d71")
 	for mesh in shell.find_children("*","GeometryInstance3D",true,false):
 		mesh.layers = EXTERIOR_LAYER
+	if mk2 and not preview_scene and "--dock" not in args and "--loaded" not in args and (not test or "--pair" in args) and (sfs or ship.get("flare")!=null):
+		spawn_partner()
+	if sfs and "--dock" in args:
+		link=preload("res://scripts/sfs/coupler.gd").new()
+		link.stage(ship)
+		link.ms.mount.visible=true
 	var layout := Layout.instantiate()
 	cockpit.add_child(layout)
 	cockpit.build(art,layout)
@@ -162,6 +179,11 @@ func _ready() -> void:
 	menu.configure(self, data_dir, test or preview_scene, "--hd" in args)
 	set_view("--chase" in args)
 	pointer_pixel = get_viewport().get_visible_rect().size/2
+	var start_mode: String = get_tree().get_meta("tern_start","cold")
+	get_tree().remove_meta("tern_start")
+	if start_mode=="hot" and not preview_scene and not link:
+		hot_start(ship)
+		if partner: hot_start(partner)
 	if preview_scene:
 		preview_sound = "--sound" in args
 		preview_dark = ship.panel.current.duplicate(true)
@@ -203,7 +225,7 @@ func _ready() -> void:
 		panel.world_grid = false
 		panel.mode = 0
 		beam.start(self,true)
-	elif not preview_scene:
+	elif not preview_scene and (not sfs or partner):
 		beam.start(self,false)
 		training.beam = beam
 		Input.joy_connection_changed.connect(joy_connection_changed)
@@ -212,6 +234,34 @@ func _ready() -> void:
 	panel.show_obs(obs)
 	cockpit.set_obs(obs,0.0,destination)
 	print("TERN ready / 60 Hz / ", ProjectSettings.get_setting("physics/3d/physics_engine")," / ", DisplayServer.get_name())
+
+func spawn_partner() -> void:
+	var script = preload("res://scripts/physics/heavy.gd") if sfs else preload("res://scripts/sfs/aircraft.gd")
+	partner=script.new()
+	add_child(partner)
+	partner.terrain_height=ship.terrain_height
+	partner.position.x=ship.position.x+(32.0 if sfs else -32.0)
+	partner.position.z=ship.position.z
+	partner.position.y+=ship.position.y-ship.stance_m
+	var model:=Node3D.new()
+	partner.add_child(model)
+	partner.build_shell(model)
+
+func hot_start(body) -> void:
+	var plant = body.plant
+	plant.battery=true
+	plant.generator="ONLINE"
+	plant.bus=true
+	plant.cooling="AUTO"
+	if mk2:
+		plant.allocate(1.0/60.0,{"lift":0.0} if body.has_method("classify") else {})
+	else:
+		plant.tick(1.0/60.0,0.0,false,false,false)
+	body.command("ARM")
+	if body.get("flare")!=null:
+		body.flare=true
+	if body.has_method("classify"):
+		body.hover=true
 
 func refresh_scenic_readings() -> void:
 	if preview=="beam":
@@ -301,8 +351,11 @@ func sync_notices(obs: Dictionary) -> void:
 		for display in cockpit.displays:
 			display.page.result = ""
 
+func install_controls() -> void:
+	keys.install(menu.values.deadzone,{},sfs,ship.get("flare")!=null)
+
 func apply_preferences() -> void:
-	keys.install(menu.values.deadzone)
+	install_controls()
 	panel.brightness = menu.values.hud_brightness
 	panel.light = menu.values.world
 	panel.style = menu.values.style
@@ -334,6 +387,7 @@ func apply_preferences() -> void:
 func set_view(value: bool) -> void:
 	chasing = value
 	shell.visible = chasing
+	if link and link.mounted: link.ms.mount.visible=chasing
 	camera.set_cull_mask_value(EXTERIOR_LAYER,chasing)
 	cockpit.apply_visibility(not chasing and not scenic_view,menu.values.seams)
 	panel.visible = not scenic_view
@@ -419,6 +473,10 @@ func right_button(pressed: bool, now: int) -> void:
 func switch_label(index: int) -> String:
 	if index<0:
 		return "MANUAL ASSIST"
+	if sfs and ship.has_method("classify"):
+		if index>=30: return ["HOVER","IDLE","REVERSE","TRIM-","TRIM+"][index-30]
+		if index in [5,6,7]: return ["GEAR","BRAKE","ASSIST"][index-5]
+	if index==35: return "FLARE"
 	if mk2 and index in [5,6,7]:
 		return ["CROUCH","BRAKE","ASSIST"][index-5]
 	return keys.PANEL[index]
@@ -441,6 +499,7 @@ func operate(index: int) -> void:
 			notices.commit("mode_change",["GRID","IR","COORD"][index-25])
 		return
 	if index in [20,21,22,23,24,29]:
+		if sfs: return
 		if not preview_scene and ship.plant.instruments:
 			if index in [20,29]:
 				clear_fire()
@@ -471,6 +530,7 @@ func operate(index: int) -> void:
 			"observation_id":ship.panel.current.observation_id},ship.sim_time)
 
 func switch_weapon() -> void:
+	if sfs: return
 	if not preview_scene and ship.plant.instruments:
 		clear_fire()
 		beam.select_weapon(not beam.enabled)
@@ -485,22 +545,55 @@ func read_trigger(event: InputEventJoypadMotion) -> void:
 	if event.axis not in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]:
 		return
 	var held: Dictionary = trigger_down.get_or_add(event.device,{})
-	if event.axis_value <= 0.25:
-		held.erase(event.axis)
-		if event.axis==JOY_AXIS_TRIGGER_RIGHT:
-			fire_pad_held = false
-	elif event.axis_value >= 0.55 and not held.has(event.axis):
+	if event.axis_value >= 0.55 and not held.has(event.axis):
 		held[event.axis] = true
-		if event.axis==JOY_AXIS_TRIGGER_LEFT:
+		if not ship.plant.instruments or chasing or right_started_usec>=0 or console_pointer:
+			return
+		var wants_beam := event.axis==JOY_AXIS_TRIGGER_RIGHT
+		if beam.enabled!=wants_beam:
 			switch_weapon()
-		elif not chasing and right_started_usec<0 and (beam.enabled or training.enabled):
-			fire_pad_held = true
-			fire_requested = true
+		fire_pad_held = not wants_beam
+		fire_requested = true
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT] and event.axis_value<=0.25:
+		if event.axis==JOY_AXIS_TRIGGER_LEFT: fire_pad_held=false
+		if trigger_down.has(event.device): trigger_down[event.device].erase(event.axis)
+		return
+	if event.is_action_released("mk_level"):
+		level_button=false
 	if not is_node_ready() or menu.visible or not active:
 		return
+	if event is InputEventJoypadButton and event.pressed:
+		pad_aim=true
+		refresh_cursor()
+	elif event is InputEventJoypadMotion and absf(event.axis_value)>menu.values.deadzone:
+		pad_aim=true
+		refresh_cursor()
+	if event.is_action_pressed("mk_center"):
+		right_started_usec=-1
+		console_pointer=false
+		preset_view(false)
+		return
+	if event.is_action_pressed("mk_level") and mk2 and ship.get("flare")!=null and ship.leveling:
+		ship.leveling=false
+		level_button=false
+		return
+	if mk2 and ship.leveling and not event.is_action_pressed("mk_menu"):
+		return
+	if event.is_action_pressed("mk_station") and link:
+		dock_control(KEY_TAB)
+		return
+	if event.is_action_pressed("mk_station") and partner:
+		switch_station()
+		return
+	if event.is_action_pressed("mk_level") and mk2 and not preview_scene:
+		level_button=true
+		ship.begin_level()
+		clear_fire()
+		return
 	if event is InputEventJoypadMotion and not preview_scene:
+		if sfs: return # SFS triggers are continuous axes, sampled at the physics rate.
 		read_trigger(event)
 		return
 	if event.is_action_pressed("mk_menu"):
@@ -508,8 +601,30 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if link and event.physical_keycode in [KEY_N,KEY_TAB,KEY_U]:
+			dock_control(event.physical_keycode)
+			return
+		if sfs and ship.has_method("classify"):
+			if event.physical_keycode==KEY_P:
+				ship.command("SPEED")
+				return
+			var commands: Array=[KEY_V,KEY_Z,KEY_R,KEY_BRACKETLEFT,KEY_BRACKETRIGHT]
+			if event.physical_keycode in commands:
+				operate(30+commands.find(event.physical_keycode))
+				return
+			if event.physical_keycode==KEY_J:
+				ship.cycle_fault()
+				return
+		if ship.has_method("configure_frame") and ship.get("flare")!=null and event.physical_keycode==KEY_V:
+			operate(35)
+			return
 		if event.physical_keycode==KEY_F5 and not preview_scene:
 			operate(29)
+			return
+		if event.physical_keycode==KEY_L and not preview_scene:
+			auto_lock=not auto_lock
+			locked_target=null
+			refresh_cursor()
 			return
 		if event.physical_keycode==KEY_B and not preview_scene:
 			switch_weapon()
@@ -524,6 +639,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouse:
 		pointer_pixel = event.position
+		if event is InputEventMouseMotion and not console_pointer and not looking and not event.relative.is_zero_approx():
+			pad_aim=false
 		refresh_cursor()
 	if event is InputEventMouseMotion and looking and right_started_usec<0:
 		aim.x = wrapf(aim.x-event.relative.x*0.004,-PI,PI)
@@ -594,11 +711,12 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mk_capture") and not test and DisplayServer.get_name() != "headless":
 		capture()
 	if event.is_action_pressed("mk_cancel"):
-		operate(-1)
-	if event.is_action_pressed("mk_prev") or event.is_action_pressed("mk_next"):
-		panel.cursor = posmod(panel.cursor + (1 if event.is_action_pressed("mk_next") else -1), keys.PANEL.size())
-		panel.cursor_label = "%s  /  A で操作" % switch_label(panel.cursor)
-		panel.feedback_t = 2.8
+		if event is InputEventJoypadButton and not preview_scene:
+			auto_lock=not auto_lock
+			locked_target=null
+			refresh_cursor()
+		else:
+			operate(-1)
 	if event.is_action_pressed("mk_activate") and panel.cursor>=0:
 		operate(panel.cursor)
 	for k in keys.PANEL.size():
@@ -623,8 +741,9 @@ func capture() -> void:
 	panel.notice("PNG SAVED","" if status==OK else "保存失敗")
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not visual_measure.active():
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not visual_measure.active() and not (test and mk2):
 		active = false
+		level_button=false
 		look(false)
 		ship.pilot.clear_input()
 		if not test and not menu.visible:
@@ -632,18 +751,74 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		active = true
 
+func update_target_lock(eye: Vector3) -> void:
+	locked_target=null
+	if not auto_lock or not ship.plant.instruments or menu.visible:
+		return
+	var samples: Dictionary = training.presented_targets.duplicate() if training.enabled else {}
+	if panel.enemy_clear and is_instance_valid(beam.drone) and not beam.drone.exploded and not beam.drone.landed:
+		samples[beam.drone]=panel.enemy_position
+	var inverse: Basis=ship.global_basis.inverse()
+	var nearest:=INF
+	for target in samples:
+		if not is_instance_valid(target) or not target.visible: continue
+		var point: Vector3=samples[target]
+		var ray:=inverse*(point-eye)
+		if ray.z>=0 or Vector2(ray.x,ray.y).length()>-ray.z*panel.sphere.RING: continue
+		var distance:=eye.distance_squared_to(point)
+		if distance>=nearest or not training.occlusion(eye,point,ship.get_rid()).is_empty(): continue
+		nearest=distance
+		locked_target=target
+		lock_point=point
+
+func spread_point(point: Vector3) -> Vector3:
+	var offset:=Vector2.from_angle(randf()*TAU)*sqrt(randf())*panel.CURSOR_RADIUS
+	var depth: float=-(ship.global_basis.inverse()*(point-ship.to_global(eye_point))).z
+	var scale:=2.0*depth*tan(deg_to_rad(float(menu.values.fov)*0.5))/get_viewport().get_visible_rect().size.y
+	return point+ship.global_basis*Vector3(offset.x,-offset.y,0)*scale
+
 func refresh_cursor() -> void:
 	panel.has_cursor = preview!="beam" and active and not menu.visible and not chasing and not console_pointer
+	panel.auto_lock=auto_lock
+	panel.tracking=is_instance_valid(locked_target) and locked_target.visible
 	panel.console_pointer = console_pointer
 	if panel.has_cursor:
-		panel.aim_world = camera.project_ray_normal(aiming_pixel())
+		panel.aim_world = -ship.global_basis.z if auto_lock else camera.project_ray_normal(aiming_pixel())
+		if is_instance_valid(locked_target) and locked_target.visible:
+			panel.aim_world=camera.global_position.direction_to(lock_point)
 
 func aiming_pixel() -> Vector2:
-	return get_viewport().get_visible_rect().size/2.0 if looking and not console_pointer else pointer_pixel
+	return get_viewport().get_visible_rect().size/2.0 if (auto_lock or looking or pad_aim) and not console_pointer else pointer_pixel
 
 func _physics_process(_dt: float) -> void:
+	if link:
+		link.step(_dt)
+		if link.released and ship!=link.ms: bind_station()
 	if read_controls and active:
-		keys.read(ship.pilot,menu.values.gain)
+		if not mk2 or not ship.leveling: keys.read(ship.pilot,menu.values.gain)
+		if not menu.visible and not console_pointer and right_started_usec<0:
+			var stick:=Vector2(keys.axis("look_l","look_r",1.0),keys.axis("look_up","look_down",1.0))
+			if not stick.is_zero_approx():
+				aim.x=wrapf(aim.x-stick.x*2.0*_dt,-PI,PI)
+				aim.y=clampf(aim.y-stick.y*2.0*_dt,-1.49,1.49)
+				check_console=false
+				pose_camera()
+		if sfs and ship.has_method("classify"):
+			ship.pilot.throttle_axis=keys.axis("throttle_down","throttle_up",1.0)
+	if mk2 and ship.leveling:
+		ship.pilot.clear_input()
+		if not level_button and ship.level_complete(): ship.leveling=false
+	panel.leveling=mk2 and ship.leveling
+	panel.enemy_clear = false
+	if ship.plant.instruments and is_instance_valid(beam.drone) and not beam.drone.exploded and not beam.drone.landed:
+		var target: Vector3 = beam.drone.global_position
+		var sensor: Vector3 = ship.to_global(eye_point)
+		panel.enemy_clear = training.occlusion(sensor,target,ship.get_rid()).is_empty()
+		if panel.enemy_clear and (sampled_enemy!=beam.drone or training.time>=next_enemy_sample-0.0001):
+			panel.enemy_position=target
+			sampled_enemy=beam.drone
+			next_enemy_sample=training.time+training.TRACK_STEP
+	if not panel.enemy_clear: sampled_enemy=null
 	if preview=="beam":
 		if not preview_off:
 			beam.tick(_dt)
@@ -655,27 +830,43 @@ func _physics_process(_dt: float) -> void:
 			training.command(20)
 		training.tick(_dt,ship,ship.to_global(eye_point),live)
 		sync_notices(display_observation())
-	elif not preview_scene:
+	elif not preview_scene and sfs and partner:
+		var ms_eye: Vector3=partner.to_global(partner.machine.vec(partner.machine.spec.eye))
+		training.tick(_dt,partner,ms_eye,partner.plant.instruments)
+		beam.request=false
+		beam.tick(_dt)
+		update_target_lock(ship.to_global(eye_point))
+	elif not preview_scene and not sfs:
 		var eye: Vector3 = ship.to_global(eye_point)
 		training.tick(_dt,ship,eye,ship.plant.instruments)
 		if beam.enabled and not ship.plant.instruments:
 			beam.select_weapon(false)
 			clear_fire()
+		update_target_lock(eye)
 		beam.request = beam.enabled and fire_requested and active
 		beam.tick(_dt)
-		if not beam.enabled and training.enabled and active and not chasing and right_started_usec<0 and (fire_requested or fire_mouse_held or fire_key_held or fire_pad_held):
+		if not beam.enabled and ship.plant.instruments and active and not chasing and right_started_usec<0 and (fire_requested or fire_mouse_held or fire_key_held or fire_pad_held):
 			var pixel := aiming_pixel()
-			if get_viewport().get_visible_rect().has_point(pixel) and not cockpit.screen_covered(camera,pixel,5):
+			if auto_lock or (get_viewport().get_visible_rect().has_point(pixel) and not cockpit.screen_covered(camera,pixel,5)):
 				var muzzle: Vector3 = ship.to_global(Vector3(0,-0.66,-2.00))
-				if training.fire(camera.project_ray_origin(pixel),camera.project_ray_normal(pixel),muzzle):
+				if ship.has_method("muzzle"): muzzle=ship.muzzle("GUN")
+				var direction: Vector3=-ship.global_basis.z if auto_lock else camera.project_ray_normal(pixel)
+				var distance:=0.0
+				if is_instance_valid(locked_target):
+					var point: Vector3=spread_point(lock_point)
+					var index: int=-1 if locked_target==beam.drone else training.targets.find(locked_target)
+					if index>=0:
+						var velocity: Vector3=training.velocities[index]
+						var flight_time:=muzzle.distance_to(point)/260.0
+						for iteration in 3:
+							flight_time=muzzle.distance_to(point+velocity*flight_time)/260.0
+						point+=velocity*flight_time
+					distance=muzzle.distance_to(point)
+					direction=muzzle.direction_to(point)
+				if training.fire(camera.project_ray_origin(pixel),direction,muzzle,auto_lock,distance):
 					notices.commit("shot","TRAIN",0)
 		fire_requested = false
 	var obs := display_observation()
-	panel.enemy_clear = false
-	if obs.indications.live and not chasing and is_instance_valid(beam.drone) and not beam.drone.exploded and not beam.drone.landed:
-		var target: Vector3 = beam.drone.global_position
-		var sensor: Vector3 = ship.to_global(eye_point)
-		panel.enemy_clear = sensor.distance_squared_to(target)<=525.0*525.0 and training.occlusion(sensor,target,ship.get_rid()).is_empty()
 	# Physics occlusion is cached per navigation fix. HUD projection still follows every frame.
 	if obs.sim_time_s != nav_time or destination != nav_goal:
 		nav_time = obs.sim_time_s
@@ -749,3 +940,78 @@ func _exit_tree() -> void:
 	if book.file and is_instance_valid(ship):
 		book.write("end",ship.panel.current,ship.sim_time)
 		book.file.flush()
+
+func dock_control(key: int) -> void:
+	var why: String
+	match key:
+		KEY_N: why=link.clamp_on()
+		KEY_TAB: why=link.select()
+		KEY_U: why=link.release()
+	if why=="":
+		bind_station()
+	else:
+		panel.notice("DECK",why)
+		notices.commit("ui_reject",why)
+
+func switch_station() -> void:
+	clear_fire()
+	ship.pilot.clear_input()
+	ship.leveling=false
+	level_button=false
+	if sfs:
+		ship.throttle=0
+		if ship.online() and ship.sensor_ok(): ship.hover=true
+	shell.visible=true
+	for mesh in shell.find_children("*","GeometryInstance3D",true,false):
+		mesh.layers=1
+	var old=ship
+	ship=partner
+	partner=old
+	sfs=ship.has_method("classify")
+	install_controls()
+	locked_target=null
+	sampled_enemy=null
+	panel.enemy_clear=false
+	trigger_down.clear()
+	bind_station()
+	for mesh in shell.find_children("*","GeometryInstance3D",true,false):
+		mesh.layers=EXTERIOR_LAYER
+	shell.visible=chasing
+	preset_view(false)
+	panel.notice("SFS" if sfs else "MS","")
+
+func bind_station() -> void:
+	if link: ship=link.ms if link.remote else link.carrier
+	shell=ship.mount
+	if camera.get_parent()!=ship:
+		camera.reparent(ship,false)
+		cockpit.reparent(ship,false)
+	if link and link.released:
+		link.carrier.mount.visible=true
+		for mesh in link.carrier.mount.find_children("*","GeometryInstance3D",true,false):
+			mesh.layers=1
+	elif link and link.mounted:
+		link.carrier.mount.visible=chasing
+		link.ms.mount.visible=chasing
+	eye_point=ship.machine.vec(ship.machine.spec.eye)
+	if link and link.mounted and not link.remote:
+		eye_point=link.ms.transform*link.ms.machine.vec(link.ms.machine.spec.eye)
+	cockpit.position=eye_point-Vector3(0,0.42,-0.62)
+	audio.rated_power=ship.cfg.generator_w
+	for display in cockpit.displays:
+		display.page.tab=0
+		display.page.rated_lift=ship.drive.rated_lift
+		display.page.obs={}
+	book.previous_machine=-1
+	reported=-1
+	last_snapshot=""
+	pose_camera()
+	if not link:
+		var obs:=display_observation()
+		panel.show_obs(obs)
+		cockpit.set_obs(obs,ship.sim_time,destination)
+		return
+	var key: String="MS" if link.remote else "SFS"
+	panel.notice(key,"")
+	notices.commit("mode_change",key+"  /  "+link.carrier.cargo)
+	book.write("coupling",link.events.back(),ship.sim_time)

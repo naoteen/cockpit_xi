@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+park GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 0 K 295.0
+start0 GROUND xyz (0.0, 2.199998, 0.0) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start1 GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 650 K 295.0
+start2 GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 7610 K 295.0
+start3 GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+start4 GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+start30 GROUND xyz (0.0, 2.199998, 0.0) v (0.0, 0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 13010 K 295.0
+rise LOW SPEED xyz (0.0, 10.95925, 0.0) v (0.0, 6.023681, 0.0) deg (0.0, 0.0, 0.0) fan 95368 wing 0 W 2501897 K 299.3
+hold HOVER xyz (0.0, 14.51431, 0.0) v (0.0, -0.008469, 0.0) deg (0.0, 0.0, 0.0) fan 95167 wing 0 W 1814227 K 302.3
+PASS S02 coastal hover 
+advance HOVER xyz (0.0, 14.51225, -0.17718) v (0.0, -0.000843, -1.367827) deg (0.0, 0.0, 0.0) fan 94979 wing 52 W 3458966 K 303.0
+gate LOW SPEED xyz (0.0, 14.6482, -113.3773) v (0.0, 0.000052, -17.08106) deg (0.0, 0.0, 0.0) fan 84893 wing 10037 W 1740459 K 309.9
+final HOVER xyz (0.0, 14.51509, -157.5536) v (0.0, 0.000027, 0.018766) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1816965 K 316.0
+center HOVER xyz (0.0, 14.5151, -160.068) v (0.0, 0.0, 0.001997) deg (0.0, 0.0, 0.0) fan 94931 wing 0 W 1810481 K 319.9
+sink GROUND xyz (0.0, 2.199998, -160.0672) v (0.0, 0.0, -0.0) deg (0.0, 0.0, 0.0) fan 1 wing 0 W 6182 K 323.1
+touchdown GROUND xyz (0.0, 2.199998, -160.0672) v (0.0, -0.0, 0.0) deg (0.0, 0.0, 0.0) fan 0 wing 0 W 6050 K 323.1
+PASS S02 pad B [(0.0, 2.199998, -160.0672), 3, false, false]
+PASS S03 coastal stop 
+MK2 FAILURES 0

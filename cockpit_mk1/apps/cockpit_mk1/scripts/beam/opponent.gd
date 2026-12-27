@@ -19,7 +19,6 @@ var fired := false
 var departure := 0.0
 var shots := 0
 var beam_hits := 0
-var gun_hits := {}
 var exercise
 
 func begin(host) -> void:
@@ -139,22 +138,4 @@ func fire_beam(muzzle: Vector3, ship: RigidBody3D) -> void:
 			fx.impact(end,axis)
 
 func gun_contact(a: Vector3, b: Vector3) -> bool:
-	var drill = exercise.beam
-	var drone = drill.drone
-	if drone.exploded or a.is_equal_approx(b) or Geometry3D.get_closest_point_to_segment(drone.position,a,b).distance_to(drone.position)>7.0:
-		return false
-	var hits: Dictionary = drone.trace(a,b,0.08)
-	if hits.is_empty():
-		return false
-	var key: String = hits.find_key(hits.values().min())
-	var point: Vector3 = a+a.direction_to(b)*hits[key]
-	drill.fx.sparks(point,14,5.0,0.25)
-	gun_hits[key] = gun_hits.get(key,0)+1
-	if gun_hits[key] >= (14 if key=="CORE" else 6):
-		if key=="CORE":
-			drill.explode()
-		elif key in ["OPTICS","PLATE"]:
-			drone.disable(key)
-		else:
-			drill.separate(key,false)
-	return true
+	return exercise.beam.gun_contact(a,b)

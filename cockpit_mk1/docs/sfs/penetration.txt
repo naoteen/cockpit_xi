@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS terrain bottom stop powered=false [-0.01532077789307, -0.87459397315979, (0.87, 0.87, 0.87, 0.87), (0.034415, -0.22392, -0.519596)]
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS terrain bottom stop powered=true [-0.01158475875854, -0.84357380867004, (0.866327, 0.822687, 0.87, 0.849233), (0.107051, 0.388775, -0.671001)]
+MK2 FAILURES 0

@@ -11,6 +11,18 @@ static func navigation_fix(obs: Dictionary, goal: float, clock: float) -> Dictio
 	return {"position":pad.position,"label":pad.label,
 		"distance":Vector2(obs.sensors.east.value,obs.sensors.north.value-goal).length()}
 
+static func landing(obs:Dictionary,clock:float) -> Dictionary:
+	var reading:Dictionary=obs.get("landing",{})
+	if not fresh(obs,reading,clock): return {}
+	for source in ["altitude_agl","velocity_world","position_world","pitch","roll","heading"]:
+		if not valid(obs,source,clock): return {}
+	return reading.value
+
 static func valid(obs: Dictionary, key: String, clock: float) -> bool:
 	var sensor: Dictionary = obs.get("sensors",{}).get(key,{})
-	return sensor.get("valid",false) and clock-float(sensor.sample_time_s) <= MAX_AGE
+	return fresh(obs,sensor,clock)
+
+static func fresh(obs: Dictionary, sensor: Dictionary, clock: float) -> bool:
+	if not sensor.get("valid",false) or sensor.get("value")==null: return false
+	var age:=clock-float(sensor.sample_time_s)
+	return age>=-0.00001 and age<=MAX_AGE and sensor.get("machine_id")==obs.get("machine_id") and sensor.get("sequence")==obs.get("sequence")

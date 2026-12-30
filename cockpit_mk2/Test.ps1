@@ -2,7 +2,7 @@ param([switch]$Baseline,[switch]$Strict,[string]$Godot=$env:GODOT4)
 $ErrorActionPreference='Stop'
 if (!$Godot) { $Godot=(Resolve-Path "$PSScriptRoot\..\software\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe").Path }
 $project=Join-Path $PSScriptRoot app
-$stage=if ($Baseline) {'M0'} else {'M4'}
+$stage=if ($Baseline) {'M0'} else {'M5'}
 function Get-FlightDigest([string]$Path) {
     $sha=[System.Security.Cryptography.SHA256]::Create()
     try {return [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($Path))).Replace('-','').ToLowerInvariant()}
@@ -37,7 +37,7 @@ if ($LASTEXITCODE -or (Select-String 'ERROR:' "$out\import.txt" -Quiet)) {throw 
 $cases=@('ms_brake','sfs_jump','sfs_turn','sfs_runway','hot_check','sfs_input','sfs_view','sfs_jumpview','sfs_stand','sfs_penetration','sfs_envelope','sfs_dock','sfs_alignment','sfs_balance','sfs_support')
 if (!$Baseline) {$cases+=@('trial_check','trial_pilot-ms','trial_pilot-sfs','trial_pilot-experimental','m2_compare','m2_ports','m2_stand','m2_support','m2_penetration','m2_envelope',
     'm25_descent','m3_rig','m2_compare-all','m2_stand-all','m2_support-all','m2_penetration-all',
-    'm3_pilot-all','m3_pilot-ref03','m3_pilot-m2403','m3_pilot-all03','m4_compare-0','m4_compare-1','m4_compare-2','m4_compare-3','m4_compare-4','m4_compare-5','m4_compare-6','m4_preview','m4_preview-side','m4_preview-diagonal','m4_trial')}
+    'm3_pilot-all','m3_pilot-ref03','m3_pilot-m2403','m3_pilot-all03','m4_compare-0','m4_compare-1','m4_compare-2','m4_compare-3','m4_compare-4','m4_compare-5','m4_compare-6','m4_preview','m4_preview-side','m4_preview-diagonal','m4_trial','m5_compare','m5_encounter')}
 $known=0
 foreach ($case in $cases) {
     $log="$out\$case.txt"
@@ -52,7 +52,7 @@ foreach ($case in $cases) {
         $flags+=@('--check','--chase','--slow')
         if ($case -like '*-*') {$flags+=('--'+$case.Split('-')[1])}
     }
-    if ($test -eq 'm4_trial') {$fps=15}
+    if ($test -in 'm4_trial','m5_encounter') {$fps=15}
     if ($test -eq 'm3_pilot') {
         $fps=15
         if ($case -like '*03') {$flags+='--align'}
@@ -73,7 +73,7 @@ foreach ($case in $cases) {
     if (($case -like 'trial_*' -or $case -like 'm2*' -or $case -like 'm3_*') -and !(Select-String 'MK2 FAILURES 0' $log -Quiet)) {throw "Incomplete $log"}
     if ($LASTEXITCODE -or (Select-String 'ERROR:|^FAIL ' $log -Quiet) -or
         ($case -like 'sfs_*' -and !(Select-String 'MK2 FAILURES 0' $log -Quiet))) {throw "Check $log"}
-    if ($test -in 'm4_compare','m4_trial' -and !(Select-String 'MK2 FAILURES 0' $log -Quiet)) {throw "Incomplete $log"}
+    if ($test -in 'm4_compare','m4_trial','m5_compare','m5_encounter' -and !(Select-String 'MK2 FAILURES 0' $log -Quiet)) {throw "Incomplete $log"}
     if ($case -eq 'm2_compare') {Copy-Item -LiteralPath "$out\compare.json" -Destination "$out\m24.json"}
     Write-Output "PASS $case"
 }

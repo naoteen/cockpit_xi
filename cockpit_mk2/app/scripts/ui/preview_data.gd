@@ -3,6 +3,12 @@ extends RefCounted
 # These values are used only by the explicitly selected preview scene.
 static func sample(seed: Dictionary, scenario: String) -> Dictionary:
 	var frame := seed.duplicate(true)
+	# Preview values replace the live flight samples, including the velocity.
+	frame.sensors.erase("velocity_world")
+	frame.sensors.erase("position_world")
+	frame.sensors.erase("spare_w")
+	frame.sensors.erase("free_energy")
+	frame.erase("landing")
 	frame.observation_id = "preview-"+scenario
 	frame.sim_time_s = 0.0
 	frame.switches.merge({"battery":true,"bus":true,"arm":true,"cooling":"AUTO"},true)

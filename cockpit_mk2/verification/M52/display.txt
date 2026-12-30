@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS MFD 0 
+PASS MFD 1 
+PASS MFD 2 
+PASS HUD 
+M5 DISPLAY { "machine_id": "BULWARK-01", "source_id": "level_estimate", "sequence": 74, "sample_time_s": 7.29999999999998, "frame": "world", "unit": "m", "valid": true, "value": { "point": (-0.222689, 0.0, -35.8253), "distance_m": 0.53816729784012, "spread_m": 7.88129394589251, "horizontal_short": false, "vertical_short": false, "level": true } }
+MK2 FAILURES 0

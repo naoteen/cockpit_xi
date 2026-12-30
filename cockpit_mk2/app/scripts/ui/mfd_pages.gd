@@ -105,7 +105,7 @@ func set_display_options(grid: bool, infrared: bool) -> void:
 		repaint()
 
 func stale() -> bool:
-	return not obs.is_empty() and clock-float(obs.sim_time_s) > Data.MAX_AGE
+	return not obs.is_empty() and (clock-float(obs.sim_time_s) > Data.MAX_AGE or clock+0.00001<obs.sim_time_s)
 
 func repaint() -> void:
 	queue_redraw()
@@ -275,6 +275,9 @@ func power() -> void:
 			text_at(470,256,value("startup",100," %"),18,CYAN,true)
 		elif online and obs.sensors.generator_rating.value>0:
 			bar(267,222,206,obs.sensors.generator.value/obs.sensors.generator_rating.value)
+		if Data.valid(obs,"spare_w",clock):
+			text_at(32,402,"SPARE  "+value("spare_w",0.001," kW"),17,CYAN)
+			text_at(480,402,"FREE  "+value("free_energy",0.000001," MJ"),17,PAPER,true)
 		datum(267,281,"TOTAL LOAD",value("load",0.001," kW"))
 		datum(267,344,"MAIN BUS","CONNECTED" if connected else ("NO POWER" if sw.bus else "OPEN"),bus_ink,23)
 		var contact := Vector2(219,371)
@@ -372,6 +375,20 @@ func display_page() -> void:
 	text_at(30,538,"TRAINING OBJECTS SHOWN IN WHITE",22,MUTED)
 
 func training_page() -> void:
+	if obs.has("encounter"):
+		metric(184,"TRIAL  /  ENCOUNTER",waypoint.get("name","ECHO"))
+		if not Data.fresh(obs,obs.encounter,clock):
+			metric(252,"ECHO","NO DATA",AMBER)
+			return
+		var d:Dictionary=obs.encounter.value
+		metric(252,"ECHO  /  SIGNAL",d.phase,AMBER if d.phase=="PULSE" and not d.accepted else CYAN)
+		metric(320,"STOCK  /  REMAINING","%d / 2" % d.remaining)
+		metric(388,"WINDOW",("%.1f s" % d.seconds) if d.phase=="PULSE" else "---")
+		metric(456,"ISOLATION",(d.result if d.accepted else "X  /  REQUEST") if d.phase=="PULSE" else d.result)
+		var state:String=obs.parts.AIRBRAKE_L.get("status","---")
+		metric(524,"AIRBRAKE L",state,CYAN if state=="OK" else AMBER)
+		metric(592,"ISO  /  BATT","%.0f kW   /   " % (d.load_w/1000)+value("free_energy",0.000001," MJ"))
+		return
 	if not waypoint.is_empty():
 		var fix := navigation()
 		metric(184,"TRIAL   /   MOBILITY",waypoint.name)
@@ -449,17 +466,19 @@ func leg_drive_status(m: Dictionary) -> void:
 	var mode:String=d.phase
 	if d.firing: mode="FLARE"
 	elif d.level and mode=="COAST": mode="LEVEL"
-	text_at(32,166,"LEG  /  M4.6",17,MUTED)
+	text_at(32,166,"LEG  /  M5.2",17,MUTED)
 	text_at(32,194,mode,22,AMBER if d.firing else CYAN)
 	text_at(32,218,"V  %.1f m/s" % speed.length(),18,PAPER)
-	text_at(32,244,"STOP  %.0f m" % d.stop_m,18,MUTED)
+	var pred:=Data.landing(obs,clock)
+	text_at(32,244,"LVL  %.0f ±%.0f m" % [pred.distance_m,pred.spread_m] if not pred.is_empty() else "LVL  ---",17,MUTED)
 	text_at(330,166,"MAIN  /  kN",17,MUTED)
 	text_at(330,194,"%.1f" % d.main_kn,22,AMBER)
-	text_at(330,218,"FCS  %.1f kN" % d.fcs_kn,18,CYAN)
+	var spare:float=d.get("fcs_spare_kn",0)
+	text_at(330,218,"FCS  %.1f  +%.1f kN" % [d.fcs_kn,spare],16,AMBER if d.get("saturated",false) else CYAN)
 	if d.thermal<1:
 		text_at(330,244,"HOT  %.0f%%  %.0f K" % [100*d.thermal,d.main_k],17,RED)
 	else:
-		text_at(330,244,"TILT  %.1f°" % d.tilt,18,PAPER)
+		text_at(330,244,"TILT %.0f°   Δ %.0f K" % [d.tilt,d.get("heat_margin",375.0-d.main_k)],16,PAPER)
 	# Top view in heading axes. The short links show actual sole offsets.
 	draw_line(pivot+Vector2(0,-44),pivot+Vector2(0,44),EDGE,1)
 	draw_line(pivot+Vector2(-48,0),pivot+Vector2(48,0),EDGE,1)
@@ -579,6 +598,26 @@ func mk2_page() -> bool:
 		draw_line(Vector2(512,175),Vector2(512,583),VIOLET,4)
 		facet(Rect2(452,210,120,162),28,LENS,LILAC)
 		center_text(Vector2(512,300),"CORE",24)
+	elif station==1 and tab==2 and obs.has("landing"):
+		var pred:=Data.landing(obs,clock)
+		metric(184,"AGL  /  V/S",value("altitude_agl",1," m")+"   /   "+value("climb",1," m/s"))
+		metric(251,"GROUND SPEED  /  SUPPORT",value("speed",1," m/s")+"   /   %d of 4" % obs.indications.support)
+		var point_text:="---"
+		var target_text:="---"
+		var caution:="---"
+		if not pred.is_empty():
+			var point:Vector3=pred.point
+			point_text="E %+d   N %+d   ±%.0f m" % [roundi(point.x),roundi(-point.z),pred.spread_m]
+			if not waypoint.is_empty() and not waypoint.get("observe",false):
+				var delta:Vector2=Vector2(point.x,-point.z)-waypoint.at
+				target_text="%.1f m   /   R %.0f m" % [delta.length(),waypoint.r]
+			caution="H "+("SHORT" if pred.horizontal_short else "NOM")+"   /   V "+("SHORT" if pred.vertical_short else "NOM")
+		metric(318,"LEVEL  /  TOUCHDOWN",point_text,CYAN)
+		metric(385,"TO TARGET  /  RADIUS",target_text)
+		metric(452,"BRAKING  /  HORIZONTAL & VERTICAL",caution,AMBER if "SHORT" in caution else CYAN)
+		metric(519,"FLARE  /  THRUST",("ARM" if m.flare else "OFF")+"   /   "+value("lift",0.001," kN"))
+		var stroke:Vector4=m.support.get("stroke",Vector4.ZERO)
+		metric(586,"FL   FR   RL   RR   /   m","%+.2f  %+.2f  %+.2f  %+.2f" % [stroke.x,stroke.y,stroke.z,stroke.w])
 	elif station==1 and tab==2:
 		metric(190,"AGL",value("altitude_agl",1," m"))
 		metric(275,"DESCENT  /  CLIMB",value("climb",1," m/s"))
@@ -595,6 +634,9 @@ func mk2_page() -> bool:
 			var part: Dictionary=obs.parts[key]
 			text_at(32,238+n*55,key+"   "+part.get("status","---"),18,MUTED)
 			text_at(480,238+n*55,"%.1fkN   %.0fK" % [[d.left,d.right][n]/1000,part.K] if part.valid else "---",21,PAPER,true)
+		if Data.valid(obs,"spare_w",clock):
+			text_at(32,314,"SPARE  "+value("spare_w",0.001," kW"),18,CYAN)
+			text_at(480,314,"FREE  "+value("free_energy",0.000001," MJ"),18,PAPER,true)
 		metric(365,m.reason.to_upper() if m.reason!="" else obs.indications.limit,value("drive",0.001," kW"))
 	elif station==2 and tab==0:
 		for n in 4:

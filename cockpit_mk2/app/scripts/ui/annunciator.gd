@@ -35,10 +35,13 @@ func observe(obs: Dictionary,acks: Array,training: String) -> void:
 	rows = []
 	if live:
 		for code in obs.alarms:
-			var major: bool = code in Plant.WARNINGS
+			var major: bool = code in Plant.WARNINGS or code=="ECHO  /  X ISOLATE"
 			var item: Dictionary = active.get(code,{})
 			if item.is_empty():
 				item = event("system_warning" if major else "caution",code,3 if major else 2)
+				if code=="ECHO  /  X ISOLATE":
+					item.machine_id=obs.machine_id
+					item.pulse=obs.encounter.value.pulse
 				if obs.get("part_events",{}).has(code):
 					item.part_event=obs.part_events[code]
 				if code=="IMPACT":
@@ -91,7 +94,7 @@ func observe(obs: Dictionary,acks: Array,training: String) -> void:
 		if code!="LAUNCH" and code in acks:
 			continue
 		var item: Dictionary = next[code]
-		if top.is_empty() or item.priority>top.priority:
+		if top.is_empty() or item.priority>top.priority or (item.priority==top.priority and code=="ECHO  /  X ISOLATE"):
 			top = item
 	active = next
 	title = ""
@@ -101,7 +104,7 @@ func observe(obs: Dictionary,acks: Array,training: String) -> void:
 		level = 3
 	elif not rows.is_empty():
 		var primary: Dictionary = rows[0]
-		if primary.ack and not top.is_empty():
+		if (primary.ack and not top.is_empty()) or top.has("pulse"):
 			for row in rows:
 				if row.id==top.id:
 					primary = row

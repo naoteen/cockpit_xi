@@ -1,4 +1,5 @@
 extends "res://scripts/physics/mk2.gd"
+const Estimate=preload("res://scripts/systems/landing_estimate.gd")
 const Landing=preload("res://scripts/control/ms_landing.gd")
 var rig # Optional M3 hardware, owned by this body only.
 var flare:=false
@@ -92,6 +93,15 @@ func snapshot() -> void:
 			"fcs_kn":drive.last.get("fcs_n",Vector3.ZERO).length()/1000,"stop_m":rig.travel_hint,
 			"thermal":minf(machine.states.THR_L.thermal,machine.states.THR_R.thermal),
 			"main_k":maxf(machine.states.THR_L.kelvin,machine.states.THR_R.kelvin)}
+		if rig.stage>=6:
+			var estimate:=Estimate.estimate(self,panel.current)
+			panel.current.landing=panel.reading("level_estimate",estimate,"m",not estimate.is_empty(),"world")
+			var d:Dictionary=data.legs_m4
+			d.fcs_spare_kn=0.0 if drive.ground_lock or "FCS" in drive.bank.limits or not online() else drive.bank.fcs_spare_n/1000.0
+			d.saturated="FCS" in drive.bank.limits
+			d.main_active=d.main_kn>1.0
+			d.heat_margin=375.0-d.main_k if d.thermal>=1 else 358.0-d.main_k
+			d.stop_m=estimate.get("distance_m",-1.0)
 		for i in 4:
 			var offset:Vector3=legs.sole[i]-legs.rest[i]
 			data.legs_m4[legs.SIDES[i]]=Vector2(offset.x,offset.z)

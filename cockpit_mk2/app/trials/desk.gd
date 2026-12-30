@@ -24,15 +24,15 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var box := VBoxContainer.new()
 	center.add_child(box)
-	box.add_theme_constant_override("separation",6)
+	box.add_theme_constant_override("separation",4)
 	line(box,"T E R N    /    Mk.2      +      COASTAL  TEST  RANGE",16,Color("75ded5"))
-	line(box,"試験ミッション",34)
-	for spec in [Course.FLIGHT,Course.MOBILITY,Course.ALIGNMENT]:
+	line(box,"試験ミッション",28)
+	for spec in [Course.FLIGHT,Course.MOBILITY,Course.ALIGNMENT,Course.ENCOUNTER]:
 		var button := Button.new()
 		box.add_child(button)
 		button.text = "    %s      /      %-12s      ·      %s" % [spec.id,spec.name,spec.machine]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.custom_minimum_size = Vector2(850,48)
+		button.custom_minimum_size = Vector2(850,41)
 		button.add_theme_font_size_override("font_size",21)
 		line(box,"    "+spec.brief,17)
 		choices.append(button)
@@ -91,5 +91,6 @@ func start(spec: Dictionary) -> void:
 	if spec.scene=="heavy":
 		for key in switches:
 			if switches[key].button_pressed: features[key] = true
-	get_tree().set_meta("trial",{"spec":spec,"features":features,"gain":gain.value,"descent":descent.button_pressed,"experimental":spec.scene=="heavy" and experimental.button_pressed,"hot":hot.button_pressed,"detail":detail.button_pressed})
+	if spec.id=="TRIAL-04": features={"legs":true}
+	get_tree().set_meta("trial",{"spec":spec,"features":features,"gain":gain.value,"descent":descent.button_pressed,"experimental":spec.scene=="heavy" and (experimental.button_pressed or spec.id=="TRIAL-04"),"hot":hot.button_pressed,"detail":detail.button_pressed})
 	get_tree().change_scene_to_file("res://scenes/"+spec.scene+".tscn")

@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS menu and fixed configuration 
+PASS observed ECHO 
+PASS first active window 
+PASS insufficient battery 
+PASS insufficient supply 
+PASS signal loss clears alert 
+PASS sensor loss rejects request 
+PASS abort 
+PASS close active event 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS clean retry 
+PASS pulse started 
+PASS confirmed alert 
+PASS Xbox X accepted 
+PASS isolation balance W 0.00000065891072
+PASS isolated panel 
+PASS electrical work 
+PASS power and heat balance [0.00000041490421, 0.00000019330764, 0.0]
+M5 FIRST (-0.166774, 4.636087, -59.14046) 1
+M5 FINAL (-0.146662, 4.556015, -77.60068) 2 
+PASS finite events and results 
+PASS alert cleared 
+PASS missed second pulse 
+PASS warning audio triggered 
+PASS duplicate input rejected 
+PASS TRIAL-04 completed 
+REPORT user://trials/1798644282-39084-2994565
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / headless
+PASS two missed windows 
+PASS lost panel authority 
+PASS single panel limit 
+PASS two warning cues 
+PASS no extra pulses 
+REPORT LOSS user://trials/1798644286-39084-7264160
+MK2 FAILURES 0

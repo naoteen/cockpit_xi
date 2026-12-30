@@ -8,6 +8,8 @@ var view := View.new()
 var world
 var options: Dictionary
 var final := false
+var encounter
+const Encounter = preload("res://trials/encounter.gd")
 
 func configure(host, settings: Dictionary) -> void:
 	world = host
@@ -15,6 +17,9 @@ func configure(host, settings: Dictionary) -> void:
 	options.get("features",{}).erase("waist")
 	if options.get("features",{}).has("legs"): options.features.erase("vector")
 	course = Course.new(settings.spec)
+	if settings.spec.id=="TRIAL-04":
+		encounter=Encounter.new()
+		course.awaiting_signal=true
 	if settings.spec.scene=="heavy" and settings.get("experimental",false):
 		preload("res://scripts/physics/nozzle_bank.gd").install(host.ship)
 		if not settings.get("features",{}).is_empty():
@@ -29,14 +34,17 @@ func _ready() -> void:
 	view.attach(self)
 	logbook.begin(world,options)
 	view.mark(course.goal())
+	if encounter: encounter.begin(self)
 
 func _physics_process(dt: float) -> void:
 	if final: return
 	var body = world.ship
+	if encounter: encounter.step(self,dt)
 	logbook.sample(body,world.sfs,course.goal())
 	var previous := course.index
 	course.step(body,dt)
 	if course.index != previous:
+		if encounter and course.index==1: encounter.start(self)
 		logbook.event("objective",course.completed.back(),body)
 		if course.outcome=="": view.mark(course.goal())
 	if course.outcome!="": conclude()
@@ -51,6 +59,7 @@ func abort() -> void:
 func conclude() -> void:
 	if final: return
 	final = true
+	if encounter: encounter.close(self)
 	if world.xr_rig: world.xr_rig.desktop()
 	world.menu.hide()
 	world.active = false
@@ -63,7 +72,7 @@ func conclude() -> void:
 
 # Only reconfigure after scoring. Keep all other settings and the parent ID.
 func compare_part(key: String) -> void:
-	if not final or not options.experimental: return
+	if not final or not options.experimental or encounter: return
 	if key=="vector": options.features.erase("legs")
 	if options.features.has(key): options.features.erase(key)
 	else: options.features[key] = true
@@ -71,7 +80,7 @@ func compare_part(key: String) -> void:
 	leave(true)
 
 func compare() -> void:
-	if not final or world.sfs: return
+	if not final or world.sfs or encounter: return
 	# Same scenario and initial power state. The new scene owns a fresh body.
 	options.experimental = not options.experimental
 	options.previous_session = logbook.session
@@ -95,6 +104,7 @@ func leave(retry: bool) -> void:
 func _exit_tree() -> void:
 	if not final and is_instance_valid(world.ship):
 		course.finish("ABORTED","WINDOW CLOSED")
+		if encounter: encounter.close(self)
 		logbook.finish(course,world.ship)
 	elif final and is_instance_valid(view):
 		view.save_notes()

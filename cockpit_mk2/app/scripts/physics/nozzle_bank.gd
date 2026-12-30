@@ -5,6 +5,7 @@ const REVISION := "M2.4"
 var rig
 var ports := []
 var limits := []
+var fcs_spare_n:=0.0
 var actual := []
 var request := []
 
@@ -105,7 +106,9 @@ func leg_ports(drive, vector:Vector3, couple:Vector3, v:Vector3, omega:Vector3) 
 		var force:=vector*0.25+spin.cross(arm-center)
 		demands.append(force)
 		total+=force.length()
-	var scale:=minf(1.0,float(drive.cfg.fcs_n)*machine.factor("ATT_ACT")/maxf(1,total))
+	var capacity:float=drive.cfg.fcs_n*machine.factor("ATT_ACT")
+	var scale:=minf(1.0,capacity/maxf(1,total))
+	fcs_spare_n=maxf(0,capacity-total)
 	if scale<1: limits.append("FCS")
 	var f:=Vector3.ZERO
 	var torque:=Vector3.ZERO

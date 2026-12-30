@@ -604,6 +604,9 @@ func _input(event: InputEvent) -> void:
 		if not ship.leveling: clear_fire()
 		ship.flight_control.request_level(ship)
 		return
+	if trial and trial.encounter and (event.is_action_pressed("mk_station") or (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_X)):
+		trial.encounter.request(trial)
+		return
 	if mk2 and ship.leveling and not event.is_action_pressed("mk_menu"):
 		return
 	if waist_enabled() and (event.is_action_pressed("mk_station") or (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_TAB)):

@@ -2,10 +2,20 @@ extends RefCounted
 
 var sequence := 0
 var current: Dictionary = {}
+var identity := ""
+const BODY_KEYS := ["lateral","forward","lift","requested_lift"]
+const WORLD_KEYS := ["altitude_agl","altitude_ref","climb","speed","heading","pitch","roll","east","north","airspeed","velocity_world","position_world"]
+
+func reading(source: String, value, unit: String, valid: bool, frame: String) -> Dictionary:
+	return {"machine_id":identity,"source_id":source,"sequence":sequence,
+		"sample_time_s":current.sim_time_s,"frame":frame,"unit":unit,
+		"valid":valid,"value":value if valid else null}
 
 func _read(name: String, value, unit: String, valid: bool) -> void:
-	current.sensors[name] = {"value": value if valid else null, "unit": unit,
-		"valid": valid, "sample_time_s": current.sim_time_s}
+	var frame := "machine"
+	if name in BODY_KEYS: frame="body"
+	elif name in WORLD_KEYS: frame="world"
+	current.sensors[name]=reading(name,value,unit,valid,frame)
 
 func sample(ship) -> Dictionary:
 	sequence += 1
@@ -14,7 +24,8 @@ func sample(ship) -> Dictionary:
 	var velocity: Vector3 = ship.linear_velocity
 	var body_v: Vector3 = ship.global_basis.inverse() * velocity
 	var rot: Vector3 = ship.global_rotation
-	current = {"observation_id": "obs-%d" % sequence, "sim_time_s": ship.sim_time,
+	if identity.is_empty(): identity=str(ship.get_instance_id())
+	current = {"machine_id":identity,"sequence":sequence,"observation_id": "obs-%d" % sequence, "sim_time_s": ship.sim_time,
 		"frame":"godot_y_up_body_minus_z_forward", "sensors": {},
 		"switches":{"battery":p.battery,"bus":p.bus,"cooling":p.cooling,"arm":p.arm,"gear_down":ship.target == 1},
 		"indications":{"live": live, "gen": p.generator if live else "--", "mode": ship.mode() if live else "--",
@@ -23,6 +34,11 @@ func sample(ship) -> Dictionary:
 			"ground":live and ship.ground,"alert":p.severity() if live else 0,
 			"audible":p.severity(true) if live else 0},
 		"alarms":p.alarms.duplicate() if live else []}
+	_read("velocity_world",velocity,"m/s",live)
+	_read("position_world",ship.global_position,"m",live)
+	if p.has_method("free_energy"):
+		_read("spare_w",p.spare_w,"W",live)
+		_read("free_energy",p.free_energy(),"J",live)
 	_read("battery_soc",p.energy/ship.cfg.battery_j,"1",live)
 	_read("generator",p.generated,"W",live)
 	_read("generator_rating",p.capacity,"W",live)

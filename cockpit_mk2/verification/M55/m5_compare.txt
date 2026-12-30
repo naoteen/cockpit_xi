@@ -1,0 +1,115 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS counter landing 
+M5 counter_ref { "flare": 21, "touch": 183, "stand": 193, "peak": 52.0474562644959, "reverse": 0.23670561611652, "opposed": 0.08436880260706, "travel": 6.88492774963379, "sink": 6.93543100357056, "residual": 0.05725365132093, &"hash": "3decca63121ca3ce6923039acc7f409394b1d20467ed30b2ebb538b11ff947eb" }
+PASS estimate counter 
+M5 ESTIMATE counter 17.1268062997591 ± 14.1541970238081
+PASS flat case within displayed spread 
+PASS stale estimate 
+PASS finite landing 
+PASS reserve 
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS sensor loss 
+PASS power loss 
+PASS counter landing 
+PASS counter and reversal 
+M5 counter_legs { "flare": 23, "touch": 189, "stand": 246, "peak": 52.0475668907166, "reverse": 5.12819147109985, "opposed": 0.53698039054871, "travel": 16.0844459533691, "sink": 6.42697811126709, "residual": 5.12819147109985, &"hash": "106cc2e16b7b7c4610269f50bcb9e3ce8b1442867b8444664e96c97a638d90ba" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS low landing 
+M5 low_ref { "flare": 45, "touch": 150, "stand": 159, "peak": 29.8473181724548, "reverse": 0.08829856663942, "opposed": 0.0, "travel": 8.8361291885376, "sink": 6.05988502502441, "residual": 0.01080323476344, &"hash": "5c3cc17ffb5e904659a7a638480b51567a9efb43c8918a6206b7c491b02c607e" }
+PASS estimate low 
+M5 ESTIMATE low 14.4792894210217 ± 6.76248527505136
+PASS flat case within displayed spread 
+PASS stale estimate 
+PASS finite landing 
+PASS reserve 
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS low landing 
+M5 low_legs { "flare": 108, "touch": 191, "stand": 199, "peak": 29.8473296165466, "reverse": 1.5883800983429, "opposed": 0.5276785492897, "travel": 18.0414867401123, "sink": 5.05780506134033, "residual": 1.52295744419098, &"hash": "165737ccfde89b86833ace4ae6113b863a2e40d38309e55a6ab24b2749bb9796" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS side landing 
+M5 side_ref { "flare": 140, "touch": 305, "stand": 314, "peak": 74.9639525413513, "reverse": 0.08869158476591, "opposed": 0.0, "travel": 22.657133102417, "sink": 6.39127588272095, "residual": 0.00001953909668, &"hash": "dd86465ab2c4bc16505890b125a1155c8b32ab298ebdcbd2a9ab3134a4a10630" }
+PASS estimate side 
+M5 ESTIMATE side 30.6626096628175 ± 11.1147746623215
+PASS flat case within displayed spread 
+PASS stale estimate 
+PASS finite landing 
+PASS reserve 
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS side landing 
+M5 side_legs { "flare": 277, "touch": 427, "stand": 436, "peak": 74.9639601707459, "reverse": 0.20228514075279, "opposed": 0.74519991874695, "travel": 35.6514549255371, "sink": 6.15637016296387, "residual": 0.00063521880656, &"hash": "41e3e7ade01e58f9b121fc06d99aadfeaa329e69b6829b4408601d0008f861f9" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS early landing 
+M5 early_ref { "flare": 172, "touch": 268, "stand": 276, "peak": 27.9375967979431, "reverse": 0.08710477501154, "opposed": 0.05222338065505, "travel": 11.4715528488159, "sink": 5.76243305206299, "residual": 0.0316549949348, &"hash": "cab375d587ba4a521a8079d9b4c067984425d999521111ca810bbd434d9dbb10" }
+PASS estimate early 
+M5 ESTIMATE early 21.5922763231959 ± 13.2312714056888
+PASS flat case within displayed spread 
+PASS stale estimate 
+PASS finite landing 
+PASS reserve 
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS early landing 
+M5 early_legs { "flare": 261, "touch": 347, "stand": 356, "peak": 28.5953879356384, "reverse": 0.09995049238205, "opposed": 0.66960394382477, "travel": 29.6418170928955, "sink": 6.0951976776123, "residual": 0.01657108590007, &"hash": "5106270c90f550454a062c00a4337c41624fa63a278928a60673cd62b5dee58b" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS forward landing 
+M5 forward_ref { "flare": 256, "touch": 332, "stand": 340, "peak": 19.7196745872498, "reverse": 0.0, "opposed": 0.0, "travel": 23.913745880127, "sink": 5.83644008636475, "residual": 0.00089160184143, &"hash": "d2b0273004b8531a7180d3ca72d408109b516b41023d1b94405a1cfe2a558fe0" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS forward landing 
+M5 forward_legs { "flare": 291, "touch": 328, "stand": 337, "peak": 12.1625666618347, "reverse": 0.0, "opposed": 0.0, "travel": 18.3374061584473, "sink": 5.64791631698608, "residual": 0.44086149334908, &"hash": "5dcbf1fd3851bf9ac089ca0023b4beaeda701a5cd27872077ac67df4aaf57fd8" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS back landing 
+M5 back_ref { "flare": 277, "touch": 363, "stand": 371, "peak": 24.2202773094177, "reverse": 0.0, "opposed": 0.0, "travel": 3.67262816429138, "sink": 5.90156221389771, "residual": 0.000003377746, &"hash": "a353d3a5ecc2f5236139a4260ed01ccb79e06ee371c3d60d75bc833061480092" }
+PASS fresh velocity 
+PASS stale velocity 
+PASS future velocity 
+PASS foreign observation 
+PASS back landing 
+M5 back_legs { "flare": 277, "touch": 363, "stand": 371, "peak": 24.2249884605408, "reverse": 0.0, "opposed": 0.0, "travel": 0.00119979248848, "sink": 5.89985990524292, "residual": 0.00006378273974, &"hash": "3a2aa7d61399307afa75129db6d9b514634987adec1177ffde232e714aebb7e3" }
+PASS M4.6 reference 
+PASS counter_ref M4.6 trajectory 
+PASS counter_legs M4.6 trajectory 
+PASS low_ref M4.6 trajectory 
+PASS low_legs M4.6 trajectory 
+PASS side_ref M4.6 trajectory 
+PASS side_legs M4.6 trajectory 
+PASS early_ref M4.6 trajectory 
+PASS early_legs M4.6 trajectory 
+PASS forward_ref M4.6 trajectory 
+PASS forward_legs M4.6 trajectory 
+PASS back_ref M4.6 trajectory 
+PASS back_legs M4.6 trajectory 
+MK2 FAILURES 0

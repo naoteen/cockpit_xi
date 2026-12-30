@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS menu and fixed configuration 
+PASS observed ECHO 
+PASS first active window 
+PASS insufficient battery 
+PASS insufficient supply 
+PASS signal loss clears alert 
+PASS sensor loss rejects request 
+PASS abort 
+PASS close active event 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS clean retry 
+PASS pulse started 
+PASS confirmed alert 
+PASS Xbox X accepted 
+PASS isolation balance W 0.00000094398274
+PASS isolated panel 
+PASS electrical work 
+PASS power and heat balance [-0.00000017182902, 0.00000030832598, 0.00000000001455]
+M5 FIRST (-0.167124, 4.622244, -59.25879) 1
+M5 FINAL (-0.146774, 4.568073, -77.63639) 2 
+PASS finite events and results 
+PASS alert cleared 
+PASS missed second pulse 
+PASS warning audio triggered 
+PASS duplicate input rejected 
+PASS TRIAL-04 completed 
+REPORT user://trials/1798644104-36644-7414452
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS two missed windows 
+PASS no extra pulses 
+REPORT LOSS user://trials/1798644125-36644-28017563
+MK2 FAILURES 0

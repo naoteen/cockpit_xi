@@ -48,6 +48,7 @@ var console := false
 var looking := false
 var fixture := "none"
 var goal := 160.0
+var trial_marker:Node3D
 var legs := 0
 var arrived := false
 var preview := ""
@@ -74,7 +75,9 @@ func show_obs(snapshot: Dictionary) -> void:
 	sw = obs.switches
 	if valid("heading") and valid("pitch") and valid("roll"):
 		observed_basis = Basis.from_euler(Vector3(deg_to_rad(v("pitch")),-deg_to_rad(v("heading")),deg_to_rad(v("roll"))))
-	if valid("lateral") and valid("forward") and valid("climb"):
+	if valid("velocity_world"):
+		velocity=obs.sensors.velocity_world.value
+	elif not obs.sensors.has("velocity_world") and valid("lateral") and valid("forward") and valid("climb"):
 		var horizontal := observed_basis * Vector3(v("lateral"),0,-v("forward"))
 		# Recover the local vertical component from the sampled world climb.
 		velocity = horizontal + observed_basis.y * ((v("climb")-horizontal.y)/observed_basis.y.y) if absf(observed_basis.y.y)>0.15 else Vector3.ZERO
@@ -169,6 +172,59 @@ func pitch_line(deg: float) -> PackedVector2Array:
 		pts.append(sphere.project(self,sphere.direction(azimuth,deg)))
 	return pts
 
+func landing_symbols() -> void:
+	if not obs.has("landing") or console or mode==2: return
+	var legs:Dictionary=obs.mk2.legs_m4
+	if legs.main_active and valid("pitch") and valid("roll") and valid("heading"):
+		var tip:=sphere.project(self,observed_basis.y)
+		if not visible_point(tip,18):
+			# The axial engine normally points above the forward field of view.
+			# Show its horizontal component in the heading frame.
+			var base:=Vector2(size.x*0.71,size.y*0.18)
+			if visible_point(base,60):
+				var axis:Vector2=legs.axis
+				var end:=base+axis*34.0
+				arc(base,13,0,TAU,BLUE)
+				stroke(base,end,AMBER,2)
+				arc(end,3,0,TAU,AMBER)
+				txt(base+Vector2(0,39),"MAIN %.0f°" % legs.tilt,14,AMBER)
+		else:
+			for side in [-1,1]:
+				stroke(tip+Vector2(0,-8),tip+Vector2(side*8,6),AMBER,2)
+			stroke(tip+Vector2(-8,6),tip+Vector2(8,6),AMBER,2)
+	var prediction:=Data.landing(obs,clock)
+	if prediction.is_empty(): return
+	var point:Vector3=prediction.point
+	var center:=project(point)
+	if not visible_point(center,20) or center.y>size.y*0.80:
+		# The ground point is often below the panel during retro thrust.
+		# Show its bearing at the edge, without pretending it is on screen.
+		var local:Vector3=camera.global_basis.inverse()*(point-camera.global_position)
+		var direction:=Vector2(local.x,-local.y).normalized()
+		if direction.is_zero_approx(): direction=Vector2.DOWN
+		var edge_point:Vector2=size*0.5+direction*minf(size.x*0.39,size.y*0.30)
+		if visible_point(edge_point,40):
+			for side in [-1,1]:
+				stroke(edge_point,edge_point-direction.rotated(side*0.7)*12,AMBER,2)
+			var label:=edge_point-direction*20
+			if is_instance_valid(trial_marker) and trial_marker.visible:
+				var anchor:=project(trial_marker.global_position)
+				if anchor.distance_to(label)<65: label.x+=96
+			txt(label,"LVL %.0f m" % prediction.distance_m,15,AMBER)
+		return
+	var radius:=clampf(prediction.spread_m*size.y/maxf(1,point.distance_to(camera.global_position)),15,64)
+	var ink:=AMBER if prediction.horizontal_short or prediction.vertical_short else CYAN
+	for n in 8:
+		arc(center,radius,n*PI/4,n*PI/4+0.32,ink)
+	for side in [-1,1]:
+		stroke(center+Vector2(side*8,0),center+Vector2(0,6),ink,2)
+		stroke(center+Vector2(side*8,0),center-Vector2(0,6),ink,2)
+	var label:=center+Vector2(0,-20)
+	if is_instance_valid(trial_marker) and trial_marker.visible and project(trial_marker.global_position).distance_to(label)<80:
+		label.x+=110
+	if visible_point(label,55):
+		txt(label,"LVL %.0f ±%.0f m" % [prediction.distance_m,prediction.spread_m],15,ink)
+
 func projected_symbols() -> void:
 	var nose := nose_marker()
 	if nose != OUTSIDE:
@@ -176,7 +232,7 @@ func projected_symbols() -> void:
 			stroke(nose+Vector2(side*23,0),nose+Vector2(side*9,0),WHITE,2)
 			stroke(nose+Vector2(side*9,0),nose+Vector2(side*3,6),WHITE,2)
 	var vector := OUTSIDE
-	if velocity.length()>0.75 and mode != 2:
+	if velocity.length()>0.75 and mode != 2 and (not obs.sensors.has("velocity_world") or valid("velocity_world")):
 		vector = sphere.project(self,velocity.normalized())
 		if visible_point(vector,18.0):
 			arc(vector,9,0,TAU,CYAN)
@@ -384,7 +440,7 @@ func _draw() -> void:
 	if obs.is_empty() or camera == null:
 		return
 	var mid := size.x/2.0
-	var stale := clock-float(obs.sim_time_s)>Data.MAX_AGE
+	var stale:bool = clock-float(obs.sim_time_s)>Data.MAX_AGE or clock+0.00001<obs.sim_time_s
 	if i.live and not stale and not chase:
 		# Keep instrument spacing readable across panoramic fields of view.
 		var spread := maxf(1.0,tan(deg_to_rad(camera.fov*0.5))/tan(deg_to_rad(30.0)))
@@ -414,6 +470,16 @@ func _draw() -> void:
 				else:
 					txt(right,"GEAR %s  ·  %d/3" % [i.gear,i.support],14,WHITE)
 		projected_symbols()
+		landing_symbols()
+		if Data.fresh(obs,obs.get("encounter",{}),clock) and not console:
+			var echo:Dictionary=obs.encounter.value
+			var center:=project(echo.position)
+			if visible_point(center,36):
+				var tint:=AMBER if echo.phase=="PULSE" and not echo.accepted else CYAN
+				for side in [-1,1]:
+					stroke(center+Vector2(side*17,-10),center+Vector2(side*17,10),tint)
+					stroke(center+Vector2(side*17,-10),center+Vector2(side*9,-10),tint)
+				txt(center+Vector2(0,-20),"ECHO  %.1f s" % echo.seconds if echo.phase=="PULSE" else "ECHO",16,tint)
 		draw_enemy()
 		projected_tracks()
 		projected_lock()
@@ -454,6 +520,12 @@ func _draw() -> void:
 				if visible_point(p,36) and not camera.is_position_behind(camera.get_parent().to_global(path*150)):
 					draw_arc(p,8,0,TAU,24,CYAN,1.6,true)
 					for axis in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP]: stroke(p+axis*8,p+axis*18,CYAN)
+		if obs.has("landing"):
+			var prediction:=Data.landing(obs,clock)
+			if not prediction.is_empty():
+				if prediction.horizontal_short: badge+="   /   H BRAKE"
+				if prediction.vertical_short: badge+="   /   V BRAKE"
+			if obs.mk2.legs_m4.saturated: badge+="   /   FCS SAT"
 		if leveling: badge+="   /   LEVEL"
 		txt(Vector2(mid,27),badge+("  /  IR" if infrared_active else ""),14,BLUE)
 		var heading := "%03d°" % posmod(roundi(v("heading")),360) if valid("heading") else "---"

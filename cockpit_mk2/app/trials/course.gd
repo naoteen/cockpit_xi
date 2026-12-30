@@ -33,6 +33,14 @@ const ALIGNMENT := {
 		{"name":"PAD B","at":Vector2(0,160),"r":16}
 	]
 }
+const ENCOUNTER := {
+	"id":"TRIAL-04","name":"ENCOUNTER","machine":"BULWARK","scene":"heavy","version":1,
+	"brief":"北の試験機を観測 → 模擬信号に X で隔離を要求 → APRON に着地",
+	"limit":180,"stop":0.8,"hold":0.5,"feet":4,
+	"goals":[{"name":"ECHO","at":Vector2(0,130),"r":3,"observe":true},
+		{"name":"APRON","at":Vector2(0,80),"r":20}]
+}
+var awaiting_signal:=false
 const DWELL := 0.35
 const CONE := 9.0
 var bearing_error := 0.0
@@ -99,6 +107,7 @@ func step(body, dt: float) -> void:
 		if not (inside and flying and body.height()>=g.agl): return
 		if g.has("mode") and body.mode()!=g.mode: return
 	else:
+		if awaiting_signal: return
 		var supported: bool = body.ground and body.foot_count>=spec.feet and body.linear_velocity.length()<=spec.stop
 		if spec.scene=="heavy": supported = supported and body.mode()=="STAND"
 		stable = stable+dt if airborne and inside and supported else 0.0

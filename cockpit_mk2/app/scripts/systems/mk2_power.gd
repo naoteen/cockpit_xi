@@ -11,6 +11,8 @@ var heat_error := 0.0
 var last_u := 0.0
 var bus_error := 0.0
 var starved := ""
+var spare_w:=0.0
+var isolation_w:=0.0
 const NODES := ["GEN","BAT","THR_L","THR_R","ATT_ACT","KNEE_L","KNEE_R","AIRBRAKE_L","AIRBRAKE_R","RADIATOR"]
 
 # Accepted pulses reserve stored joules immediately. Their electrical
@@ -77,6 +79,13 @@ func allocate(dt: float, demands: Dictionary) -> void:
 		delivered[name]=actual
 		budget-=actual
 		load_w+=actual
+	# The test circuit draws only the spare supply left by flight and servos.
+	if isolation_w>0:
+		requested.isolation=isolation_w
+		delivered.isolation=minf(budget,isolation_w) if main and arm else 0.0
+		load_w+=delivered.isolation
+		budget-=delivered.isolation
+	spare_w=budget if main and arm else 0.0
 	if generator=="STARTING":
 		if delivered.starter<STARTER_W:
 			generator="FAULT"

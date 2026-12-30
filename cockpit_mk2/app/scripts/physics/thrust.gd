@@ -114,6 +114,8 @@ func step(dt: float,v: Vector3,omega: Vector3,move: Vector3,turn: Vector3,brake:
 	lift=(ports[0].force.y+ports[1].force.y)*ratio
 	var delivered: Dictionary=power.delivered
 	var heat:={"GEN":delivered.starter+delivered.avionics,"BAT":power.battery_heat,"RADIATOR":delivered.pump}
+	if delivered.has("isolation"):
+		heat.AIRBRAKE_L=delivered.isolation
 	var work:=0.0
 	var env: float=power.beam_w
 	var neg:=0.0
@@ -144,8 +146,10 @@ func step(dt: float,v: Vector3,omega: Vector3,move: Vector3,turn: Vector3,brake:
 			brake_angles[n]=0
 		a.states[plate].angle=brake_angles[n]*1.35
 		a.states[plate].rate=delta*1.35/dt
-		opening+=brake_angles[n]*0.5
-		heat[plate]=absf(delta)*3400/dt
+		# A damaged test panel loses effective area even when stuck open.
+		var effect:float=a.factor(plate) if a.states[plate].cause=="ECHO" else 1.0
+		opening+=brake_angles[n]*0.5*effect
+		heat[plate]=heat.get(plate,0.0)+absf(delta)*3400/dt
 		# 70% nominal leg actuator work, unresolved contact goes to the contact ledger.
 		heat["KNEE_"+side]=legs[n]*power.ratio("legs")*0.30
 	if legs is Vector4:

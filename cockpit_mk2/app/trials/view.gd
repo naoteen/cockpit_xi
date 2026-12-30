@@ -66,6 +66,7 @@ func mark(g: Dictionary) -> void:
 	var label := Label3D.new()
 	for old in marker.get_children(): old.queue_free()
 	marker.add_child(label)
+	world.panel.trial_marker=label
 	label.text = "◇  "+g.name
 	label.modulate = TEAL
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -95,27 +96,33 @@ func refresh() -> void:
 			var speed: float = obs.sensors.speed.value
 			var cfg: Dictionary = world.ship.cfg
 			var distance: float = speed*cfg.thrust_tau_s+speed*speed*cfg.mass_kg/(2*cfg.recovery_n)
-			if world.ship.rig and world.ship.rig.stage>=6: distance=world.ship.rig.travel_hint
-			info += "   制動目安 %.0f m" % distance
-	if not world.sfs and world.ship.rig and world.ship.rig.stage>=6:
-		var heat:float=minf(world.ship.machine.states.THR_L.thermal,world.ship.machine.states.THR_R.thermal)
+			if obs.has("landing"):
+				var prediction:Dictionary=world.Data.landing(obs,world.ship.sim_time)
+				if not prediction.is_empty():
+					info+="   LEVEL %.0f ±%.0f m" % [prediction.distance_m,prediction.spread_m]
+			else: info += "   制動目安 %.0f m" % distance
+	if ready and obs.has("landing"):
+		var heat:float=obs.mk2.legs_m4.thermal
 		if heat<1.0: info+="    THR HOT %.0f%%" % (heat*100)
 	if world.waist_enabled():
 		info += "    腰 %+d°  %s" % [roundi(rad_to_deg(world.ship.rig.yaw)),"上体" if world.ship.rig.waist_mode else "機体"]
 		info += "  X / Tab"
 	if not world.sfs and world.ship.rig and world.ship.rig.surface_id=="ROOF" and world.ship.firing:
 		info += "   ROOF"
+	if session.encounter and c.index==1:
+		info+="   "+session.encounter.hint(obs,world.ship.sim_time)
 	var warn: String = session.logbook.error
 	if session.logbook.limited: warn = "記録上限"
 	banner.text = "  %s   %d/%d    |    %s    |    %03d s   %s" % [c.spec.id+"  "+profile_name(),c.index+1,c.spec.goals.size(),info,ceili(c.spec.limit-world.ship.sim_time),warn]
 
 func profile_name() -> String:
+	if session.encounter: return "EXP M5.5"
 	if world.sfs: return "V/S+" if world.ship.adaptive_descent else "REF"
 	if not session.options.experimental: return "REF"
 	if not world.ship.rig: return "M2.4"
 	var tags := PackedStringArray()
 	for key in ["surface","legs","ankle","vector"]:
-		if world.ship.rig.enabled.has(key): tags.append("M4.6" if key=="legs" else key[0].to_upper())
+		if world.ship.rig.enabled.has(key): tags.append("M5.2" if key=="legs" else key[0].to_upper())
 	return "EXP "+"/".join(tags)
 
 func debrief() -> void:
@@ -158,7 +165,12 @@ func debrief() -> void:
 		var stand := "%.2f s" % a.stand_s if a.stand_s!=null else "未復帰"
 		lines.append("%7.2f s    接地前  水平 %.2f   降下 %.2f m/s    FLARE %s 前    STAND %s" % [a.contact_s,a.horizontal_mps,a.sink_mps,flare,stand])
 	for e in r.events:
-		if e.tick>1 and e.kind not in ["objective","outcome"]:
+		if session.encounter and e.kind in ["pulse_start","pulse_end","isolate_request","isolation_result","panel_restored","part"]:
+			var message:String=e.value.get("result",e.value.get("state",e.value.get("reason","")))
+			if e.kind=="isolate_request" and message=="": message="ACCEPTED"
+			lines.append("%7.2f s    %s   %s   %s" % [e.s,e.kind,e.value.get("part","ECHO"),message])
+			continue
+		if e.tick>1 and e.kind not in ["objective","outcome"] and not session.encounter:
 			lines.append("%7.2f s      %-12s    %s" % [e.s,e.kind,str(e.value)])
 	text.text = "\n".join(lines)
 	notes = LineEdit.new()
@@ -177,7 +189,7 @@ func debrief() -> void:
 		button.custom_minimum_size.y = 42
 		button.text = "同じ条件で再試行" if button==retry else "試験一覧へ戻る"
 		button.pressed.connect(session.leave.bind(button==retry))
-	if not world.sfs:
+	if not world.sfs and not session.encounter:
 		other = Button.new()
 		box.add_child(other)
 		other.custom_minimum_size.y = 40

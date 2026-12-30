@@ -51,10 +51,11 @@ func begin(world, options: Dictionary) -> void:
 		ids.sort()
 		revision = body.rig.REVISION+"-"+"+".join(ids)
 	if world.sfs and body.adaptive_descent: revision = "M2.5"
+	if spec.id=="TRIAL-04": revision+="-echo"
 	context = {"session_id":session,"mission_id":spec.id,"mission_version":spec.version,
 		"machine_id":spec.machine+"-01","machine_profile":spec.machine,"control_authority":"pilot",
 		"configuration_id":spec.scene+"-"+revision+"-"+("hot" if options.hot else "cold"),
-		"compared_to":options.get("previous_session",""),"build_id":"M4.6","physics_rate":Engine.physics_ticks_per_second,"engine":Engine.get_version_info().string,
+		"compared_to":options.get("previous_session",""),"build_id":"M5.5","physics_rate":Engine.physics_ticks_per_second,"engine":Engine.get_version_info().string,
 		"active_features":{"detail":detail,"hot":options.hot,"xr":xr,"map":"coast","profile":profile,"fixed_nozzles":experimental and not features.get("vector",false) and not features.get("legs",false),"mechanisms":features,"adaptive_descent":world.sfs and body.adaptive_descent}}
 	# Use the original JSONL writer and folder setup, with no cross-session pruning.
 	open(body.cfg,directory)
@@ -63,6 +64,7 @@ func begin(world, options: Dictionary) -> void:
 	if experimental: write("nozzle_rest" if features.get("vector",false) or features.get("legs",false) else "fixed_nozzles",body.drive.bank.ports,0)
 	var settings: Dictionary = world.menu.values.duplicate()
 	if not world.sfs: settings.gain = options.get("gain",settings.gain)
+	body.panel.identity=context.machine_id
 	context.active_features.gain = settings.gain
 	write("start",{"settings":settings,"route":spec,"initial_j":body.plant.energy},0)
 	battery.append(body.plant.energy)
@@ -115,11 +117,14 @@ func sample(body, sfs: bool, goal: Dictionary) -> void:
 		if body.leveling and not last.get("level",false):
 			var v := Vector2(body.linear_velocity.x,body.linear_velocity.z).length()
 			var stop: float = v*body.cfg.thrust_tau_s+v*v*body.mass/(2*body.cfg.recovery_n)
-			if body.rig and body.rig.stage>=6: stop=body.rig.travel_hint
+			if body.rig and body.rig.stage>=6:
+				var estimate:=preload("res://scripts/ui/display_data.gd").landing(body.panel.current,body.sim_time)
+				event("level_advisory",body.panel.current.get("landing",{}),body)
+				stop=estimate.get("distance_m",0.0)
 			var delta: Vector2 = goal.at-Vector2(body.position.x,-body.position.z)
 			var along := delta.dot(Vector2(body.linear_velocity.x,-body.linear_velocity.z).normalized())
 			event("level_entry",{"horizontal_mps":v,"nominal_braking_m":stop,"position":numeric(body.position),
-				"goal":goal.name,"margin_to_center_m":along-stop if v>0.1 and not goal.get("observe",false) else null},body)
+				"goal":goal.name,"margin_to_center_m":along-stop if v>0.1 and stop>0 and not goal.get("observe",false) else null},body)
 		if body.firing and not last.get("flare",false):
 			event("flare_reference",body.rig.telemetry() if body.rig else {"surface":"TERRAIN","flare_agl_m":body.height()},body)
 		if body.rig and body.rig.stage>=6: flags["legs"]=body.rig.foot_phase
@@ -169,6 +174,18 @@ func sample(body, sfs: bool, goal: Dictionary) -> void:
 		state.stroke_m = body.legs.stroke
 		state.foot_load_n = body.legs.load_n
 	if detail:
+		var observation: Dictionary=body.panel.current
+		state.observation={"sequence":observation.sequence,"sample_time_s":observation.sim_time_s,
+			"valid":observation.indications.live,"agl_valid":observation.sensors.altitude_agl.valid}
+		if observation.has("encounter"):
+			state.observation.encounter=observation.encounter
+			state.delivered.isolation_w=plant.delivered.get("isolation",0.0)
+			state.requested.isolation_w=plant.requested.get("isolation",0.0)
+			state.delivered.brake_fraction=drive.opening
+			state.delivered.brake_panels=drive.brake_angles.duplicate()
+			state.delivered.brake_authority=body.machine.factor("AIRBRAKE_L")
+		if observation.has("landing"): state.observation.landing=observation.landing
+		if observation.sensors.has("spare_w"): state.observation.spare_w=observation.sensors.spare_w.value
 		var temperatures := {}
 		for id in body.cfg.heat_nodes: temperatures[id] = body.machine.states[id].kelvin
 		state.temperatures_k = temperatures

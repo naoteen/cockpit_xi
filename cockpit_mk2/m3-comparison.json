@@ -1,0 +1,3792 @@
+{
+  "engine": "Godot 4.8 / Jolt",
+  "hz": 60,
+  "run": "M3-20261227-222230-018",
+  "suite_count": 35,
+  "known_failure": "sfs_envelope",
+  "cases": {
+    "TRIAL-02 heavy-7bf9141-hot": {
+      "active_features": {
+        "adaptive_descent": false,
+        "detail": true,
+        "fixed_nozzles": false,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {},
+        "profile": "baseline",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 1882,
+      "elapsed_s": 31.3666666666662,
+      "peak_agl": 50.899423122406,
+      "peak_k": 374.944945194224,
+      "landings": [
+        {
+          "contact_s": 10.4500000000001,
+          "feet": 4,
+          "flare_lead_s": 2.16666666666677,
+          "horizontal_mps": 5.82678403588943e-05,
+          "level_lead_s": 4.68333333333345,
+          "sink_mps": 6.33470296859741,
+          "stand_s": 0.150000000000007,
+          "tilt_deg": 0.000524117123529932
+        },
+        {
+          "contact_s": 20.4333333333335,
+          "feet": 4,
+          "flare_lead_s": 2.26666666666654,
+          "horizontal_mps": 1.65094406838762e-05,
+          "level_lead_s": 4.89999999999977,
+          "sink_mps": 5.97891712188721,
+          "stand_s": 0.133333333333326,
+          "tilt_deg": 0.0142147559133938
+        },
+        {
+          "contact_s": 29.7833333333329,
+          "feet": 4,
+          "flare_lead_s": 1.66666666666657,
+          "horizontal_mps": 7.66008520126343,
+          "level_lead_s": 1.48333333333325,
+          "sink_mps": 10.9423732757568,
+          "stand_s": 0.11666666666666,
+          "tilt_deg": 0.0069374457349681
+        }
+      ],
+      "objectives": [
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0500000000001,
+          "tick": 1263
+        },
+        {
+          "name": "RIDGE",
+          "s": 31.3666666666662,
+          "tick": 1882
+        }
+      ],
+      "final_j": 41652561.4806284,
+      "max_abs_x_m": 0.577891230583191,
+      "flare_ticks": [
+        497,
+        1090,
+        1687
+      ],
+      "brake_margins": [
+        {
+          "goal": "APRON",
+          "horizontal_mps": 21.4368267059326,
+          "margin_to_center_m": -2.8466973406976,
+          "nominal_braking_m": 26.9884438616937,
+          "position": [
+            1.90921127796173e-06,
+            53.3824729919434,
+            -55.8582534790039
+          ]
+        },
+        {
+          "goal": "PAD B",
+          "horizontal_mps": 21.3809585571289,
+          "margin_to_center_m": -2.6134415198005,
+          "nominal_braking_m": 26.8554764319099,
+          "position": [
+            0.00234471261501312,
+            53.9180755615234,
+            -135.757965087891
+          ]
+        },
+        {
+          "goal": "RIDGE",
+          "horizontal_mps": 21.0176639556885,
+          "margin_to_center_m": -2.58154472193828,
+          "nominal_braking_m": 25.9988115676414,
+          "position": [
+            0.00956898275762796,
+            30.838098526001,
+            -274.582733154297
+          ]
+        }
+      ],
+      "input_mismatch_ticks": 0,
+      "peak_position_delta_vs_m24_m": 6.265376124422145e-05
+    },
+    "TRIAL-01 sfs-M2.5-hot": {
+      "active_features": {
+        "adaptive_descent": true,
+        "detail": true,
+        "fixed_nozzles": false,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {},
+        "profile": "baseline",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 6437,
+      "elapsed_s": 107.283333333329,
+      "peak_agl": 56.3919876098633,
+      "peak_k": 328.200553398195,
+      "landings": [],
+      "objectives": [
+        {
+          "name": "NORTH",
+          "s": 6.68333333333331,
+          "tick": 401
+        },
+        {
+          "name": "EAST",
+          "s": 12.1833333333335,
+          "tick": 731
+        },
+        {
+          "name": "PAD B",
+          "s": 107.283333333329,
+          "tick": 6437
+        }
+      ],
+      "final_j": 85000000.0,
+      "max_abs_x_m": 657.004821777344,
+      "flare_ticks": [],
+      "brake_margins": []
+    },
+    "TRIAL-02 heavy-M2.4-hot": {
+      "active_features": {
+        "adaptive_descent": false,
+        "detail": true,
+        "fixed_nozzles": true,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {},
+        "profile": "experimental",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 1882,
+      "elapsed_s": 31.3666666666662,
+      "peak_agl": 50.899423122406,
+      "peak_k": 374.94494516138,
+      "landings": [
+        {
+          "contact_s": 10.4500000000001,
+          "feet": 4,
+          "flare_lead_s": 2.16666666666677,
+          "horizontal_mps": 5.82678403588943e-05,
+          "level_lead_s": 4.68333333333345,
+          "sink_mps": 6.33470296859741,
+          "stand_s": 0.150000000000007,
+          "tilt_deg": 0.000524117123529932
+        },
+        {
+          "contact_s": 20.4333333333335,
+          "feet": 4,
+          "flare_lead_s": 2.26666666666654,
+          "horizontal_mps": 1.65095079864841e-05,
+          "level_lead_s": 4.89999999999977,
+          "sink_mps": 5.97891712188721,
+          "stand_s": 0.133333333333326,
+          "tilt_deg": 0.0142147409056539
+        },
+        {
+          "contact_s": 29.7833333333329,
+          "feet": 4,
+          "flare_lead_s": 1.66666666666657,
+          "horizontal_mps": 7.66008520126343,
+          "level_lead_s": 1.48333333333325,
+          "sink_mps": 10.9423732757568,
+          "stand_s": 0.11666666666666,
+          "tilt_deg": 0.00693744531808643
+        }
+      ],
+      "objectives": [
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0500000000001,
+          "tick": 1263
+        },
+        {
+          "name": "RIDGE",
+          "s": 31.3666666666662,
+          "tick": 1882
+        }
+      ],
+      "final_j": 41652561.2749366,
+      "max_abs_x_m": 0.577880084514618,
+      "flare_ticks": [
+        497,
+        1090,
+        1687
+      ],
+      "brake_margins": [
+        {
+          "goal": "APRON",
+          "horizontal_mps": 21.4368267059326,
+          "margin_to_center_m": -2.8466973406976,
+          "nominal_braking_m": 26.9884438616937,
+          "position": [
+            1.90921127796173e-06,
+            53.3824729919434,
+            -55.8582534790039
+          ]
+        },
+        {
+          "goal": "PAD B",
+          "horizontal_mps": 21.3809585571289,
+          "margin_to_center_m": -2.6134415198005,
+          "nominal_braking_m": 26.8554764319099,
+          "position": [
+            0.00234449096024036,
+            53.9180755615234,
+            -135.757965087891
+          ]
+        },
+        {
+          "goal": "RIDGE",
+          "horizontal_mps": 21.0176639556885,
+          "margin_to_center_m": -2.58154472193828,
+          "nominal_braking_m": 25.9988115676414,
+          "position": [
+            0.00955949723720551,
+            30.838098526001,
+            -274.582733154297
+          ]
+        }
+      ],
+      "input_mismatch_ticks": 0,
+      "peak_position_delta_vs_m24_m": 0.0
+    },
+    "TRIAL-02 heavy-M3.5-ankle+surface+vector+waist-hot": {
+      "active_features": {
+        "adaptive_descent": false,
+        "detail": true,
+        "fixed_nozzles": false,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {
+          "ankle": true,
+          "surface": true,
+          "vector": true,
+          "waist": true
+        },
+        "profile": "experimental",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 1882,
+      "elapsed_s": 31.3666666666662,
+      "peak_agl": 50.8993277549744,
+      "peak_k": 374.947525857956,
+      "landings": [
+        {
+          "contact_s": 10.4500000000001,
+          "feet": 4,
+          "flare_lead_s": 2.16666666666677,
+          "horizontal_mps": 5.82681313971989e-05,
+          "level_lead_s": 4.68333333333345,
+          "sink_mps": 6.33470296859741,
+          "stand_s": 0.150000000000007,
+          "tilt_deg": 0.000524117123529932
+        },
+        {
+          "contact_s": 20.4333333333335,
+          "feet": 4,
+          "flare_lead_s": 2.26666666666654,
+          "horizontal_mps": 1.65096062119119e-05,
+          "level_lead_s": 4.89999999999977,
+          "sink_mps": 5.978928565979,
+          "stand_s": 0.133333333333326,
+          "tilt_deg": 0.0142156497076797
+        },
+        {
+          "contact_s": 29.7833333333329,
+          "feet": 4,
+          "flare_lead_s": 1.66666666666657,
+          "horizontal_mps": 7.66012048721313,
+          "level_lead_s": 1.48333333333325,
+          "sink_mps": 10.9421443939209,
+          "stand_s": 0.11666666666666,
+          "tilt_deg": 0.00693891440906758
+        }
+      ],
+      "objectives": [
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0500000000001,
+          "tick": 1263
+        },
+        {
+          "name": "RIDGE",
+          "s": 31.3666666666662,
+          "tick": 1882
+        }
+      ],
+      "final_j": 41644427.854243,
+      "max_abs_x_m": 0.57787162065506,
+      "flare_ticks": [
+        497,
+        1090,
+        1687
+      ],
+      "brake_margins": [
+        {
+          "goal": "APRON",
+          "horizontal_mps": 21.4368286132813,
+          "margin_to_center_m": -2.8467095152114,
+          "nominal_braking_m": 26.988448406813,
+          "position": [
+            1.90921127796173e-06,
+            53.3824806213379,
+            -55.8582611083984
+          ]
+        },
+        {
+          "goal": "PAD B",
+          "horizontal_mps": 21.3809661865234,
+          "margin_to_center_m": -2.61347491437172,
+          "nominal_braking_m": 26.855494567692,
+          "position": [
+            0.00234554894268513,
+            53.9179840087891,
+            -135.75798034668
+          ]
+        },
+        {
+          "goal": "RIDGE",
+          "horizontal_mps": 21.0176963806152,
+          "margin_to_center_m": -2.58186470440254,
+          "nominal_braking_m": 25.9988874094807,
+          "position": [
+            0.00958829093724489,
+            30.8399143218994,
+            -274.582977294922
+          ]
+        }
+      ],
+      "servo_j": 7702.85777076399,
+      "peak_waist_deg": 0.0,
+      "input_mismatch_ticks": 0,
+      "peak_position_delta_vs_m24_m": 0.002167917567330243
+    },
+    "TRIAL-03 heavy-7bf9141-hot": {
+      "active_features": {
+        "adaptive_descent": false,
+        "detail": true,
+        "fixed_nozzles": false,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {},
+        "profile": "baseline",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 1260,
+      "elapsed_s": 21.0000000000001,
+      "peak_agl": 50.6489119529724,
+      "peak_k": 365.884611981578,
+      "landings": [
+        {
+          "contact_s": 10.4500000000001,
+          "feet": 4,
+          "flare_lead_s": 2.16666666666677,
+          "horizontal_mps": 0.000108439824543893,
+          "level_lead_s": 4.65000000000011,
+          "sink_mps": 6.33211183547974,
+          "stand_s": 0.150000000000007,
+          "tilt_deg": 7.83712644208245e-05
+        },
+        {
+          "contact_s": 20.3666666666668,
+          "feet": 4,
+          "flare_lead_s": 2.19999999999987,
+          "horizontal_mps": 2.87047969322884e-05,
+          "level_lead_s": 4.79999999999977,
+          "sink_mps": 6.27820730209351,
+          "stand_s": 0.149999999999991,
+          "tilt_deg": 0.0173182397927849
+        }
+      ],
+      "objectives": [
+        {
+          "error_deg": -3.51685543901628,
+          "heading_deg": -18.07431637416,
+          "name": "OBS R",
+          "observation_s": 2.81666666666666,
+          "s": 2.81666666666666,
+          "tick": 169
+        },
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "error_deg": 3.16130759389374,
+          "heading_deg": 24.3124083978554,
+          "name": "OBS L",
+          "observation_s": 1.75,
+          "s": 12.8333333333336,
+          "tick": 770
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0000000000001,
+          "tick": 1260
+        }
+      ],
+      "final_j": 59112661.648246,
+      "max_abs_x_m": 14.104679107666,
+      "flare_ticks": [
+        497,
+        1090
+      ],
+      "brake_margins": [
+        {
+          "goal": "APRON",
+          "horizontal_mps": 21.7444877624512,
+          "margin_to_center_m": -5.41925332818027,
+          "nominal_braking_m": 27.7265481737613,
+          "position": [
+            9.80863475799561,
+            53.5355567932129,
+            -55.783805847168
+          ]
+        },
+        {
+          "goal": "PAD B",
+          "horizontal_mps": 22.0824394226074,
+          "margin_to_center_m": -4.33391450624586,
+          "nominal_braking_m": 28.5487620709431,
+          "position": [
+            1.29667496681213,
+            53.8805160522461,
+            -135.424819946289
+          ]
+        }
+      ]
+    },
+    "TRIAL-03 heavy-M2.4-hot": {
+      "active_features": {
+        "adaptive_descent": false,
+        "detail": true,
+        "fixed_nozzles": true,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {},
+        "profile": "experimental",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 1260,
+      "elapsed_s": 21.0000000000001,
+      "peak_agl": 50.6489119529724,
+      "peak_k": 365.884612046966,
+      "landings": [
+        {
+          "contact_s": 10.4500000000001,
+          "feet": 4,
+          "flare_lead_s": 2.16666666666677,
+          "horizontal_mps": 0.00010843977361219,
+          "level_lead_s": 4.65000000000011,
+          "sink_mps": 6.33211183547974,
+          "stand_s": 0.150000000000007,
+          "tilt_deg": 7.83763581936468e-05
+        },
+        {
+          "contact_s": 20.3666666666668,
+          "feet": 4,
+          "flare_lead_s": 2.19999999999987,
+          "horizontal_mps": 2.87048314930871e-05,
+          "level_lead_s": 4.79999999999977,
+          "sink_mps": 6.27820730209351,
+          "stand_s": 0.149999999999991,
+          "tilt_deg": 0.0173182714757913
+        }
+      ],
+      "objectives": [
+        {
+          "error_deg": -3.51685543901628,
+          "heading_deg": -18.07431637416,
+          "name": "OBS R",
+          "observation_s": 2.81666666666666,
+          "s": 2.81666666666666,
+          "tick": 169
+        },
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "error_deg": 3.16130759389374,
+          "heading_deg": 24.3124083978554,
+          "name": "OBS L",
+          "observation_s": 1.75,
+          "s": 12.8333333333336,
+          "tick": 770
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0000000000001,
+          "tick": 1260
+        }
+      ],
+      "final_j": 59112661.4949008,
+      "max_abs_x_m": 14.104679107666,
+      "flare_ticks": [
+        497,
+        1090
+      ],
+      "brake_margins": [
+        {
+          "goal": "APRON",
+          "horizontal_mps": 21.7444877624512,
+          "margin_to_center_m": -5.41925332818027,
+          "nominal_braking_m": 27.7265481737613,
+          "position": [
+            9.80863475799561,
+            53.5355567932129,
+            -55.783805847168
+          ]
+        },
+        {
+          "goal": "PAD B",
+          "horizontal_mps": 22.0824394226074,
+          "margin_to_center_m": -4.33391450624586,
+          "nominal_braking_m": 28.5487620709431,
+          "position": [
+            1.29667496681213,
+            53.8805160522461,
+            -135.424819946289
+          ]
+        }
+      ]
+    },
+    "TRIAL-03 heavy-M3.5-ankle+surface+vector+waist-hot": {
+      "active_features": {
+        "adaptive_descent": false,
+        "detail": true,
+        "fixed_nozzles": false,
+        "gain": 1.0,
+        "hot": true,
+        "map": "coast",
+        "mechanisms": {
+          "ankle": true,
+          "surface": true,
+          "vector": true,
+          "waist": true
+        },
+        "profile": "experimental",
+        "xr": false
+      },
+      "outcome": "SUCCESS",
+      "sim_tick": 1263,
+      "elapsed_s": 21.0500000000001,
+      "peak_agl": 50.8993277549744,
+      "peak_k": 364.912120500262,
+      "landings": [
+        {
+          "contact_s": 10.4500000000001,
+          "feet": 4,
+          "flare_lead_s": 2.16666666666677,
+          "horizontal_mps": 5.82681313971989e-05,
+          "level_lead_s": 4.68333333333345,
+          "sink_mps": 6.33470296859741,
+          "stand_s": 0.150000000000007,
+          "tilt_deg": 0.000524117123529932
+        },
+        {
+          "contact_s": 20.4333333333335,
+          "feet": 4,
+          "flare_lead_s": 2.26666666666654,
+          "horizontal_mps": 1.65096062119119e-05,
+          "level_lead_s": 4.89999999999977,
+          "sink_mps": 5.978928565979,
+          "stand_s": 0.133333333333326,
+          "tilt_deg": 0.0142156497076797
+        }
+      ],
+      "objectives": [
+        {
+          "error_deg": -0.778054595999656,
+          "heading_deg": 1.03483483826945e-06,
+          "name": "OBS R",
+          "observation_s": 2.75,
+          "s": 2.75,
+          "tick": 165
+        },
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "error_deg": 0.816060863471074,
+          "heading_deg": -0.000151506938088514,
+          "name": "OBS L",
+          "observation_s": 1.5,
+          "s": 12.5833333333335,
+          "tick": 755
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0500000000001,
+          "tick": 1263
+        }
+      ],
+      "final_j": 61717010.8240219,
+      "max_abs_x_m": 0.00289455242455006,
+      "flare_ticks": [
+        497,
+        1090
+      ],
+      "brake_margins": [
+        {
+          "goal": "APRON",
+          "horizontal_mps": 21.4368286132813,
+          "margin_to_center_m": -2.8467095152114,
+          "nominal_braking_m": 26.988448406813,
+          "position": [
+            1.90921127796173e-06,
+            53.3824806213379,
+            -55.8582611083984
+          ]
+        },
+        {
+          "goal": "PAD B",
+          "horizontal_mps": 21.3809661865234,
+          "margin_to_center_m": -2.61347491437172,
+          "nominal_braking_m": 26.855494567692,
+          "position": [
+            0.00234554894268513,
+            53.9179840087891,
+            -135.75798034668
+          ]
+        }
+      ],
+      "servo_j": 8226.95644406103,
+      "peak_waist_deg": 21.1285911641117
+    }
+  },
+  "logs": {
+    "m25_descent": [
+      "PASS stable hover (0.0, 0.002221, 0.0)",
+      "PASS high altitude sink m/s 2.09820795059204",
+      "PASS touchdown sink m/s 2.09820795059204",
+      "PASS stable hover (0.0, 0.002221, 0.0)",
+      "PASS high altitude sink m/s 5.98541641235352",
+      "PASS touchdown sink m/s 1.58164441585541",
+      "PASS 300 m descent time s [142.983333333333, 53.9833333333333]",
+      "MK2 FAILURES 0"
+    ],
+    "m3_rig": [
+      "PASS roof enters braking horizon 20.9972777366638",
+      "PASS overflight preserves terrain FLARE ",
+      "PASS stand on roof (-0.000066, 18.64994, 0.000746)",
+      "PASS independent turret at stop 1.0471975511966",
+      "PASS sensor and upper geometry ",
+      "PASS waist returns to neutral 0.00003040870196",
+      "PASS no power no travel ",
+      "PASS slew limits ",
+      "PASS mechanical stops ",
+      "PASS gimbal wrench reconstructed (0.0, 213721.2, -97646.28)",
+      "PASS energy closure 0.0",
+      "MK2 FAILURES 0"
+    ],
+    "sfs_envelope": [
+      "PASS ground lock drift m/rad/W [0.00013068693806, 0.0, 0.0]",
+      "FAIL held launch cuts off [52.8189597129822, 27.0689239501953]",
+      "FAIL second press ascending ",
+      "PASS held descent, re-press, no bounce launch [113.405534267426, 3.50000500679016, 1850, \"STAND\", \"RELEASE JUMP\"]",
+      "PASS short tap after release 1.45461368560791",
+      "PASS tilted jets share world-up limit 31000.001953125",
+      "MK2 FAILURES 2"
+    ],
+    "m2_stand-all": [
+      "PASS STAND and relaunch [0.0, 0.0, 0.0, 0.11666666666667, 0.26392958045578, 0.25, 0.3, 3.20914316177368, 820000.0, 10726.7909851074, (0.265921, -0.000051, 0.015299), 0, true]",
+      "PASS STAND and relaunch [8.0, 0.0, 0.0, 0.28333333333333, 2.86450530197844, -1.0, 0.35, 3.44495391845703, 552296.5625, 40106.6073783875, (1.797085, -0.011713, 0.013027), 0, true]",
+      "PASS STAND and relaunch [-8.0, 0.0, 0.0, 0.25, 2.93624996664535, -1.0, 0.31666666666667, 3.42772030830383, 565850.25, 36976.6069325765, (-1.732449, 0.003037, 0.019216), 0, true]",
+      "PASS STAND and relaunch [0.0, 8.0, 0.0, 0.25, 2.72778261345219, -1.0, 0.31666666666667, 3.48193383216858, 523212.4375, 41628.6786469142, (0.361547, 0.027845, 1.506675), 0, true]",
+      "PASS STAND and relaunch [0.0, -8.0, 0.0, 0.25, 2.68940857518815, -1.0, 0.31666666666667, 3.4808030128479, 524101.875, 41622.1963241577, (0.358045, -0.018364, -1.461345), 0, true]",
+      "PASS STAND and relaunch [6.0, 4.0, 0.0, 0.31666666666667, 2.95691132553722, -1.0, 0.38333333333333, 3.33975076675415, 635039.25, 39538.8810009956, (1.608249, -0.509446, 0.948352), 0, true]",
+      "PASS STAND and relaunch [0.0, 0.0, 5.0, 0.1, 0.23738826096776, 0.25, 0.3, 3.10458779335022, 820000.0, 10763.8235132853, (0.288199, 0.016995, 0.4139), 0, true]",
+      "PASS STAND and relaunch [5.0, 0.0, 4.0, 0.2, 3.14429339149712, 0.25, 0.3, 3.27020072937012, 689744.5625, 23396.2198159536, (1.851452, -0.099717, 0.184205), 0, true]",
+      "PASS STAND settle [16.0, 0.0, 0.0, 0.46666666666667, 1.43531419028388, 0.5, -1.0, 7.3190016746521, 582561.0625, 115096.395430553, (-0.01312, -0.039006, -0.000052), 4, true]",
+      "PASS STAND settle [-16.0, 0.0, 0.0, 0.48333333333333, 2.79168992413171, 1.41666666666667, -1.0, 7.3017692565918, 596114.3125, 183561.399150467, (0.12905, 0.058582, 0.000087), 4, true]",
+      "PASS STAND settle [0.0, 16.0, 0.0, 0.43333333333333, 1.17686215733677, 0.46666666666667, -1.0, 7.53841114044189, 553505.375, 111745.140196056, (0.000203, 0.666721, 0.000373), 4, true]",
+      "PASS STAND settle [0.0, -16.0, 0.0, 0.43333333333333, 1.26238071490433, 0.46666666666667, -1.0, 7.53841114044189, 555831.5625, 116056.39835063, (-0.00015, -0.692297, 0.000499), 4, true]",
+      "PASS STAND settle [10.0, 8.0, 0.0, 1.16666666666667, 2.88669731196651, 1.2, -1.0, 3.13155317306519, 701081.625, 97091.99109859, (-0.030914, -0.181715, -0.007426), 4, true]",
+      "PASS STAND settle [12.0, 0.0, 0.0, 0.38333333333333, 0.52971077459868, 0.41666666666667, -1.0, 7.1332426071167, 728656.75, 99477.1654981513, (0.003469, -0.027413, 0.000024), 4, true]",
+      "PASS STAND settle [-12.0, 0.0, 0.0, 0.38333333333333, 0.24308965745645, 0.41666666666667, -1.0, 7.11600971221924, 742210.375, 109502.843348827, (0.000579, 0.067732, -0.000036), 4, true]",
+      "PASS STAND settle [0.0, 0.0, 5.0, 0.18333333333333, 0.80890854967132, 0.25, -1.0, 7.01710081100464, 820000.0, 103961.981899834, (0.001156, -0.000093, 0.000055), 4, true]",
+      "PASS STAND settle [6.0, 4.0, 0.0, 0.28333333333333, 1.51813769485934, 0.31666666666667, -1.0, 7.01710081100464, 820000.0, 103980.234311496, (0.004461, -0.223393, 0.001357), 4, true]",
+      "MK2 FAILURES 0"
+    ],
+    "m2_support-all": [
+      "PASS M03 slope [4, (0.240507, 0.209256, 0.29992, 0.256834), (0.009344, -0.000793, 0.022945), 251473.264802088, false, (0.0, -0.000003, 0.000005), -0.23698949813843]",
+      "PASS M03 step [4, (0.16504, 0.134235, 0.203099, 0.171531), (0.007321, -0.000772, 0.019563), 222564.334594182, false, (-0.0, 0.0, -0.0), -0.10983180999756]",
+      "PASS M03 bottom [4, (0.87, 0.87, 0.87, 0.87), (0.001499, 0.000033, 0.000315), 928612.708409627, false, (0.0, 0.0, 0.0), -0.88385033607483]",
+      "MK2 FAILURES 0"
+    ],
+    "m2_penetration-all": [
+      "Coast / trees 169918 / grid 1025 / sea -6.0",
+      "TERN ready / 60 Hz / Jolt Physics / headless",
+      "PASS terrain bottom stop powered=false [-0.01532077789307, -0.87459397315979, (0.87, 0.87, 0.87, 0.87), (0.034415, -0.22392, -0.519596)]",
+      "Coast / trees 169918 / grid 1025 / sea -6.0",
+      "TERN ready / 60 Hz / Jolt Physics / headless",
+      "PASS terrain bottom stop powered=true [-0.01158475875854, -0.84357380867004, (0.866327, 0.822687, 0.87, 0.849233), (0.107051, 0.388775, -0.671001)]",
+      "MK2 FAILURES 0"
+    ]
+  },
+  "stages": {
+    "M2.5": {
+      "features": {},
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.0": {
+      "features": {
+        "surface": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.1": {
+      "features": {
+        "surface": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.2": {
+      "features": {
+        "surface": true,
+        "waist": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.3": {
+      "features": {
+        "ankle": true,
+        "surface": true,
+        "waist": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88538718.7664595,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 410.020808504487,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056400071401,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257447.7338222,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 57.9916329744947,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442375279073,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817798.456411,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 54.3229245995462,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311800824211,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833478.737448,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 55.6527027682932,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365477113741,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257447.1446841,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 58.0652173883209,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442374759852,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818920.926966,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 51.0900273238349,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407104449361,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.4": {
+      "features": {
+        "ankle": true,
+        "surface": true,
+        "vector": true,
+        "waist": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88537509.7829119,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759527459740639,
+            "servo_j": 1582.8831206039,
+            "sink": 6.18119955062866,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056632157216,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83256164.7825175,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.00073513068491593,
+            "servo_j": 1290.96118277761,
+            "sink": 6.53603029251099,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442912368261,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102815461.318196,
+            "contact": 527,
+            "distance": 20.8464641571045,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00098405173048377,
+            "servo_j": 2418.89448596362,
+            "sink": 6.03573799133301,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.312669354681,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102832303.75445,
+            "contact": 519,
+            "distance": 21.1547622680664,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.3476308653776e-09,
+            "servo_j": 1228.71872174331,
+            "sink": 6.33046770095825,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.36592311191,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257447.093494,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 58.1163603177228,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442374776631,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102816579.316713,
+            "contact": 529,
+            "distance": 18.6610450744629,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579764076974243,
+            "servo_j": 2411.40181195067,
+            "sink": 5.88846969604492,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407973023621,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.5": {
+      "features": {
+        "ankle": true,
+        "surface": true,
+        "vector": true,
+        "waist": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88537509.7829119,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759527459740639,
+            "servo_j": 1582.8831206039,
+            "sink": 6.18119955062866,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056632157216,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83256164.7825175,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.00073513068491593,
+            "servo_j": 1290.96118277761,
+            "sink": 6.53603029251099,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442912368261,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102815461.318196,
+            "contact": 527,
+            "distance": 20.8464641571045,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00098405173048377,
+            "servo_j": 2418.89448596362,
+            "sink": 6.03573799133301,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.312669354681,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102832303.75445,
+            "contact": 519,
+            "distance": 21.1547622680664,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.3476308653776e-09,
+            "servo_j": 1228.71872174331,
+            "sink": 6.33046770095825,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.36592311191,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257447.093494,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 58.1163603177228,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442374776631,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102816579.316713,
+            "contact": 529,
+            "distance": 18.6610450744629,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579764076974243,
+            "servo_j": 2411.40181195067,
+            "sink": 5.88846969604492,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407973023621,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.5-surface": {
+      "features": {
+        "surface": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.5-waist": {
+      "features": {
+        "waist": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.5-ankle": {
+      "features": {
+        "ankle": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88538718.7664595,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 410.020808504487,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056400071401,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257447.7338222,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 57.9916329744947,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442375279073,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102817798.456411,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 54.3229245995462,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311800824211,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102833478.737448,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 55.6527027682932,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365477113741,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257447.1446841,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 58.0652173883209,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442374759852,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102818920.926966,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 51.0900273238349,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407104449361,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    },
+    "M3.5-vector": {
+      "features": {
+        "vector": true
+      },
+      "tests": {
+        "angled": {
+          "baseline": {
+            "battery_j": 88539120.5862642,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528577327728,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348565531,
+            "tilt": 15.2150745366403
+          },
+          "experimental": {
+            "battery_j": 88537911.6532492,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759527459740639,
+            "servo_j": 1172.86234616508,
+            "sink": 6.18119955062866,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056580575612,
+            "tilt": 15.2150745366403
+          },
+          "m24": {
+            "battery_j": 88539120.636449,
+            "contact": 119,
+            "distance": 11.486930847168,
+            "feet": 4,
+            "flare": 18,
+            "height": 23.7806887626648,
+            "horizontal": 0.0759528279304504,
+            "servo_j": 0.0,
+            "sink": 6.18120145797729,
+            "spin": 0.331624984741211,
+            "stand": 128,
+            "temperature_k": 333.056348490213,
+            "tilt": 15.2150745366403
+          }
+        },
+        "brake30": {
+          "baseline": {
+            "battery_j": 83257500.8010648,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83256217.8498721,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.00073513068491593,
+            "servo_j": 1232.96942356464,
+            "sink": 6.53603029251099,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442904675637,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.801065,
+            "contact": 304,
+            "distance": 47.6551170349121,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130859538913,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367586565,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "cancel": {
+          "baseline": {
+            "battery_j": 102817835.857339,
+            "contact": 527,
+            "distance": 20.8464450836182,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00100374955218285,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225714802742,
+            "stand": 536,
+            "temperature_k": 330.311793596324,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102815505.390329,
+            "contact": 527,
+            "distance": 20.8464641571045,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.00098405173048377,
+            "servo_j": 2364.57157652408,
+            "sink": 6.03573799133301,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.312665395237,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102817842.528545,
+            "contact": 527,
+            "distance": 20.8464622497559,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7497763633728,
+            "horizontal": 0.000984053825959563,
+            "servo_j": 0.0,
+            "sink": 6.03573703765869,
+            "spin": 0.224225699901581,
+            "stand": 536,
+            "temperature_k": 330.311796864923,
+            "tilt": 6.63053591038411
+          }
+        },
+        "jump": {
+          "baseline": {
+            "battery_j": 102833524.053014,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076046,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 102832349.073389,
+            "contact": 519,
+            "distance": 21.1547622680664,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.3476308653776e-09,
+            "servo_j": 1173.06598623475,
+            "sink": 6.33046770095825,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365919074093,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 102833524.056325,
+            "contact": 519,
+            "distance": 21.1547565460205,
+            "feet": 4,
+            "flare": 393,
+            "height": 47.8542265892029,
+            "horizontal": 6.35051078390347e-09,
+            "servo_j": 0.0,
+            "sink": 6.33046865463257,
+            "spin": 3.38263998855837e-05,
+            "stand": 528,
+            "temperature_k": 330.365473076005,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "lateral": {
+          "baseline": {
+            "battery_j": 83257500.2805419,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          },
+          "experimental": {
+            "battery_j": 83257500.229352,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0511429294019055,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367074201,
+            "tilt": 0.000523854175420863
+          },
+          "m24": {
+            "battery_j": 83257500.2805421,
+            "contact": 304,
+            "distance": 47.6551094055176,
+            "feet": 4,
+            "flare": 141,
+            "height": 74.9639601707459,
+            "horizontal": 0.000735130626708269,
+            "servo_j": 0.0,
+            "sink": 6.5360312461853,
+            "spin": 1.49334264278878e-05,
+            "stand": 313,
+            "temperature_k": 345.442367057421,
+            "tilt": 0.000523854175420863
+          }
+        },
+        "manual": {
+          "baseline": {
+            "battery_j": 102818954.215873,
+            "contact": 529,
+            "distance": 18.6610374450684,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000582559732720256,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225714802742,
+            "stand": 537,
+            "temperature_k": 330.40710163886,
+            "tilt": 6.63053676415775
+          },
+          "experimental": {
+            "battery_j": 102816621.259861,
+            "contact": 529,
+            "distance": 18.6610450744629,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579764076974243,
+            "servo_j": 2360.31185349596,
+            "sink": 5.88846969604492,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407969299102,
+            "tilt": 6.63053591038411
+          },
+          "m24": {
+            "battery_j": 102818962.870194,
+            "contact": 529,
+            "distance": 18.6610431671143,
+            "feet": 4,
+            "flare": 396,
+            "height": 48.7907462120056,
+            "horizontal": 0.000579767511226237,
+            "servo_j": 0.0,
+            "sink": 5.88846874237061,
+            "spin": 0.224225699901581,
+            "stand": 537,
+            "temperature_k": 330.407100724986,
+            "tilt": 6.63053591038411
+          }
+        }
+      }
+    }
+  }
+}

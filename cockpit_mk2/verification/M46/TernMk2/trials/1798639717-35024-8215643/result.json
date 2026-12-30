@@ -1,0 +1,253 @@
+{
+  "active_features": {
+    "adaptive_descent": false,
+    "detail": false,
+    "fixed_nozzles": true,
+    "gain": 1.0,
+    "hot": true,
+    "map": "coast",
+    "mechanisms": {},
+    "profile": "experimental",
+    "xr": false
+  },
+  "battery_j": [
+    118937600.0,
+    121193459.497094,
+    116187232.123988,
+    116187232.123988
+  ],
+  "build_id": "M4.6",
+  "compared_to": "",
+  "configuration_id": "heavy-M2.4-hot",
+  "control_authority": "pilot",
+  "elapsed_s": 2.0,
+  "engine": "4.8-stable (official)",
+  "events": [
+    {
+      "kind": "motion",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "ground",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "level",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "limit",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": ""
+    },
+    {
+      "kind": "thermal",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "[]"
+    },
+    {
+      "kind": "power",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": [
+        true,
+        "ONLINE",
+        true,
+        "AUTO",
+        true
+      ]
+    },
+    {
+      "kind": "assist",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "brake",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": []
+    },
+    {
+      "kind": "flare",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "jump",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "flare_armed",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": true
+    },
+    {
+      "kind": "ground",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 0.05,
+      "tick": 3,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 0.15,
+      "tick": 9,
+      "value": "STAND"
+    },
+    {
+      "kind": "motion",
+      "s": 1.08333333333333,
+      "tick": 65,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 1.08333333333333,
+      "tick": 65,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 1.08333333333333,
+      "tick": 65,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 1.11666666666667,
+      "tick": 67,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 1.11666666666667,
+      "tick": 67,
+      "value": false
+    },
+    {
+      "kind": "ground",
+      "s": 1.11666666666667,
+      "tick": 67,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 1.13333333333333,
+      "tick": 68,
+      "value": []
+    },
+    {
+      "kind": "outcome",
+      "s": 2.0,
+      "tick": 120,
+      "value": [
+        "ABORTED",
+        "PILOT"
+      ]
+    }
+  ],
+  "failure_reason": "PILOT",
+  "frame_time_summary": {
+    "cpu_render_ms": {
+      "n": 120,
+      "p50": 1.93499994277954,
+      "p95": 2.46300005912781,
+      "p99": 31.0499992370605
+    },
+    "gpu_render_ms": {
+      "n": 120,
+      "p50": 5.40000009536743,
+      "p95": 7.80100011825562,
+      "p99": 8.08500003814697
+    },
+    "interval_ms": {
+      "n": 120,
+      "p50": 16.681,
+      "p95": 16.838,
+      "p99": 19.269
+    },
+    "late_intervals": 0,
+    "physics_ms": {
+      "n": 120,
+      "p50": 1.507,
+      "p95": 14.389,
+      "p99": 14.389
+    },
+    "target_hz": 30.0,
+    "video_bytes": 105072746.0
+  },
+  "input_ticks": {
+    "move": 56
+  },
+  "landings": [],
+  "machine_id": "BULWARK-01",
+  "machine_profile": "BULWARK",
+  "mission_id": "TRIAL-02",
+  "mission_version": 1,
+  "next": "APRON",
+  "objectives": [],
+  "outcome": "ABORTED",
+  "peak_agl": 3.42885732650757,
+  "peak_k": 302.170797803199,
+  "peak_speed": 8.07275009155273,
+  "physics_rate": 60,
+  "release_event": null,
+  "session_id": "1798639717-35024-8215643",
+  "sim_tick": 120,
+  "truncated": false,
+  "user_notes": ""
+}

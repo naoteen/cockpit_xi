@@ -1,0 +1,344 @@
+{
+  "baseline": "7bf9141357cb991e8baf4d5bdad89379f424cd8c",
+  "godot": "4.8.stable.official.6b1d9928d",
+  "physics_hz": 60,
+  "M0": {
+    "run": "M0-20261227-170354-436",
+    "tests": {
+      "hot_check": {
+        "status": "PASS",
+        "pass_lines": 27,
+        "failures": []
+      },
+      "ms_brake": {
+        "status": "PASS",
+        "pass_lines": 0,
+        "failures": []
+      },
+      "sfs_alignment": {
+        "status": "PASS",
+        "pass_lines": 20,
+        "failures": []
+      },
+      "sfs_balance": {
+        "status": "PASS",
+        "pass_lines": 6,
+        "failures": []
+      },
+      "sfs_dock": {
+        "status": "PASS",
+        "pass_lines": 8,
+        "failures": []
+      },
+      "sfs_envelope": {
+        "status": "KNOWN_FAILURE",
+        "pass_lines": 4,
+        "failures": [
+          "FAIL held launch cuts off [52.8189597129822, 27.0689239501953]",
+          "FAIL second press ascending"
+        ]
+      },
+      "sfs_input": {
+        "status": "PASS",
+        "pass_lines": 9,
+        "failures": []
+      },
+      "sfs_jump": {
+        "status": "PASS",
+        "pass_lines": 6,
+        "failures": []
+      },
+      "sfs_jumpview": {
+        "status": "PASS",
+        "pass_lines": 6,
+        "failures": []
+      },
+      "sfs_penetration": {
+        "status": "PASS",
+        "pass_lines": 2,
+        "failures": []
+      },
+      "sfs_runway": {
+        "status": "PASS",
+        "pass_lines": 4,
+        "failures": []
+      },
+      "sfs_stand": {
+        "status": "PASS",
+        "pass_lines": 17,
+        "failures": []
+      },
+      "sfs_support": {
+        "status": "PASS",
+        "pass_lines": 3,
+        "failures": []
+      },
+      "sfs_turn": {
+        "status": "PASS",
+        "pass_lines": 4,
+        "failures": []
+      },
+      "sfs_view": {
+        "status": "PASS",
+        "pass_lines": 5,
+        "failures": []
+      }
+    },
+    "csv": {
+      "jump.csv": {
+        "lines": 1270,
+        "sha256": "b7cd953b4dcc4c908107c43784e59b6359437a43bd47f470db7cb82348e67de5",
+        "identical": true
+      },
+      "ms.csv": {
+        "lines": 120,
+        "sha256": "885bf3e3d2ff9100b68eedb4ed536fac9b7f504f5332a73aef9d8e83538196d0",
+        "identical": true
+      },
+      "runway.csv": {
+        "lines": 407,
+        "sha256": "123b5b3467e39edda826431d39412d7508069143216241236005eaf49223180e",
+        "identical": true
+      },
+      "sea-turn.csv": {
+        "lines": 437,
+        "sha256": "286e843a6b9556f17da1c65797a813ef399efb3662e9e127d7386a46c0bf0683",
+        "identical": true
+      }
+    }
+  },
+  "M1": {
+    "run": "M1-20261227-170354-436",
+    "tests": {
+      "hot_check": {
+        "status": "PASS",
+        "pass_lines": 27,
+        "failures": []
+      },
+      "ms_brake": {
+        "status": "PASS",
+        "pass_lines": 0,
+        "failures": []
+      },
+      "sfs_alignment": {
+        "status": "PASS",
+        "pass_lines": 20,
+        "failures": []
+      },
+      "sfs_balance": {
+        "status": "PASS",
+        "pass_lines": 6,
+        "failures": []
+      },
+      "sfs_dock": {
+        "status": "PASS",
+        "pass_lines": 8,
+        "failures": []
+      },
+      "sfs_envelope": {
+        "status": "KNOWN_FAILURE",
+        "pass_lines": 4,
+        "failures": [
+          "FAIL held launch cuts off [52.8189597129822, 27.0689239501953]",
+          "FAIL second press ascending"
+        ]
+      },
+      "sfs_input": {
+        "status": "PASS",
+        "pass_lines": 9,
+        "failures": []
+      },
+      "sfs_jump": {
+        "status": "PASS",
+        "pass_lines": 6,
+        "failures": []
+      },
+      "sfs_jumpview": {
+        "status": "PASS",
+        "pass_lines": 6,
+        "failures": []
+      },
+      "sfs_penetration": {
+        "status": "PASS",
+        "pass_lines": 2,
+        "failures": []
+      },
+      "sfs_runway": {
+        "status": "PASS",
+        "pass_lines": 4,
+        "failures": []
+      },
+      "sfs_stand": {
+        "status": "PASS",
+        "pass_lines": 17,
+        "failures": []
+      },
+      "sfs_support": {
+        "status": "PASS",
+        "pass_lines": 3,
+        "failures": []
+      },
+      "sfs_turn": {
+        "status": "PASS",
+        "pass_lines": 4,
+        "failures": []
+      },
+      "sfs_view": {
+        "status": "PASS",
+        "pass_lines": 5,
+        "failures": []
+      },
+      "trial_check": {
+        "status": "PASS",
+        "pass_lines": 38,
+        "failures": []
+      },
+      "trial_pilot-ms": {
+        "status": "PASS",
+        "pass_lines": 1,
+        "failures": []
+      },
+      "trial_pilot-sfs": {
+        "status": "PASS",
+        "pass_lines": 1,
+        "failures": []
+      }
+    },
+    "csv": {
+      "jump.csv": {
+        "lines": 1270,
+        "sha256": "b7cd953b4dcc4c908107c43784e59b6359437a43bd47f470db7cb82348e67de5",
+        "identical": true
+      },
+      "ms.csv": {
+        "lines": 120,
+        "sha256": "885bf3e3d2ff9100b68eedb4ed536fac9b7f504f5332a73aef9d8e83538196d0",
+        "identical": true
+      },
+      "runway.csv": {
+        "lines": 407,
+        "sha256": "123b5b3467e39edda826431d39412d7508069143216241236005eaf49223180e",
+        "identical": true
+      },
+      "sea-turn.csv": {
+        "lines": 437,
+        "sha256": "286e843a6b9556f17da1c65797a813ef399efb3662e9e127d7386a46c0bf0683",
+        "identical": true
+      }
+    }
+  },
+  "routes": {
+    "TRIAL-02": {
+      "session_id": "1798358744-20956-1665161",
+      "elapsed_s": 31.3666666666662,
+      "sim_tick": 1882,
+      "objectives": [
+        {
+          "name": "APRON",
+          "s": 11.0833333333335,
+          "tick": 665
+        },
+        {
+          "name": "PAD B",
+          "s": 21.0500000000001,
+          "tick": 1263
+        },
+        {
+          "name": "RIDGE",
+          "s": 31.3666666666662,
+          "tick": 1882
+        }
+      ],
+      "peak_agl": 50.899423122406,
+      "peak_speed": 28.915828704834,
+      "peak_k": 374.944945194224,
+      "outcome": "SUCCESS"
+    },
+    "TRIAL-01": {
+      "session_id": "1798358751-37536-1681694",
+      "elapsed_s": 119.033333333328,
+      "sim_tick": 7142,
+      "objectives": [
+        {
+          "name": "NORTH",
+          "s": 6.68333333333331,
+          "tick": 401
+        },
+        {
+          "name": "EAST",
+          "s": 12.1833333333335,
+          "tick": 731
+        },
+        {
+          "name": "PAD B",
+          "s": 119.033333333328,
+          "tick": 7142
+        }
+      ],
+      "peak_agl": 56.3919876098633,
+      "peak_speed": 54.0880279541016,
+      "peak_k": 327.866173474823,
+      "outcome": "SUCCESS"
+    }
+  },
+  "graphics_smoke": {
+    "TRIAL-01": {
+      "cpu_render_ms": {
+        "n": 38,
+        "p50": 2.16100001335144,
+        "p95": 2.68600010871887,
+        "p99": 3.01099991798401
+      },
+      "gpu_render_ms": {
+        "n": 38,
+        "p50": 2.38499999046326,
+        "p95": 2.96700000762939,
+        "p99": 4.46700000762939
+      },
+      "interval_ms": {
+        "n": 38,
+        "p50": 33.446,
+        "p95": 40.174,
+        "p99": 40.613
+      },
+      "late_intervals": 0,
+      "physics_ms": {
+        "n": 38,
+        "p50": 1.219,
+        "p95": 6.43,
+        "p99": 6.43
+      },
+      "target_hz": 30.0,
+      "video_bytes": 95436930.0
+    },
+    "TRIAL-02": {
+      "cpu_render_ms": {
+        "n": 44,
+        "p50": 2.24300003051758,
+        "p95": 3.21000003814697,
+        "p99": 32.0480003356934
+      },
+      "gpu_render_ms": {
+        "n": 44,
+        "p50": 5.40500020980835,
+        "p95": 6.96000003814697,
+        "p99": 31.9220008850098
+      },
+      "interval_ms": {
+        "n": 44,
+        "p50": 32.981,
+        "p95": 39.639,
+        "p99": 42.317
+      },
+      "late_intervals": 1,
+      "physics_ms": {
+        "n": 44,
+        "p50": 9.121,
+        "p95": 17.786,
+        "p99": 17.786
+      },
+      "target_hz": 30.0,
+      "video_bytes": 102547970.0
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "active_features": {
+    "adaptive_descent": true,
+    "detail": false,
+    "fixed_nozzles": false,
+    "gain": 1.0,
+    "hot": false,
+    "map": "coast",
+    "mechanisms": {},
+    "profile": "baseline",
+    "xr": false
+  },
+  "battery_j": [
+    69700000.0,
+    69700000.0
+  ],
+  "build_id": "M4.6",
+  "compared_to": "",
+  "configuration_id": "sfs-M2.5-cold",
+  "control_authority": "pilot",
+  "elapsed_s": 0.233333333333333,
+  "engine": "4.8-stable (official)",
+  "events": [
+    {
+      "kind": "motion",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "DEGRADED"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "ground",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "level",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "limit",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "brake"
+    },
+    {
+      "kind": "thermal",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "[]"
+    },
+    {
+      "kind": "power",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": [
+        false,
+        "OFF",
+        false,
+        "OFF",
+        false
+      ]
+    },
+    {
+      "kind": "assist",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "brake",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "speed_mode",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "hover",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "contact",
+      "s": 0.1,
+      "tick": 6,
+      "value": true
+    },
+    {
+      "kind": "alarms",
+      "s": 0.1,
+      "tick": 6,
+      "value": "[\"PWR LIMIT\", \"ALT FAIL\"]"
+    },
+    {
+      "kind": "motion",
+      "s": 0.116666666666667,
+      "tick": 7,
+      "value": "GROUND"
+    },
+    {
+      "kind": "ground",
+      "s": 0.116666666666667,
+      "tick": 7,
+      "value": true
+    },
+    {
+      "kind": "outcome",
+      "s": 0.233333333333333,
+      "tick": 14,
+      "value": [
+        "ABORTED",
+        "PILOT"
+      ]
+    }
+  ],
+  "failure_reason": "PILOT",
+  "frame_time_summary": {
+    "cpu_render_ms": {
+      "n": 9,
+      "p50": 1.90600001811981,
+      "p95": 2.26900005340576,
+      "p99": 2.26900005340576
+    },
+    "gpu_render_ms": {
+      "n": 9,
+      "p50": 3.55800008773804,
+      "p95": 4.39300012588501,
+      "p99": 4.39300012588501
+    },
+    "interval_ms": {
+      "n": 14,
+      "p50": 16.67,
+      "p95": 16.734,
+      "p99": 16.734
+    },
+    "late_intervals": 0,
+    "physics_ms": {
+      "n": 14,
+      "p50": 1.147,
+      "p95": 1.147,
+      "p99": 1.147
+    },
+    "target_hz": 30.0,
+    "video_bytes": 90704306.0
+  },
+  "input_ticks": {},
+  "landings": [],
+  "machine_id": "KESTREL-01",
+  "machine_profile": "KESTREL",
+  "mission_id": "TRIAL-01",
+  "mission_version": 1,
+  "next": "NORTH",
+  "objectives": [],
+  "outcome": "ABORTED",
+  "peak_agl": 0.040000009536743,
+  "peak_k": 295.0,
+  "peak_speed": 0.765151917934418,
+  "physics_rate": 60,
+  "release_event": null,
+  "session_id": "1798639711-35024-2208024",
+  "sim_tick": 14,
+  "truncated": false,
+  "user_notes": ""
+}

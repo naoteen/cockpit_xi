@@ -1,0 +1,184 @@
+{
+  "active_features": {
+    "adaptive_descent": false,
+    "detail": false,
+    "fixed_nozzles": false,
+    "gain": 1.0,
+    "hot": true,
+    "map": "coast",
+    "mechanisms": {},
+    "profile": "baseline",
+    "xr": false
+  },
+  "battery_j": [
+    118937600.0,
+    119087859.497094
+  ],
+  "build_id": "M4.6",
+  "compared_to": "1798639754-22264-7965637",
+  "configuration_id": "heavy-7bf9141-hot",
+  "control_authority": "pilot",
+  "elapsed_s": 0.0666666666666667,
+  "engine": "4.8-stable (official)",
+  "events": [
+    {
+      "kind": "motion",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "ground",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "level",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "limit",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": ""
+    },
+    {
+      "kind": "thermal",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "[]"
+    },
+    {
+      "kind": "power",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": [
+        true,
+        "ONLINE",
+        true,
+        "AUTO",
+        true
+      ]
+    },
+    {
+      "kind": "assist",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "brake",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "flare",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "jump",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "flare_armed",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": true
+    },
+    {
+      "kind": "ground",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": true
+    },
+    {
+      "kind": "outcome",
+      "s": 0.0666666666666667,
+      "tick": 4,
+      "value": [
+        "ABORTED",
+        "PILOT"
+      ]
+    }
+  ],
+  "failure_reason": "PILOT",
+  "frame_time_summary": {
+    "cpu_render_ms": {
+      "n": 4,
+      "p50": 1.58299994468689,
+      "p95": 1.66299998760223,
+      "p99": 1.66299998760223
+    },
+    "gpu_render_ms": {
+      "n": 4,
+      "p50": 4.22900009155273,
+      "p95": 4.23099994659424,
+      "p99": 4.23099994659424
+    },
+    "interval_ms": {
+      "n": 4,
+      "p50": 16.66,
+      "p95": 16.693,
+      "p99": 16.693
+    },
+    "late_intervals": 0,
+    "physics_ms": {
+      "n": 4,
+      "p50": 1.714,
+      "p95": 1.714,
+      "p99": 1.714
+    },
+    "target_hz": 30.0,
+    "video_bytes": 100081580.0
+  },
+  "input_ticks": {},
+  "landings": [],
+  "machine_id": "BULWARK-01",
+  "machine_profile": "BULWARK",
+  "mission_id": "TRIAL-02",
+  "mission_version": 1,
+  "next": "APRON",
+  "objectives": [],
+  "outcome": "ABORTED",
+  "peak_agl": 0.0300002098083496,
+  "peak_k": 295.000022740765,
+  "peak_speed": 0.163500010967255,
+  "physics_rate": 60,
+  "release_event": null,
+  "session_id": "1798639757-22264-10521221",
+  "sim_tick": 4,
+  "truncated": false,
+  "user_notes": ""
+}

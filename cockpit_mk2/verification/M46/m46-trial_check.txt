@@ -1,0 +1,85 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4070
+
+PASS NORTH 
+PASS hover cannot pass cruise 
+PASS EAST 
+PASS motion cancels hold 
+PASS PAD B 
+PASS all gates TRIAL-01 
+PASS timeout 
+PASS motion cancels hold 
+PASS APRON 
+PASS motion cancels hold 
+PASS PAD B 
+PASS motion cancels hold 
+PASS RIDGE 
+PASS all gates TRIAL-02 
+PASS timeout 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS solo COLD start 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS solo HOT start 
+PASS cockpit and progress 
+PASS MFD tracks current objective 
+PASS paused time 
+PASS abort distinct 
+PASS telemetry cadence 3 
+PASS debrief saved 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS clean retry 
+PASS new log and fresh state 
+PASS failure after log cap 
+PASS back to selector 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS solo HOT start 
+PASS cockpit and progress 
+PASS MFD tracks current objective 
+PASS paused time 
+PASS abort distinct 
+PASS telemetry cadence 81 
+PASS debrief saved 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS clean retry 
+PASS new log and fresh state 
+PASS failure after log cap 
+PASS back to selector 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS select EXP 
+PASS per-outlet plume mapping 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS compare with REF 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS compare back to EXP 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS alignment with all mechanisms 
+PASS Tab keeps hull 
+PASS right stick controls hull 
+PASS RB changes right X to lateral jump 
+PASS MFD upper-body angle and ankle state 
+PASS M4.6 LEG telemetry 
+PASS MFD support L 
+PASS MFD support R 
+PASS MFD support RL 
+PASS MFD support RR 
+PASS visible sensor tracks pivot 
+PASS Xbox X returns to hull 
+PASS MFD diagonal ascent 
+PASS MFD airborne L 
+PASS MFD airborne R 
+PASS MFD airborne RL 
+PASS MFD airborne RR 
+Coast / trees 169918 / grid 1025 / sea -6.0
+TERN ready / 60 Hz / Jolt Physics / Windows
+PASS one change with same gain 
+TRIAL CHECK COMPLETE
+MK2 FAILURES 0

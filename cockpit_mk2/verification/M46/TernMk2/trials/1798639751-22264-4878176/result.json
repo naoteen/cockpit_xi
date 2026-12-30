@@ -1,0 +1,140 @@
+{
+  "active_features": {
+    "adaptive_descent": true,
+    "detail": false,
+    "fixed_nozzles": false,
+    "gain": 1.0,
+    "hot": true,
+    "map": "coast",
+    "mechanisms": {},
+    "profile": "baseline",
+    "xr": false
+  },
+  "battery_j": [
+    69708160.0,
+    69716320.0
+  ],
+  "build_id": "M4.6",
+  "compared_to": "",
+  "configuration_id": "sfs-M2.5-hot",
+  "control_authority": "pilot",
+  "elapsed_s": 420.016666666667,
+  "engine": "4.8-stable (official)",
+  "events": [
+    {
+      "kind": "motion",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": "LOW SPEED"
+    },
+    {
+      "kind": "contact",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "ground",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "level",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "limit",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": ""
+    },
+    {
+      "kind": "thermal",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": "[]"
+    },
+    {
+      "kind": "power",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": [
+        true,
+        "ONLINE",
+        true,
+        "AUTO",
+        true
+      ]
+    },
+    {
+      "kind": "assist",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "brake",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "speed_mode",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "hover",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "outcome",
+      "s": 420.016666666667,
+      "tick": 1,
+      "value": [
+        "FAILED",
+        "TIME LIMIT"
+      ]
+    }
+  ],
+  "failure_reason": "TIME LIMIT",
+  "frame_time_summary": {
+    "cpu_render_ms": {},
+    "gpu_render_ms": {},
+    "interval_ms": {},
+    "late_intervals": 0,
+    "physics_ms": {},
+    "target_hz": 30.0,
+    "video_bytes": 0.0
+  },
+  "input_ticks": {},
+  "landings": [],
+  "machine_id": "KESTREL-01",
+  "machine_profile": "KESTREL",
+  "mission_id": "TRIAL-01",
+  "mission_version": 1,
+  "next": "NORTH",
+  "objectives": [],
+  "outcome": "FAILED",
+  "peak_agl": 0.040000009536743,
+  "peak_k": 295.001946102532,
+  "peak_speed": 0.0,
+  "physics_rate": 60,
+  "release_event": null,
+  "session_id": "1798639751-22264-4878176",
+  "sim_tick": 1,
+  "truncated": true,
+  "user_notes": ""
+}

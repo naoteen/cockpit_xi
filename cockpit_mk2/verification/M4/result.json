@@ -1,0 +1,2741 @@
+{
+  "active_features": {
+    "adaptive_descent": false,
+    "detail": true,
+    "fixed_nozzles": false,
+    "gain": 1.0,
+    "hot": true,
+    "map": "coast",
+    "mechanisms": {
+      "ankle": true,
+      "legs": true,
+      "surface": true
+    },
+    "profile": "experimental",
+    "xr": false
+  },
+  "battery_j": [
+    118937600.0,
+    121193459.497094,
+    123281497.26009,
+    116894716.866148,
+    106820876.244252,
+    103290934.101856,
+    104344927.087907,
+    104300499.668054,
+    103218744.166697,
+    103608070.836406,
+    105662550.214358,
+    102652439.759776,
+    98914439.1041151,
+    100702591.386505,
+    98628424.4812494,
+    94305686.5854739,
+    95766819.9125515,
+    94504312.5142022,
+    94320011.5469077,
+    93420595.3214018,
+    95217640.0604287,
+    88567698.33922,
+    78335098.8691683,
+    75483246.4901547,
+    76442211.8658037,
+    76377931.5390715,
+    75219424.5997146,
+    75769296.3423985,
+    77752397.7811383,
+    74430269.3930824,
+    70770279.570924,
+    72414090.2786218,
+    70486613.0921139,
+    66018882.296142,
+    67508737.4558114,
+    66268763.3121985,
+    66098742.8056464,
+    65119033.1816385,
+    67009040.0837003,
+    60442620.6315766,
+    50263209.5975573,
+    47183306.0614282,
+    48171752.7623008,
+    48111988.7776264,
+    46974828.5189219,
+    47468891.5525753,
+    49478220.3353719,
+    46218947.7646885,
+    42541379.9250231,
+    44100426.2796086,
+    42321735.7182088,
+    33840347.987252,
+    24125593.1917835,
+    25969123.301355,
+    26110338.3471392,
+    25671270.2107274,
+    24566279.3760672,
+    26332323.1230047,
+    24063491.1321731,
+    21151209.0803584,
+    23324609.4351358,
+    19392194.8105244,
+    11107754.2071012,
+    11552879.9015457,
+    12010608.5556409,
+    10727197.7865157,
+    10717333.6210281,
+    11409412.1848952,
+    7686763.46106068,
+    6129950.79710617,
+    6419470.79710617
+  ],
+  "build_id": "M4.3",
+  "compared_to": "",
+  "configuration_id": "heavy-M4.3-ankle+legs+surface-hot",
+  "control_authority": "pilot",
+  "elapsed_s": 69.2333333333307,
+  "engine": "4.8-stable (official)",
+  "events": [
+    {
+      "kind": "motion",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "ground",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "level",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "limit",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": ""
+    },
+    {
+      "kind": "thermal",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": "[]"
+    },
+    {
+      "kind": "power",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": [
+        true,
+        "ONLINE",
+        true,
+        "AUTO",
+        true
+      ]
+    },
+    {
+      "kind": "assist",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "brake",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": []
+    },
+    {
+      "kind": "flare",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "jump",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": false
+    },
+    {
+      "kind": "flare_armed",
+      "s": 0.0166666666666667,
+      "tick": 1,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": true
+    },
+    {
+      "kind": "ground",
+      "s": 0.0333333333333333,
+      "tick": 2,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 0.05,
+      "tick": 3,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 0.15,
+      "tick": 9,
+      "value": "STAND"
+    },
+    {
+      "kind": "motion",
+      "s": 1.5,
+      "tick": 90,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 1.76666666666667,
+      "tick": 106,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 1.98333333333333,
+      "tick": 119,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 1.98333333333333,
+      "tick": 119,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 1.98333333333333,
+      "tick": 119,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 2.01666666666666,
+      "tick": 121,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 2.01666666666666,
+      "tick": 121,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 2.03333333333333,
+      "tick": 122,
+      "value": []
+    },
+    {
+      "kind": "motion",
+      "s": 4.39999999999999,
+      "tick": 264,
+      "value": "COAST"
+    },
+    {
+      "kind": "jump",
+      "s": 4.39999999999999,
+      "tick": 264,
+      "value": false
+    },
+    {
+      "kind": "level_entry",
+      "s": 4.74999999999999,
+      "tick": 285,
+      "value": {
+        "goal": "APRON",
+        "horizontal_mps": 13.9309158325195,
+        "margin_to_center_m": 45.4844146933305,
+        "nominal_braking_m": 12.0561736855757,
+        "position": [
+          -0.116550594568253,
+          37.632999420166,
+          -22.4583721160889
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 4.74999999999999,
+      "tick": 285,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 4.74999999999999,
+      "tick": 285,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 5.78333333333332,
+      "tick": 347,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 6.13333333333332,
+      "tick": 368,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 6.68333333333331,
+      "tick": 401,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 6.84999999999998,
+      "tick": 411,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 6.99999999999998,
+      "tick": 420,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 6.99999999999998,
+      "tick": 420,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 7.34999999999998,
+      "tick": 441,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 8.5,
+      "tick": 510,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "restrictions",
+      "s": 9.0666666666667,
+      "tick": 544,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 9.1166666666667,
+      "tick": 547,
+      "value": []
+    },
+    {
+      "kind": "flare_reference",
+      "s": 10.0166666666667,
+      "tick": 601,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": 0.201576892872647,
+        "flare_agl_m": 27.8014006614685,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 71389.1592716131,
+        "servo_w": 388.734878506511,
+        "surface": "TERRAIN",
+        "surface_y_m": 0.0,
+        "swing_m": [
+          -0.00188605976291001,
+          -0.00188605976291001,
+          -0.00188605976291001,
+          -0.00188605976291001
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 10.0166666666667,
+      "tick": 601,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 10.0166666666667,
+      "tick": 601,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 11.5333333333335,
+      "tick": 692,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 11.7666666666668,
+      "tick": 706,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 11.8166666666668,
+      "tick": 709,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 11.8333333333335,
+      "tick": 710,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 12.0833333333335,
+      "tick": 725,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 12.0833333333335,
+      "tick": 725,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 12.0833333333335,
+      "tick": 725,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 12.1000000000002,
+      "tick": 726,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 12.1000000000002,
+      "tick": 726,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 12.2000000000002,
+      "tick": 732,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 12.2333333333335,
+      "tick": 734,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 12.2333333333335,
+      "tick": 734,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 12.2500000000002,
+      "tick": 735,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 12.9500000000002,
+      "tick": 777,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 13.2166666666669,
+      "tick": 793,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 13.4333333333336,
+      "tick": 806,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 13.4333333333336,
+      "tick": 806,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 13.4333333333336,
+      "tick": 806,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 13.4666666666669,
+      "tick": 808,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 13.4666666666669,
+      "tick": 808,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 13.4833333333336,
+      "tick": 809,
+      "value": []
+    },
+    {
+      "kind": "motion",
+      "s": 14.6500000000003,
+      "tick": 879,
+      "value": "COAST"
+    },
+    {
+      "kind": "jump",
+      "s": 14.6500000000003,
+      "tick": 879,
+      "value": false
+    },
+    {
+      "kind": "level_entry",
+      "s": 15.0000000000003,
+      "tick": 900,
+      "value": {
+        "goal": "APRON",
+        "horizontal_mps": 6.77507352828979,
+        "margin_to_center_m": 14.7805971420344,
+        "nominal_braking_m": 3.32134873504078,
+        "position": [
+          -0.344854086637497,
+          14.5727434158325,
+          -61.8958358764648
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 15.0000000000003,
+      "tick": 900,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 15.0000000000003,
+      "tick": 900,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 15.7333333333337,
+      "tick": 944,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 15.766666666667,
+      "tick": 946,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "motion",
+      "s": 15.8333333333337,
+      "tick": 950,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 17.1833333333336,
+      "tick": 1031,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 17.5333333333336,
+      "tick": 1052,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "flare_reference",
+      "s": 17.8500000000003,
+      "tick": 1071,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": -0.0441699933942569,
+        "flare_agl_m": 5.4338173866272,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 124575.964840387,
+        "servo_w": 327.355930348858,
+        "surface": "TERRAIN",
+        "surface_y_m": 0.0,
+        "swing_m": [
+          0.000602072570472956,
+          0.000602072570472956,
+          0.000602072570472956,
+          0.000602072570472956
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 17.8500000000003,
+      "tick": 1071,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 17.8500000000003,
+      "tick": 1071,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 17.9500000000003,
+      "tick": 1077,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 17.9666666666669,
+      "tick": 1078,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.0166666666669,
+      "tick": 1081,
+      "value": []
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.2500000000002,
+      "tick": 1095,
+      "value": [
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.2666666666669,
+      "tick": 1096,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.2833333333336,
+      "tick": 1097,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.4000000000002,
+      "tick": 1104,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.4166666666669,
+      "tick": 1105,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.4833333333336,
+      "tick": 1109,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.5166666666669,
+      "tick": 1111,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.5333333333336,
+      "tick": 1112,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.5500000000002,
+      "tick": 1113,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 18.6000000000002,
+      "tick": 1116,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 18.6000000000002,
+      "tick": 1116,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 18.6166666666669,
+      "tick": 1117,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 18.6166666666669,
+      "tick": 1117,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 18.7166666666669,
+      "tick": 1123,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 18.7333333333336,
+      "tick": 1124,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 18.7333333333336,
+      "tick": 1124,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 18.7500000000002,
+      "tick": 1125,
+      "value": false
+    },
+    {
+      "kind": "objective",
+      "s": 19.2166666666669,
+      "tick": 1153,
+      "value": {
+        "name": "APRON",
+        "s": 19.2166666666669,
+        "tick": 1153
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 19.4500000000002,
+      "tick": 1167,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 19.7166666666668,
+      "tick": 1183,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 19.9333333333335,
+      "tick": 1196,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 19.9333333333335,
+      "tick": 1196,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 19.9333333333335,
+      "tick": 1196,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 19.9666666666668,
+      "tick": 1198,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 19.9666666666668,
+      "tick": 1198,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 19.9833333333335,
+      "tick": 1199,
+      "value": []
+    },
+    {
+      "kind": "motion",
+      "s": 22.35,
+      "tick": 1341,
+      "value": "COAST"
+    },
+    {
+      "kind": "jump",
+      "s": 22.35,
+      "tick": 1341,
+      "value": false
+    },
+    {
+      "kind": "level_entry",
+      "s": 22.7,
+      "tick": 1362,
+      "value": {
+        "goal": "PAD B",
+        "horizontal_mps": 13.8678016662598,
+        "margin_to_center_m": 52.2722740884656,
+        "nominal_braking_m": 11.95566170255,
+        "position": [
+          -0.459060162305832,
+          37.5943298339844,
+          -95.7713394165039
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 22.7,
+      "tick": 1362,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 22.7,
+      "tick": 1362,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 22.7166666666667,
+      "tick": 1363,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 23.7333333333333,
+      "tick": 1424,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 24.0833333333332,
+      "tick": 1445,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 24.6166666666666,
+      "tick": 1477,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 24.7999999999999,
+      "tick": 1488,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 24.9499999999999,
+      "tick": 1497,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 24.9499999999999,
+      "tick": 1497,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 25.2999999999998,
+      "tick": 1518,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 26.4499999999998,
+      "tick": 1587,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "restrictions",
+      "s": 26.9999999999997,
+      "tick": 1620,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 27.0499999999997,
+      "tick": 1623,
+      "value": []
+    },
+    {
+      "kind": "flare_reference",
+      "s": 27.9499999999997,
+      "tick": 1677,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": 0.199962938360558,
+        "flare_agl_m": 28.0442862510681,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 196207.720988025,
+        "servo_w": 402.871859259903,
+        "surface": "TERRAIN",
+        "surface_y_m": 0.0,
+        "swing_m": [
+          -0.00185597036033869,
+          -0.00185597036033869,
+          -0.00185597036033869,
+          -0.00185597036033869
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 27.9499999999997,
+      "tick": 1677,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 27.9499999999997,
+      "tick": 1677,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 29.5166666666663,
+      "tick": 1771,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 29.6833333333329,
+      "tick": 1781,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 30.1166666666662,
+      "tick": 1807,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 30.1166666666662,
+      "tick": 1807,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 30.1333333333329,
+      "tick": 1808,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 30.1333333333329,
+      "tick": 1808,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 30.2333333333329,
+      "tick": 1814,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 30.2499999999996,
+      "tick": 1815,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 30.2499999999996,
+      "tick": 1815,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 30.2666666666662,
+      "tick": 1816,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 30.9666666666662,
+      "tick": 1858,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 31.2333333333328,
+      "tick": 1874,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 31.4499999999995,
+      "tick": 1887,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 31.4499999999995,
+      "tick": 1887,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 31.4499999999995,
+      "tick": 1887,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 31.4833333333328,
+      "tick": 1889,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 31.4833333333328,
+      "tick": 1889,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 31.4999999999995,
+      "tick": 1890,
+      "value": []
+    },
+    {
+      "kind": "thermal",
+      "s": 32.6166666666661,
+      "tick": 1957,
+      "value": 1
+    },
+    {
+      "kind": "motion",
+      "s": 32.6666666666661,
+      "tick": 1960,
+      "value": "COAST"
+    },
+    {
+      "kind": "jump",
+      "s": 32.6666666666661,
+      "tick": 1960,
+      "value": false
+    },
+    {
+      "kind": "alarms",
+      "s": 32.6999999999994,
+      "tick": 1962,
+      "value": "[\"HOT\"]"
+    },
+    {
+      "kind": "thermal",
+      "s": 32.7333333333328,
+      "tick": 1964,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 32.7999999999994,
+      "tick": 1968,
+      "value": "[]"
+    },
+    {
+      "kind": "level_entry",
+      "s": 33.0166666666661,
+      "tick": 1981,
+      "value": {
+        "goal": "PAD B",
+        "horizontal_mps": 6.76112508773804,
+        "margin_to_center_m": 21.6986603253233,
+        "nominal_braking_m": 3.30956606933003,
+        "position": [
+          -0.505976736545563,
+          14.5744113922119,
+          -134.993041992188
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 33.0166666666661,
+      "tick": 1981,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 33.0166666666661,
+      "tick": 1981,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 33.7499999999994,
+      "tick": 2025,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 33.7833333333327,
+      "tick": 2027,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "motion",
+      "s": 33.8499999999994,
+      "tick": 2031,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 35.1999999999993,
+      "tick": 2112,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 35.5499999999993,
+      "tick": 2133,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "flare_reference",
+      "s": 35.8666666666659,
+      "tick": 2152,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": -0.0453901019271628,
+        "flare_agl_m": 5.44002294540405,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 249346.752077466,
+        "servo_w": 336.496992968023,
+        "surface": "TERRAIN",
+        "surface_y_m": 0.0,
+        "swing_m": [
+          0.000618230144027621,
+          0.000618230144027621,
+          0.000618230144027621,
+          0.000618230144027621
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 35.8666666666659,
+      "tick": 2152,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 35.8666666666659,
+      "tick": 2152,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 35.9666666666659,
+      "tick": 2158,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 35.9833333333326,
+      "tick": 2159,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.0333333333326,
+      "tick": 2162,
+      "value": []
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.2666666666659,
+      "tick": 2176,
+      "value": [
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.2833333333326,
+      "tick": 2177,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.3833333333326,
+      "tick": 2183,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.3999999999992,
+      "tick": 2184,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.4666666666659,
+      "tick": 2188,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.4833333333325,
+      "tick": 2189,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 36.6166666666659,
+      "tick": 2197,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 36.6166666666659,
+      "tick": 2197,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 36.6333333333325,
+      "tick": 2198,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 36.6333333333325,
+      "tick": 2198,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 36.7333333333325,
+      "tick": 2204,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 36.7499999999992,
+      "tick": 2205,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 36.7499999999992,
+      "tick": 2205,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 36.7666666666659,
+      "tick": 2206,
+      "value": false
+    },
+    {
+      "kind": "objective",
+      "s": 37.2333333333325,
+      "tick": 2234,
+      "value": {
+        "name": "PAD B",
+        "s": 37.2333333333325,
+        "tick": 2234
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 37.4666666666658,
+      "tick": 2248,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 37.7333333333325,
+      "tick": 2264,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 37.9499999999991,
+      "tick": 2277,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 37.9499999999991,
+      "tick": 2277,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 37.9499999999991,
+      "tick": 2277,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 37.9833333333325,
+      "tick": 2279,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 37.9833333333325,
+      "tick": 2279,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 37.9999999999991,
+      "tick": 2280,
+      "value": []
+    },
+    {
+      "kind": "thermal",
+      "s": 39.1833333333324,
+      "tick": 2351,
+      "value": 1
+    },
+    {
+      "kind": "alarms",
+      "s": 39.1999999999991,
+      "tick": 2352,
+      "value": "[\"HOT\"]"
+    },
+    {
+      "kind": "motion",
+      "s": 40.3666666666657,
+      "tick": 2422,
+      "value": "COAST"
+    },
+    {
+      "kind": "jump",
+      "s": 40.3666666666657,
+      "tick": 2422,
+      "value": false
+    },
+    {
+      "kind": "level_entry",
+      "s": 40.7166666666656,
+      "tick": 2443,
+      "value": {
+        "goal": "RIDGE",
+        "horizontal_mps": 13.8836030960083,
+        "margin_to_center_m": 117.142351477655,
+        "nominal_braking_m": 11.9807869500793,
+        "position": [
+          -0.411265581846237,
+          37.5903701782227,
+          -168.877456665039
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 40.7166666666656,
+      "tick": 2443,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 40.7166666666656,
+      "tick": 2443,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 40.7333333333323,
+      "tick": 2444,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 41.7499999999989,
+      "tick": 2505,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 42.0999999999989,
+      "tick": 2526,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 42.6499999999989,
+      "tick": 2559,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 42.8166666666655,
+      "tick": 2569,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 42.9666666666655,
+      "tick": 2578,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 42.9666666666655,
+      "tick": 2578,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 43.3166666666655,
+      "tick": 2599,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 44.4666666666654,
+      "tick": 2668,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "thermal",
+      "s": 44.7999999999987,
+      "tick": 2688,
+      "value": 0
+    },
+    {
+      "kind": "alarms",
+      "s": 44.7999999999987,
+      "tick": 2688,
+      "value": "[]"
+    },
+    {
+      "kind": "restrictions",
+      "s": 45.0333333333321,
+      "tick": 2702,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 45.0833333333321,
+      "tick": 2705,
+      "value": []
+    },
+    {
+      "kind": "flare_reference",
+      "s": 45.9666666666653,
+      "tick": 2758,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": 0.196778342978455,
+        "flare_agl_m": 28.0326743125916,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 321006.913620965,
+        "servo_w": 408.348689088598,
+        "surface": "TERRAIN",
+        "surface_y_m": 0.0,
+        "swing_m": [
+          -0.00182131514884532,
+          -0.00182131514884532,
+          -0.00182131514884532,
+          -0.00182131514884532
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 45.9666666666653,
+      "tick": 2758,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 45.9666666666653,
+      "tick": 2758,
+      "value": true
+    },
+    {
+      "kind": "thermal",
+      "s": 46.733333333332,
+      "tick": 2804,
+      "value": 1
+    },
+    {
+      "kind": "alarms",
+      "s": 46.7999999999986,
+      "tick": 2808,
+      "value": "[\"HOT\"]"
+    },
+    {
+      "kind": "motion",
+      "s": 47.5333333333319,
+      "tick": 2852,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 47.6999999999986,
+      "tick": 2862,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 47.7166666666652,
+      "tick": 2863,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 47.7333333333319,
+      "tick": 2864,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 48.1333333333319,
+      "tick": 2888,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 48.1333333333319,
+      "tick": 2888,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 48.1333333333319,
+      "tick": 2888,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 48.1499999999985,
+      "tick": 2889,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 48.1499999999985,
+      "tick": 2889,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 48.2499999999985,
+      "tick": 2895,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 48.2666666666652,
+      "tick": 2896,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 48.2666666666652,
+      "tick": 2896,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 48.2833333333319,
+      "tick": 2897,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 48.9833333333318,
+      "tick": 2939,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 49.2499999999985,
+      "tick": 2955,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 49.4666666666651,
+      "tick": 2968,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 49.4666666666651,
+      "tick": 2968,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 49.4666666666651,
+      "tick": 2968,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 49.4999999999985,
+      "tick": 2970,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 49.4999999999985,
+      "tick": 2970,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 49.5166666666651,
+      "tick": 2971,
+      "value": []
+    },
+    {
+      "kind": "motion",
+      "s": 51.8833333333317,
+      "tick": 3113,
+      "value": "COAST"
+    },
+    {
+      "kind": "jump",
+      "s": 51.8833333333317,
+      "tick": 3113,
+      "value": false
+    },
+    {
+      "kind": "level_entry",
+      "s": 52.2333333333317,
+      "tick": 3134,
+      "value": {
+        "goal": "RIDGE",
+        "horizontal_mps": 13.833065032959,
+        "margin_to_center_m": 62.8968352923852,
+        "nominal_braking_m": 11.9005203594703,
+        "position": [
+          -0.417073041200638,
+          37.5855903625488,
+          -223.200454711914
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 52.2333333333317,
+      "tick": 3134,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 52.2333333333317,
+      "tick": 3134,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 52.2499999999983,
+      "tick": 3135,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 53.2666666666649,
+      "tick": 3196,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 53.6166666666649,
+      "tick": 3217,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 54.1499999999982,
+      "tick": 3249,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 54.3333333333315,
+      "tick": 3260,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 54.4833333333315,
+      "tick": 3269,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 54.4833333333315,
+      "tick": 3269,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 54.8333333333315,
+      "tick": 3290,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 55.9833333333314,
+      "tick": 3359,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "restrictions",
+      "s": 56.5333333333314,
+      "tick": 3392,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 56.5833333333314,
+      "tick": 3395,
+      "value": []
+    },
+    {
+      "kind": "flare_reference",
+      "s": 57.149999999998,
+      "tick": 3429,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": -0.385138081564717,
+        "flare_agl_m": 19.846932888031,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 391871.762313951,
+        "servo_w": 909.652705304325,
+        "surface": "ROOF",
+        "surface_y_m": 14.0,
+        "swing_m": [
+          0.00431444542482495,
+          0.00431444542482495,
+          0.00431444542482495,
+          0.00431444542482495
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 57.149999999998,
+      "tick": 3429,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 57.149999999998,
+      "tick": 3429,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 58.299999999998,
+      "tick": 3498,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 58.449999999998,
+      "tick": 3507,
+      "value": [
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 58.6166666666646,
+      "tick": 3517,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 58.8999999999979,
+      "tick": 3534,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 58.8999999999979,
+      "tick": 3534,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 58.9166666666646,
+      "tick": 3535,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 58.9166666666646,
+      "tick": 3535,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 59.0166666666646,
+      "tick": 3541,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 59.0333333333313,
+      "tick": 3542,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 59.0333333333313,
+      "tick": 3542,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 59.0499999999979,
+      "tick": 3543,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 59.7499999999979,
+      "tick": 3585,
+      "value": "PRELOAD"
+    },
+    {
+      "kind": "ground",
+      "s": 60.0166666666645,
+      "tick": 3601,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 60.2333333333312,
+      "tick": 3614,
+      "value": "PUSH"
+    },
+    {
+      "kind": "restrictions",
+      "s": 60.2333333333312,
+      "tick": 3614,
+      "value": [
+        "GROUND"
+      ]
+    },
+    {
+      "kind": "jump",
+      "s": 60.2333333333312,
+      "tick": 3614,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 60.2666666666645,
+      "tick": 3616,
+      "value": "JUMP"
+    },
+    {
+      "kind": "contact",
+      "s": 60.2666666666645,
+      "tick": 3616,
+      "value": false
+    },
+    {
+      "kind": "restrictions",
+      "s": 60.2833333333312,
+      "tick": 3617,
+      "value": []
+    },
+    {
+      "kind": "alarms",
+      "s": 61.2999999999978,
+      "tick": 3678,
+      "value": "[\"HOT\", \"LOW BAT\"]"
+    },
+    {
+      "kind": "limit",
+      "s": 61.3833333333311,
+      "tick": 3683,
+      "value": "thrust"
+    },
+    {
+      "kind": "restrictions",
+      "s": 61.3833333333311,
+      "tick": 3683,
+      "value": [
+        "POWER/thrust"
+      ]
+    },
+    {
+      "kind": "alarms",
+      "s": 61.3999999999978,
+      "tick": 3684,
+      "value": "[\"HOT\", \"PWR LIMIT\", \"LOW BAT\"]"
+    },
+    {
+      "kind": "motion",
+      "s": 62.0999999999978,
+      "tick": 3726,
+      "value": "COAST"
+    },
+    {
+      "kind": "limit",
+      "s": 62.0999999999978,
+      "tick": 3726,
+      "value": ""
+    },
+    {
+      "kind": "alarms",
+      "s": 62.0999999999978,
+      "tick": 3726,
+      "value": "[\"HOT\", \"LOW BAT\"]"
+    },
+    {
+      "kind": "restrictions",
+      "s": 62.0999999999978,
+      "tick": 3726,
+      "value": []
+    },
+    {
+      "kind": "jump",
+      "s": 62.0999999999978,
+      "tick": 3726,
+      "value": false
+    },
+    {
+      "kind": "level_entry",
+      "s": 62.4499999999977,
+      "tick": 3747,
+      "value": {
+        "goal": "RIDGE",
+        "horizontal_mps": 10.21595287323,
+        "margin_to_center_m": 22.0200517141192,
+        "nominal_braking_m": 6.85125565892763,
+        "position": [
+          -0.545906066894531,
+          38.4903564453125,
+          -269.130065917969
+        ]
+      }
+    },
+    {
+      "kind": "level",
+      "s": 62.4499999999977,
+      "tick": 3747,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 62.4499999999977,
+      "tick": 3747,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 62.4666666666644,
+      "tick": 3748,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 63.3166666666644,
+      "tick": 3799,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 63.7999999999977,
+      "tick": 3828,
+      "value": "SINK BRAKE"
+    },
+    {
+      "kind": "restrictions",
+      "s": 64.8166666666643,
+      "tick": 3889,
+      "value": [
+        "FCS",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 65.5833333333309,
+      "tick": 3935,
+      "value": "DESCENT"
+    },
+    {
+      "kind": "restrictions",
+      "s": 66.1333333333309,
+      "tick": 3968,
+      "value": [
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 66.1833333333309,
+      "tick": 3971,
+      "value": []
+    },
+    {
+      "kind": "flare_reference",
+      "s": 66.7833333333308,
+      "tick": 4007,
+      "value": {
+        "ankle_rad": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "brake_pitch_deg": -0.259981677973844,
+        "flare_agl_m": 21.3469395063585,
+        "next_nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "nozzle_rad": [
+          0.0,
+          0.0
+        ],
+        "preload_s": 0.0,
+        "servo_j": 453945.198593828,
+        "servo_w": 1034.78177916259,
+        "surface": "TERRAIN",
+        "surface_y_m": 1.44026666658465,
+        "swing_m": [
+          0.00309255719184875,
+          0.00309255719184875,
+          0.00309255719184875,
+          0.00309255719184875
+        ],
+        "target_pitch_deg": 0.0,
+        "waist_mode": false,
+        "yaw_cmd": 0.0,
+        "yaw_deg": 0.0,
+        "yaw_dps": 0.0
+      }
+    },
+    {
+      "kind": "motion",
+      "s": 66.7833333333308,
+      "tick": 4007,
+      "value": "FLARE"
+    },
+    {
+      "kind": "flare",
+      "s": 66.7833333333308,
+      "tick": 4007,
+      "value": true
+    },
+    {
+      "kind": "motion",
+      "s": 67.9833333333308,
+      "tick": 4079,
+      "value": "PRE-LAND"
+    },
+    {
+      "kind": "restrictions",
+      "s": 68.1666666666641,
+      "tick": 4090,
+      "value": [
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 68.5166666666641,
+      "tick": 4111,
+      "value": []
+    },
+    {
+      "kind": "restrictions",
+      "s": 68.5333333333307,
+      "tick": 4112,
+      "value": [
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 68.5666666666641,
+      "tick": 4114,
+      "value": [
+        "UP_LIMIT",
+        "FCS"
+      ]
+    },
+    {
+      "kind": "restrictions",
+      "s": 68.5999999999974,
+      "tick": 4116,
+      "value": [
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "motion",
+      "s": 68.6166666666641,
+      "tick": 4117,
+      "value": "ABSORB"
+    },
+    {
+      "kind": "contact",
+      "s": 68.6166666666641,
+      "tick": 4117,
+      "value": true
+    },
+    {
+      "kind": "restrictions",
+      "s": 68.6333333333307,
+      "tick": 4118,
+      "value": [
+        "GROUND",
+        "UP_LIMIT"
+      ]
+    },
+    {
+      "kind": "flare",
+      "s": 68.6333333333307,
+      "tick": 4118,
+      "value": false
+    },
+    {
+      "kind": "motion",
+      "s": 68.7333333333307,
+      "tick": 4124,
+      "value": "BRACE"
+    },
+    {
+      "kind": "motion",
+      "s": 68.7499999999974,
+      "tick": 4125,
+      "value": "STAND"
+    },
+    {
+      "kind": "ground",
+      "s": 68.7499999999974,
+      "tick": 4125,
+      "value": true
+    },
+    {
+      "kind": "level",
+      "s": 68.7666666666641,
+      "tick": 4126,
+      "value": false
+    },
+    {
+      "kind": "objective",
+      "s": 69.2333333333307,
+      "tick": 4154,
+      "value": {
+        "name": "RIDGE",
+        "s": 69.2333333333307,
+        "tick": 4154
+      }
+    },
+    {
+      "kind": "outcome",
+      "s": 69.2333333333307,
+      "tick": 4154,
+      "value": [
+        "SUCCESS",
+        ""
+      ]
+    }
+  ],
+  "failure_reason": "",
+  "frame_time_summary": {
+    "cpu_render_ms": {},
+    "gpu_render_ms": {},
+    "interval_ms": {},
+    "late_intervals": 0,
+    "physics_ms": {},
+    "target_hz": 30.0,
+    "video_bytes": 0.0
+  },
+  "input_ticks": {
+    "move": 1041
+  },
+  "landings": [
+    {
+      "contact_s": 12.0833333333335,
+      "feet": 4,
+      "flare_lead_s": 2.06666666666677,
+      "horizontal_mps": 0.00528330495581031,
+      "level_lead_s": 7.33333333333352,
+      "sink_mps": 6.46186542510986,
+      "stand_s": 0.150000000000007,
+      "tilt_deg": 0.00764266485118023
+    },
+    {
+      "contact_s": 18.6000000000002,
+      "feet": 4,
+      "flare_lead_s": 0.749999999999957,
+      "horizontal_mps": 0.329596251249313,
+      "level_lead_s": 3.5999999999999,
+      "sink_mps": 5.63192844390869,
+      "stand_s": 0.133333333333326,
+      "tilt_deg": 1.17340611556239
+    },
+    {
+      "contact_s": 30.1166666666662,
+      "feet": 4,
+      "flare_lead_s": 2.16666666666654,
+      "horizontal_mps": 0.00597032764926553,
+      "level_lead_s": 7.41666666666625,
+      "sink_mps": 5.95142793655396,
+      "stand_s": 0.133333333333326,
+      "tilt_deg": 0.00521569695172604
+    },
+    {
+      "contact_s": 36.6166666666659,
+      "feet": 4,
+      "flare_lead_s": 0.749999999999957,
+      "horizontal_mps": 0.330225646495819,
+      "level_lead_s": 3.5999999999998,
+      "sink_mps": 5.63129663467407,
+      "stand_s": 0.133333333333326,
+      "tilt_deg": 1.16809607036952
+    },
+    {
+      "contact_s": 48.1333333333319,
+      "feet": 4,
+      "flare_lead_s": 2.16666666666654,
+      "horizontal_mps": 0.00580673106014729,
+      "level_lead_s": 7.41666666666625,
+      "sink_mps": 5.95177841186523,
+      "stand_s": 0.133333333333326,
+      "tilt_deg": 0.00529545516841281
+    },
+    {
+      "contact_s": 58.8999999999979,
+      "feet": 4,
+      "flare_lead_s": 1.7499999999999,
+      "horizontal_mps": 0.0100043695420027,
+      "level_lead_s": 6.66666666666629,
+      "sink_mps": 5.92598247528076,
+      "stand_s": 0.133333333333326,
+      "tilt_deg": 0.0567466123468543
+    },
+    {
+      "contact_s": 68.6166666666641,
+      "feet": 4,
+      "flare_lead_s": 1.83333333333323,
+      "horizontal_mps": 0.00128595100250095,
+      "level_lead_s": 6.16666666666632,
+      "sink_mps": 5.90684843063354,
+      "stand_s": 0.133333333333326,
+      "tilt_deg": 0.00938993012726397
+    }
+  ],
+  "machine_id": "BULWARK-01",
+  "machine_profile": "BULWARK",
+  "mission_id": "TRIAL-02",
+  "mission_version": 1,
+  "next": "",
+  "objectives": [
+    {
+      "name": "APRON",
+      "s": 19.2166666666669,
+      "tick": 1153
+    },
+    {
+      "name": "PAD B",
+      "s": 37.2333333333325,
+      "tick": 2234
+    },
+    {
+      "name": "RIDGE",
+      "s": 69.2333333333307,
+      "tick": 4154
+    }
+  ],
+  "outcome": "SUCCESS",
+  "peak_agl": 49.9909300804138,
+  "peak_k": 374.106705313623,
+  "peak_speed": 25.5041618347168,
+  "physics_rate": 60,
+  "release_event": null,
+  "session_id": "1798638807-38448-2274440",
+  "sim_tick": 4154,
+  "truncated": false,
+  "user_notes": ""
+}

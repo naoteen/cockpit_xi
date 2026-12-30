@@ -1,0 +1,13 @@
+{
+  "main": [
+    {"part":"THR_L","arm_m":[-1.68,0,0]},
+    {"part":"THR_R","arm_m":[1.68,0,0]}
+  ],
+  "main_axis_n":[130000,130000,130000],
+  "fcs_pairs":[
+    {"axis":0,"lever":[0,0,2.55],"parts":["KNEE_L","KNEE_RR"]},
+    {"axis":1,"lever":[2.85,0,0],"parts":["KNEE_RL","KNEE_R"]},
+    {"axis":2,"lever":[0,2.35,0],"parts":["ATT_ACT","ATT_ACT"]}
+  ],
+  "fcs_axis_n":20000
+}

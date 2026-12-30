@@ -1,0 +1,18 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS preload engaged 
+PASS release cancels preload 
+M4 forward 10.1058754920959 19.7911218702793 4.24545669555664 210 261 284
+PASS forward flight 
+PASS planted preload 
+PASS delivered wrench 
+PASS leg-mounted nozzles follow joints 
+M4 vertical 24.2249884605408 0.00110256671906 0.00001407409763 277 363 371
+PASS vertical flight 
+PASS vertical reference 
+PASS vertical reference timing 
+PASS delivered wrench 
+M4 brake30 74.9639601707459 121.719352155924 18.735954284668 142 306 -1
+PASS brake30 flight 
+PASS delivered wrench 
+MK2 FAILURES 0

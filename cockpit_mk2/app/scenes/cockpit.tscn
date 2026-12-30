@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mfd.gd" id="1"]
+
+[node name="Cockpit" type="Node3D"]
+
+[node name="Power" type="Node3D" parent="."]
+position = Vector3(-0.618, -0.698, -1.52)
+rotation = Vector3(-0.76, 0.59, -0.40)
+script = ExtResource("1")
+dimensions = Vector2(0.358, 0.358)
+
+[node name="Main" type="Node3D" parent="."]
+position = Vector3(0, -0.672, -1.62)
+rotation = Vector3(-0.825, 0, 0)
+script = ExtResource("1")
+station = 1
+dimensions = Vector2(0.715, 0.536)
+pixels = Vector2i(1024, 768)
+
+[node name="Status" type="Node3D" parent="."]
+position = Vector3(0.618, -0.698, -1.52)
+rotation = Vector3(-0.76, -0.59, 0.40)
+script = ExtResource("1")
+station = 2
+dimensions = Vector2(0.358, 0.358)

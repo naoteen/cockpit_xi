@@ -1,0 +1,62 @@
+{
+  "active_features": {
+    "adaptive_descent": false,
+    "detail": false,
+    "fixed_nozzles": true,
+    "gain": 1.0,
+    "hot": true,
+    "map": "coast",
+    "mechanisms": {},
+    "profile": "experimental",
+    "xr": false
+  },
+  "battery_j": [
+    118937600.0,
+    118937600.0
+  ],
+  "build_id": "M4.6",
+  "compared_to": "1798639719-35024-10790281",
+  "configuration_id": "heavy-M2.4-hot",
+  "control_authority": "pilot",
+  "elapsed_s": 0.0,
+  "engine": "4.8-stable (official)",
+  "events": [
+    {
+      "kind": "outcome",
+      "s": 0.0,
+      "tick": 0,
+      "value": [
+        "ABORTED",
+        "PILOT"
+      ]
+    }
+  ],
+  "failure_reason": "PILOT",
+  "frame_time_summary": {
+    "cpu_render_ms": {},
+    "gpu_render_ms": {},
+    "interval_ms": {},
+    "late_intervals": 0,
+    "physics_ms": {},
+    "target_hz": 30.0,
+    "video_bytes": 0.0
+  },
+  "input_ticks": {},
+  "landings": [],
+  "machine_id": "BULWARK-01",
+  "machine_profile": "BULWARK",
+  "mission_id": "TRIAL-02",
+  "mission_version": 1,
+  "next": "APRON",
+  "objectives": [],
+  "outcome": "ABORTED",
+  "peak_agl": 0.0,
+  "peak_k": 0.0,
+  "peak_speed": 0.0,
+  "physics_rate": 60,
+  "release_event": null,
+  "session_id": "1798639719-35024-11082890",
+  "sim_tick": 0,
+  "truncated": false,
+  "user_notes": ""
+}

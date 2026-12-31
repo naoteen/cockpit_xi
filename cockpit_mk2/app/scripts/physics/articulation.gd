@@ -3,6 +3,7 @@ extends RefCounted
 const REVISION := "M4.6"
 const LABELS := {"surface":"屋根検出","legs":"M4 脚推進","ankle":"足首・足裏","vector":"主推力偏向"}
 var enabled := {}
+var linkage # Airborne joint controller. Null on the reference vehicle.
 var stage := 0
 var brake_pitch := 0.0
 var lateral:=Vector4.ZERO
@@ -31,6 +32,10 @@ func landing_command(body, turn:Vector3, omega:Vector3) -> Vector3:
 	var room: float=body.height()/sink
 	var available: float=body.drive.upward_limit_n
 	var tilt:=minf(speed*0.059,0.84)*smoothstep(0.48,1.42,room)
+	# An inward thigh axis has little authority to unwind a deep counter-tilt.
+	# Return to level sooner and yield the last trim budget to attitude.
+	var thigh_landing:bool=linkage!=null and body.drive.bank.cone.phase>=5 and body.drive.bank.cone.thigh
+	if thigh_landing: tilt*=smoothstep(1.25,2.65,room)
 	brake_direction=horizontal.normalized()
 	brake_pitch=-brake_direction.z*tilt
 	brake_roll=brake_direction.x*tilt
@@ -45,6 +50,7 @@ func landing_command(body, turn:Vector3, omega:Vector3) -> Vector3:
 	var main:=minf(float(body.drive.rated_lift),lift/maxf(0.3,body.global_basis.y.y))
 	var demand: Vector3=(Vector3(-body.linear_velocity.x,0,-body.linear_velocity.z)*body.mass*3.0).limit_length(body.cfg.recovery_n)
 	var trim: Vector3=body.global_basis.inverse()*(demand-body.global_basis.y*main)
+	if thigh_landing: trim*=smoothstep(0.38,1.6,room)
 	body.drive.recovery_force=Vector3(trim.x,main,trim.z)
 	return turn
 
@@ -181,6 +187,10 @@ func pose_leg(body,i:int,knee:Vector3) -> void:
 	var side: String=body.legs.SIDES[i]
 	var hip: Vector3=body.machine.definitions["HIP_"+side].pose.origin
 	var foot: Vector3=body.legs.sole[i]
+	if linkage:
+		# Remove the old 55% interpolation for the independent linkage only.
+		var shift:Vector3=linkage.feet[i]
+		knee+=linkage.knees[i]-Vector3(shift.x,0,shift.z)*0.55
 	var base: Vector3=body.legs.rest[i]
 	var neutral: Vector3=body.machine.definitions["KNEE_"+side].pose.origin
 	var upper:=atan2(knee.z-hip.z,hip.y-knee.y)-atan2(neutral.z-hip.z,hip.y-neutral.y)
@@ -192,7 +202,7 @@ func pose_leg(body,i:int,knee:Vector3) -> void:
 		knee_basis=Basis(Quaternion(Vector3.DOWN,(foot-knee).normalized()))
 	body.set_pose("HIP_"+side,Transform3D(hip_basis,hip))
 	body.set_pose("KNEE_"+side,Transform3D(knee_basis,knee))
-	body.feet[4+i].position=Vector3(foot.x,base.y+body.cfg.stroke_m+body.machine.definitions["FOOT_"+side].box.y*0.5,foot.z)
+	body.feet[4+i].position=Vector3(foot.x,base.y+(linkage.feet[i].y if linkage else 0.0)+body.cfg.stroke_m+body.machine.definitions["FOOT_"+side].box.y*0.5,foot.z)
 
 var surface_id := "TERRAIN"
 var surface_y := 0.0
@@ -208,6 +218,8 @@ static func install(body, features: Dictionary) -> void:
 		body.rig.enabled.erase("vector")
 		body.rig.body_ref=weakref(body)
 		body.drive.bank.install_leg_ports(body)
+		if body.rig.stage==6 and features.has("cone_deg"):
+			body.drive.bank.cone=preload("res://scripts/physics/cone_fcs.gd").new(body,body.drive.bank,features)
 
 static func test_features() -> Dictionary:
 	var flags := {}
@@ -289,6 +301,7 @@ func plan(body, dt: float) -> void:
 	shifts.fill(Vector3.ZERO)
 	bend_step = Vector2.ZERO
 	applied = bend
+	if linkage: linkage.sample()
 	if not body.online():
 		preload_s=0
 		swing_delta=Vector4.ZERO
@@ -313,6 +326,7 @@ func plan(body, dt: float) -> void:
 
 # Servos consume only the residual budget after flight and support loads.
 func deliver(ratio: float, dt: float) -> void:
+	if linkage: linkage.deliver(ratio,dt)
 	delivered_w = requested_w*ratio
 	servo_j += delivered_w*dt
 	bend += bend_step*ratio

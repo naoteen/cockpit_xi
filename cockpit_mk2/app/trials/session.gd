@@ -73,6 +73,8 @@ func conclude() -> void:
 # Only reconfigure after scoring. Keep all other settings and the parent ID.
 func compare_part(key: String) -> void:
 	if not final or not options.experimental or encounter: return
+	if key in ["vector","legs"]:
+		for id in ["cone_deg","ablation","adaptive","m48","thigh"]: options.features.erase(id)
 	if key=="vector": options.features.erase("legs")
 	if options.features.has(key): options.features.erase(key)
 	else: options.features[key] = true

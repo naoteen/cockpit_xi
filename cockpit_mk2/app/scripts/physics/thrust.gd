@@ -73,12 +73,15 @@ func step(dt: float,v: Vector3,omega: Vector3,move: Vector3,turn: Vector3,brake:
 		if not power.arm or not power.available(): bank.limits.append("OFF")
 		elif ground_lock: bank.limits.append("GROUND")
 		if spool.dot(local_up)>=upward_limit_n-0.01: bank.limits.append("UP_LIMIT")
+	var main_command:=spool
+	if bank and bank.cone:
+		main_command.y=bank.cone.prepare(bank,self,dt)
 	var ports: Array=[]
 	var thrust_w:=0.0
 	var move_plate:=Vector2.ZERO
 	for n in 2:
 		var side: String=["L","R"][n]
-		var demand: Vector3 = spool*0.5
+		var demand: Vector3 = main_command*0.5
 		if not bank: demand *= a.factor("THR_"+side)
 		var port: Dictionary = bank.main_port(self,n,demand,v,omega) if bank else jet(demand,arms[n],v,omega)
 		ports.append(port)
@@ -108,6 +111,7 @@ func step(dt: float,v: Vector3,omega: Vector3,move: Vector3,turn: Vector3,brake:
 	power.allocate(dt,loads)
 	if bank and bank.rig: bank.rig.deliver(power.ratio("joints"),dt)
 	if bank: bank.supply(power)
+	if bank and bank.cone: bank.cone.record(bank,self,dt)
 	var ratio: float=power.ratio("thrust")
 	left=ports[0].force.length()*ratio
 	right=ports[1].force.length()*ratio

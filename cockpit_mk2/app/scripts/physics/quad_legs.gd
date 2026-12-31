@@ -67,7 +67,10 @@ func publish(body) -> void:
 	body.support.merge({"inside":stable,"phase":phase,"stroke":stroke,"shock_n":shock_n,"absorbed_j":absorbed_j,"landing_s":landing_s},true)
 
 func swing_offset(body,i:int) -> Vector3:
-	return Vector3(body.rig.lateral[i],0,body.rig.swing[i]) if body.rig and body.rig.stage>=1 else Vector3.ZERO
+	if not body.rig or body.rig.stage<1: return Vector3.ZERO
+	var shift:=Vector3(body.rig.lateral[i],0,body.rig.swing[i])
+	if body.rig.linkage: shift+=body.rig.linkage.feet[i]
+	return shift
 
 func passive(body,dt: float) -> void:
 	if body.linear_velocity.y> -1.05 or body.global_basis.y.y<0.65: return

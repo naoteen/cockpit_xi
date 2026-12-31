@@ -1,0 +1,11 @@
+C:\Users\naote\OneDrive\ドキュメント\cockpit_xi\cockpit_mk2\runs\M47-20261231-010007-562
+PASS menu
+PASS basic
+PASS mask
+PASS m47_flow
+PASS m47_axes
+PASS m47_compare
+PASS preview
+PASS yaw
+PASS trial
+PASS m5_compare

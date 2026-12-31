@@ -1,0 +1,74 @@
+{
+  "-1": {
+    "diagonal": {
+      "capped_lift_n": -0.0000284488522414996,
+      "capped_residual_n": 8670.81403329616,
+      "capped_sum_n": 23000.0,
+      "capped_yaw_nm": 0.00364145308691194,
+      "port_sum_n": 37008.7494699225,
+      "scale": 0.621474660166305
+    },
+    "yaw": {
+      "capped_lift_n": 0.0,
+      "capped_residual_n": 0.0,
+      "capped_sum_n": 18461.5390625,
+      "capped_yaw_nm": 50000.0,
+      "port_sum_n": 18461.5390625,
+      "scale": 1.0
+    }
+  },
+  "0": {
+    "diagonal": {
+      "capped_lift_n": 0.0,
+      "capped_residual_n": 21213.2034355964,
+      "capped_sum_n": 0.0,
+      "capped_yaw_nm": 0.0,
+      "port_sum_n": 0.0,
+      "scale": 1.0
+    },
+    "yaw": {
+      "capped_lift_n": 0.0,
+      "capped_residual_n": 30303.0303030303,
+      "capped_sum_n": 0.0,
+      "capped_yaw_nm": 0.0,
+      "port_sum_n": 0.0,
+      "scale": 1.0
+    }
+  },
+  "15": {
+    "diagonal": {
+      "capped_lift_n": 4540.42236328125,
+      "capped_residual_n": 20506.445036699,
+      "capped_sum_n": 4700.59106445313,
+      "capped_yaw_nm": -25.654052734375,
+      "port_sum_n": 4700.59106445313,
+      "scale": 1.0
+    },
+    "yaw": {
+      "capped_lift_n": 12648.00390625,
+      "capped_residual_n": 25787.6106439073,
+      "capped_sum_n": 13094.1772460938,
+      "capped_yaw_nm": 12933.3935546875,
+      "port_sum_n": 13094.1772460938,
+      "scale": 1.0
+    }
+  },
+  "30": {
+    "diagonal": {
+      "capped_lift_n": 7557.2275390625,
+      "capped_residual_n": 18481.5025276249,
+      "capped_sum_n": 8726.33435058594,
+      "capped_yaw_nm": -89.1376953125,
+      "port_sum_n": 8726.33435058594,
+      "scale": 1.0
+    },
+    "yaw": {
+      "capped_lift_n": 14381.4765625,
+      "capped_residual_n": 18178.2806279783,
+      "capped_sum_n": 16606.2983398438,
+      "capped_yaw_nm": 31686.7890625,
+      "port_sum_n": 16606.2983398438,
+      "scale": 1.0
+    }
+  }
+}

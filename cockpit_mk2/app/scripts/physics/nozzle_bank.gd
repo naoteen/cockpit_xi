@@ -3,6 +3,7 @@ extends RefCounted
 # R1 changes only the propulsion model, never the mass or contact solver.
 const REVISION := "M2.4"
 var rig
+var cone
 var ports := []
 var limits := []
 var fcs_spare_n:=0.0
@@ -125,7 +126,9 @@ func leg_ports(drive, vector:Vector3, couple:Vector3, v:Vector3, omega:Vector3) 
 # The reference bank has six directions through each common hub.
 func main_port(drive, side: int, demand: Vector3, v: Vector3, omega: Vector3) -> Dictionary:
 	if rig and rig.stage>=2:
-		if side==0: headroom=drive.upward_limit_n
+		if side==0:
+			headroom=drive.upward_limit_n
+			if cone: headroom=maxf(headroom,cone.capacity)
 		var thrust:=feed(side,demand.y)
 		return drive.jet(thrust*guard(side,1,thrust,drive.local_up),ports[side].arm_m,v,omega)
 	var first := side*6
@@ -157,6 +160,7 @@ func guard(first: int, count: int, force: Vector3, up: Vector3) -> float:
 # Lexicographic allocation: preserve the torque share first, then translate
 # with the remaining common FCS capacity. No residual is added to the hull.
 func attitude_port(drive, vector: Vector3, couple: Vector3, v: Vector3, omega: Vector3) -> Dictionary:
+	if cone: return cone.deliver(self,drive,v,omega)
 	if rig and rig.stage>=2: return leg_ports(drive,vector,couple,v,omega)
 	var f := Vector3.ZERO
 	var torque := Vector3.ZERO

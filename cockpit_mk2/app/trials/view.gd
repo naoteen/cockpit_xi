@@ -120,6 +120,7 @@ func profile_name() -> String:
 	if world.sfs: return "V/S+" if world.ship.adaptive_descent else "REF"
 	if not session.options.experimental: return "REF"
 	if not world.ship.rig: return "M2.4"
+	if world.ship.drive.bank.cone: return world.ship.drive.bank.cone.label()
 	var tags := PackedStringArray()
 	for key in ["surface","legs","ankle","vector"]:
 		if world.ship.rig.enabled.has(key): tags.append("M5.2" if key=="legs" else key[0].to_upper())

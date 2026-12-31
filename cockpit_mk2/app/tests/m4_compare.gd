@@ -46,10 +46,13 @@ func run() -> void:
 	file.close()
 	finish()
 
+func configuration(stage:int) -> Dictionary:
+	return {"surface":true,"ankle":true,"stage":stage}
+
 func repeat_jump(stage:int) -> Dictionary:
 	var b:=Heavy.new()
 	root.add_child(b)
-	if stage>0: Rig.install(b,{"stage":stage,"ankle":true,"surface":true})
+	if stage>0: Rig.install(b,configuration(stage))
 	power_up(b)
 	for i in 60: await physics_frame
 	var start:float=b.plant.energy
@@ -102,11 +105,14 @@ func power_up(b) -> void:
 	b.command("ARM")
 	b.flare = true
 
+func sample_cone(_b,_r,_n) -> void:
+	pass
+
 func measure(test: String, experimental: bool, frozen:=false) -> Dictionary:
 	var b := Heavy.new()
 	root.add_child(b)
 	if experimental:
-		Rig.install(b,{"surface":true,"ankle":true,"stage":3 if frozen else int(OS.get_cmdline_user_args()[-1])})
+		Rig.install(b,configuration(3 if frozen else int(OS.get_cmdline_user_args()[-1])))
 	power_up(b)
 	for i in 60: await physics_frame
 	var start: Vector3 = b.position
@@ -125,11 +131,12 @@ func measure(test: String, experimental: bool, frozen:=false) -> Dictionary:
 		r.lift_tick=0
 	else:
 		b.pilot.move = Vector3(1 if test in ["side_jump","diagonal_jump"] else 0,1,-1 if test in ["forward","diagonal_jump"] else 0)
-	for n in 650:
+	for n in 900 if b.drive.bank and b.drive.bank.cone else 650:
 		if n==100: b.pilot.clear_input()
 		if n==140 and test in ["forward","vertical","side_jump","diagonal_jump"]: level(b)
 		b.flight_control.finish_input(b)
 		await physics_frame
+		if experimental: sample_cone(b,r,n)
 		if r.lift_tick<0:
 			if b.foot_count==0: r.lift_tick=n
 			else:

@@ -8,6 +8,10 @@ func run() -> void:
 	current_scene.switches.legs.button_pressed=true
 	current_scene.switches.ankle.button_pressed=true
 	current_scene.switches.surface.button_pressed=true
+	var cone:="--cone" in OS.get_cmdline_user_args()
+	if cone: current_scene.cone.button_pressed=true
+	if "--m48" in OS.get_cmdline_user_args():
+		current_scene.mount_axis.select(2 if "--thigh" in OS.get_cmdline_user_args() else 1)
 	current_scene.detail.button_pressed=true
 	current_scene.choices[1].pressed.emit()
 	await scene_changed
@@ -16,6 +20,9 @@ func run() -> void:
 	trial=world.trial
 	await fly(1.5)
 	check(body.rig.stage==6 and body.ready_to_jump(),"M4.6 from trial menu")
+	if "--m48" in OS.get_cmdline_user_args():
+		check(body.drive.bank.cone.phase==5 and body.drive.bank.cone.thigh==("--thigh" in OS.get_cmdline_user_args()),"M4.8 menu")
+	elif cone: check(body.drive.bank.cone!=null and body.drive.bank.cone.adaptive and body.drive.bank.cone.degrees==30,"M4.7-C from trial menu")
 	for hop in 9:
 		if trial.final: break
 		var remaining:float=trial.course.goal().at.y+body.position.z
@@ -29,6 +36,11 @@ func run() -> void:
 		if wait_ticks>0: print("M4 COOL ",wait_ticks/60.0," s")
 		if trial.final: break
 		var hold:=2.9 if remaining>60 else (2.35 if remaining>35 else 1.7)
+		# Avoid the uneven lip at 265 m where preload loses a foot.
+		if cone and trial.course.index==2 and remaining>70 and remaining<100: hold=2.35
+		# The thigh axis lands short of the roof if the fourth hop is only 1.7 s.
+		if "--thigh" in OS.get_cmdline_user_args() and hop==3: hold=2.35
+		if cone and body.plant.energy<30000000: await fly(9.0)
 		await fly(hold,Vector3(0,1,-1))
 		await fly(0.35)
 		body.flight_control.request_level(body)

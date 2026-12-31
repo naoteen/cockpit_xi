@@ -1,0 +1,17 @@
+C:\Users\naote\OneDrive\ドキュメント\cockpit_xi\cockpit_mk2\runs\M48-20261231-014505-694
+PASS reference
+PASS p0
+PASS p1
+PASS p2
+PASS p3
+PASS p3-thigh
+PASS p4
+PASS p4-thigh
+PASS p5
+PASS p5-thigh
+PASS axes
+PASS preview-shin
+PASS trial-shin
+PASS preview-thigh
+PASS trial-thigh
+PASS m5_compare

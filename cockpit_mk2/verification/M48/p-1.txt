@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C+ forward h 12.5 dist 19.4 v 0.13 tilt 0.8 err 8.3 299/338/346
+C+ vertical h 24.2 dist 0.0 v 0.00 tilt 0.0 err 0.0 277/363/371
+C+ side_jump h 13.1 dist 20.8 v 0.12 tilt 0.4 err 8.2 303/344/352
+C+ diagonal_jump h 11.3 dist 16.2 v 0.14 tilt 1.1 err 8.4 286/322/330
+C+ brake30 h 75.0 dist 56.9 v 0.01 tilt 0.0 err 7.8 294/442/450
+C+ approach h 29.8 dist 16.2 v 2.73 tilt 2.3 err 13.2 106/189/204
+C+ side h 75.0 dist 34.8 v 0.02 tilt 0.0 err 9.0 270/419/428
+C+ diagonal h 75.0 dist 32.2 v 0.02 tilt 0.0 err 12.8 277/422/431
+PASS finite flight, STAND, instantaneous wrench, joint rate, cone and capacity bounds 
+MK2 FAILURES 0

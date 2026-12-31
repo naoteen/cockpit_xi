@@ -8,8 +8,23 @@ var switches := {}
 var gain := SpinBox.new()
 var descent := CheckBox.new()
 
+var cone:=CheckBox.new()
+var angle:=SpinBox.new()
+var geometry:=OptionButton.new()
+var adaptive:=CheckBox.new()
+var mount_axis:=OptionButton.new()
+
+func update_cone() -> void:
+	cone.disabled=not (experimental.button_pressed and switches.legs.button_pressed)
+	var inactive:=cone.disabled or not cone.button_pressed
+	angle.editable=not inactive
+	geometry.disabled=inactive
+	mount_axis.disabled=inactive
+	adaptive.disabled=inactive
+
 func available(on: bool) -> void:
 	for button in switches.values(): button.disabled = not on
+	update_cone()
 
 func add_switch(row, id: String, title: String) -> void:
 	var button := CheckBox.new()
@@ -63,6 +78,24 @@ func _ready() -> void:
 	switches.vector.toggled.connect(func(on):
 		if on: switches.legs.button_pressed=false)
 	line(parts,"    全項目 OFF で M2.4",15,Color("75ded5"))
+	var experiment:=HBoxContainer.new()
+	box.add_child(experiment)
+	cone.text="円錐 FCS  半頂角"
+	experiment.add_child(cone)
+	angle.max_value=60
+	angle.value=30
+	angle.suffix="°"
+	experiment.add_child(angle)
+	for title in ["A0  固定","A1  膝のみ","A2  軸のみ","A3  膝＋軸"]: geometry.add_item(title)
+	geometry.select(3)
+	experiment.add_child(geometry)
+	adaptive.text="要求レンチで脚制御"
+	adaptive.button_pressed=true
+	experiment.add_child(adaptive)
+	for title in ["M4.7","M4.8 下腿軸","M4.8 大腿軸"]: mount_axis.add_item(title)
+	experiment.add_child(mount_axis)
+	for button in [cone,switches.legs]:
+		button.toggled.connect(func(_on): update_cone())
 	experimental.toggled.connect(available)
 	available(false)
 	box.add_child(hot)
@@ -91,6 +124,10 @@ func start(spec: Dictionary) -> void:
 	if spec.scene=="heavy":
 		for key in switches:
 			if switches[key].button_pressed: features[key] = true
+	if features.has("legs") and cone.button_pressed:
+		features.merge({"cone_deg":angle.value,"ablation":geometry.selected,"adaptive":adaptive.button_pressed})
+		if mount_axis.selected>0:
+			features.merge({"m48":5,"thigh":mount_axis.selected==2})
 	if spec.id=="TRIAL-04": features={"legs":true}
 	get_tree().set_meta("trial",{"spec":spec,"features":features,"gain":gain.value,"descent":descent.button_pressed,"experimental":spec.scene=="heavy" and (experimental.button_pressed or spec.id=="TRIAL-04"),"hot":hot.button_pressed,"detail":detail.button_pressed})
 	get_tree().change_scene_to_file("res://scenes/"+spec.scene+".tscn")

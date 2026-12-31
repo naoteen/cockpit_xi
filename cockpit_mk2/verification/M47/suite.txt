@@ -1,0 +1,56 @@
+C:\Users\naote\OneDrive\ドキュメント\cockpit_xi\cockpit_mk2\runs\M5-20261231-005337-310
+PASS ms_brake
+PASS sfs_jump
+PASS sfs_turn
+PASS sfs_runway
+PASS hot_check
+PASS sfs_input
+PASS sfs_view
+PASS sfs_jumpview
+PASS sfs_stand
+PASS sfs_penetration
+WARNING: KNOWN FAIL: held launch cuts off / second press ascending (identical to Mk.1)
+PASS sfs_dock
+PASS sfs_alignment
+PASS sfs_balance
+PASS sfs_support
+PASS trial_check
+PASS trial_pilot-ms
+PASS trial_pilot-sfs
+PASS trial_pilot-experimental
+PASS m2_compare
+PASS m2_ports
+PASS m2_stand
+PASS m2_support
+PASS m2_penetration
+PASS m2_envelope
+PASS m25_descent
+PASS m3_rig
+PASS m2_compare-all
+PASS m2_stand-all
+PASS m2_support-all
+PASS m2_penetration-all
+PASS m3_pilot-all
+PASS m3_pilot-ref03
+PASS m3_pilot-m2403
+PASS m3_pilot-all03
+PASS m4_compare-0
+PASS m4_compare-1
+PASS m4_compare-2
+PASS m4_compare-3
+PASS m4_compare-4
+PASS m4_compare-5
+PASS m4_compare-6
+PASS m4_preview
+PASS m4_preview-side
+PASS m4_preview-diagonal
+PASS m4_trial
+PASS m5_compare
+PASS m5_encounter
+MATCH TRIAL-02 objectives, approach and recovery (1882 ticks) heavy-M2.4-hot
+MATCH TRIAL-02 objectives, approach and recovery (1882 ticks) heavy-M4.6-ankle+surface+vector-hot
+IDENTICAL jump.csv
+IDENTICAL ms.csv
+IDENTICAL runway.csv
+IDENTICAL sea-turn.csv
+Known failed suites: 1

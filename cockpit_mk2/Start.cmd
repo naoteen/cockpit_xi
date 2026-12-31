@@ -11,7 +11,11 @@ if not exist "app\.godot\imported" (
   "%GODOT4%" --headless --path app --import
   if errorlevel 1 goto fail
 )
-if /I "%~1"=="jump" (
+if /I "%~1"=="joints" (
+  "%GODOT4%" --path app --script res://tests/m4_preview.gd -- --test --chase --m48
+) else if /I "%~1"=="cone" (
+  "%GODOT4%" --path app --script res://tests/m4_preview.gd -- --test --chase --cone
+) else if /I "%~1"=="jump" (
   "%GODOT4%" --path app --script res://tests/m4_preview.gd -- --test --chase
 ) else if /I "%~1"=="vr" (
   "%GODOT4%" --path app --xr-mode on -- --vr

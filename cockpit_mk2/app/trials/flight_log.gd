@@ -50,6 +50,8 @@ func begin(world, options: Dictionary) -> void:
 		var ids := features.keys()
 		ids.sort()
 		revision = body.rig.REVISION+"-"+"+".join(ids)
+	if experimental and body.drive.bank.cone:
+		revision=body.drive.bank.cone.label()+"-"+("roof" if features.has("surface") else "terrain")+("-ankle" if features.has("ankle") else "")
 	if world.sfs and body.adaptive_descent: revision = "M2.5"
 	if spec.id=="TRIAL-04": revision+="-echo"
 	context = {"session_id":session,"mission_id":spec.id,"mission_version":spec.version,
@@ -77,6 +79,7 @@ static func numeric(value):
 		TYPE_VECTOR3: return [value.x,value.y,value.z]
 		TYPE_QUATERNION,TYPE_VECTOR4: return [value.x,value.y,value.z,value.w]
 		TYPE_VECTOR2: return [value.x,value.y]
+		TYPE_PACKED_FLOAT32_ARRAY: return Array(value)
 		TYPE_ARRAY: return value.map(numeric)
 		TYPE_DICTIONARY:
 			var out := {}
@@ -165,6 +168,7 @@ func sample(body, sfs: bool, goal: Dictionary) -> void:
 		state.requested_wrench = drive.requested_wrench
 		state.delivered_wrench = drive.delivered_wrench
 		if drive.bank:
+			if drive.bank.cone: state.cone=drive.bank.cone.telemetry
 			state.nozzle_request_n = drive.bank.request
 			state.nozzle_actual_n = drive.bank.actual
 			if body.rig and body.rig.stage>=2:
